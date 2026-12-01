@@ -84,7 +84,7 @@ class Magi2Preview:
                 "free_vram_first": ("BOOLEAN", {"default": True}),
             },
             "optional": {
-                "video_length": ("INT", {"default": 125, "min": 125, "max": 125, "step": 4}),
+                "video_length": ("INT", {"default": 125, "min": 1, "max": 249, "step": 4}),
                 "guidance": ("FLOAT", {"default": 5.0, "min": 0.0, "max": 20.0, "step": 0.1}),
                 "audio_guidance": ("FLOAT", {"default": 7.0, "min": 0.0, "max": 20.0, "step": 0.1}),
                 "flow_shift": ("FLOAT", {"default": 7.0, "min": 0.0, "max": 20.0, "step": 0.1}),
@@ -110,6 +110,9 @@ class Magi2Preview:
 
         if free_vram_first:
             _free_vram()
+
+        # Magi2 preview 锁死 125 帧(10s @ 12.5fps), 传进来什么都不管
+        video_length = 125
 
         wangp = find_wangp(wanGP_dir)
         print(f"[Magi2] WanGP: {wangp}")
