@@ -1,0 +1,15 @@
+[project]
+name = "bsai-comfyui-magi2"
+version = "0.1.0"
+description = "Mantis / MAGI-2 two-stage video generation (preview -> 1080p refiner, with audio) for ComfyUI, backed by WanGP"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/xm6018924/BSAI-ComfyUI-Magi2"
+
+[tool.comfy]
+PublisherId = "bsai"
+DisplayName = "BSAI Magi2"
+Icon = ""

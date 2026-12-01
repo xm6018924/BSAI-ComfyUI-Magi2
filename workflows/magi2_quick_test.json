@@ -1,0 +1,117 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "BSAI_Magi2_Check",
+      "pos": [60, 80],
+      "size": [420, 260],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "① 环境自检",
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_Check"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "BSAI_Magi2_Preview",
+      "pos": [60, 380],
+      "size": [430, 520],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "log",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "② 快速验证 4 步（约 25 分钟）",
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_Preview"
+      },
+      "widgets_values": [
+        "A rainy neon street at night, cinematic, shallow depth of field. A woman in a yellow raincoat walks toward the camera under a transparent umbrella. Sound: steady rain drumming on the umbrella, distant traffic.",
+        "896x512",
+        4,
+        42,
+        "",
+        true,
+        125,
+        5,
+        7,
+        7,
+        "",
+        4
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SaveVideo",
+      "pos": [560, 380],
+      "size": [400, 420],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [],
+      "title": "③ 保存",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "magi2/magi2_quicktest",
+        "auto",
+        "auto"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

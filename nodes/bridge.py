@@ -1,0 +1,227 @@
+# -*- coding: utf-8 -*-
+"""
+WanGP 子进程桥接层
+==================
+
+ComfyUI 的 Python(3.13 / torch 2.11) 与 WanGP 的 venv(3.11 / torch 2.10) 不兼容,
+triton-windows / flash-attn / mmgp 都锁死了 torch 版本, 不能在 ComfyUI 进程内 import。
+
+所以这里把 WanGP 当成一个"渲染后端": 节点写一个 process JSON, 起子进程跑
+`wgp.py --process`, 通过日志文件和输出目录通信, 结束后把 mp4 交回节点。
+
+这样做的代价是慢一点、拿不到逐帧进度条; 好处是完全复用已经验证过的那条链路。
+"""
+
+import json
+import os
+import subprocess
+import threading
+import time
+from pathlib import Path
+
+CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
+
+# WanGP 常见的几个安装位置, 找不到再让用户手填
+_CANDIDATES = (
+    r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\WanGP",
+    r"C:\BSAI\WanGP",
+    r"D:\WanGP",
+)
+
+
+def find_wangp(explicit: str = "") -> Path:
+    """定位 WanGP 根目录(含 wgp.py 的那一层)。"""
+    tried = []
+
+    candidates = []
+    if explicit and str(explicit).strip():
+        candidates.append(explicit)
+    env = os.environ.get("WANGP_HOME", "")
+    if env:
+        candidates.append(env)
+    here = Path(__file__).resolve()
+    # 本插件若被放在 WanGP\plugins 下, 往上找
+    for up in (here.parent, here.parent.parent, here.parent.parent.parent):
+        candidates.append(str(up / "WanGP"))
+    candidates.extend(_CANDIDATES)
+
+    for c in candidates:
+        if not c:
+            continue
+        p = Path(c)
+        tried.append(str(p))
+        if (p / "wgp.py").is_file():
+            return p
+
+    raise RuntimeError(
+        "找不到 WanGP(需要含 wgp.py 的目录)。\n"
+        "已在以下位置查找:\n  " + "\n  ".join(dict.fromkeys(tried)) + "\n"
+        "请在节点里填写 wanGP_dir, 或设置环境变量 WANGP_HOME。"
+    )
+
+
+def wangp_python(wangp: Path) -> Path:
+    py = wangp / ".venv" / "Scripts" / "python.exe"
+    if not py.is_file():
+        raise RuntimeError(f"WanGP 的 venv 不完整, 找不到: {py}\n请先按文档建好 .venv。")
+    return py
+
+
+def default_output_dir(wangp: Path) -> Path:
+    # 与 CLI 脚本保持一致: 默认放 WanGP\outputs
+    return wangp / "outputs"
+
+
+def _snapshot_mp4(folder: Path):
+    if not folder.is_dir():
+        return set()
+    return {p.name for p in folder.glob("*.mp4")}
+
+
+def _newest_new_mp4(folder: Path, before: set):
+    if not folder.is_dir():
+        return None
+    fresh = [p for p in folder.glob("*.mp4") if p.name not in before]
+    if not fresh:
+        return None
+    return max(fresh, key=lambda p: p.stat().st_mtime)
+
+
+def build_preview_config(prompt, resolution="896x512", steps=100, seed=42,
+                         video_length=125, guidance=5.0, audio_guidance=7.0,
+                         flow_shift=7.0):
+    return {
+        "model_type": "magi2",
+        "prompt": prompt,
+        "resolution": resolution,
+        "video_length": int(video_length),
+        "num_inference_steps": int(steps),
+        "guidance_scale": float(guidance),
+        "audio_guidance_scale": float(audio_guidance),
+        "flow_shift": float(flow_shift),
+        "seed": int(seed),
+    }
+
+
+def build_refiner_config(preview_video: str, prompt, resolution="1920x1088",
+                         steps=5, seed=42, guidance=2.0, flow_shift=5.0):
+    return {
+        "model_type": "magi2_refiner",
+        "prompt": prompt,
+        "resolution": resolution,
+        "video_length": 249,
+        "num_inference_steps": int(steps),
+        "guidance_scale": float(guidance),
+        "flow_shift": float(flow_shift),
+        "sample_solver": "unipc",
+        "seed": int(seed),
+        "video_guide": str(Path(preview_video).resolve()),
+        "video_prompt_type": "V",
+        "audio_prompt_type": "K",
+    }
+
+
+def run_job(wangp: Path, config: dict, output_dir: Path = None,
+            profile: int = 4, log_cb=None, interrupt_cb=None,
+            poll_seconds: float = 1.0):
+    """
+    跑一次 WanGP --process。
+
+    返回 (ok, video_path_or_None, log_text)
+    """
+    wangp = Path(wangp)
+    py = wangp_python(wangp)
+    outdir = Path(output_dir) if output_dir else default_output_dir(wangp)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    cfg_path = wangp / "comfy_magi2_generated.json"
+    cfg_path.write_text(json.dumps(config, ensure_ascii=False, indent=4), encoding="utf-8")
+
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    log_path = outdir / f"comfy_magi2_{stamp}.log"
+
+    env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["HF_ENDPOINT"] = env.get("HF_ENDPOINT", "https://hf-mirror.com")
+    env["HF_HUB_DISABLE_XET"] = "1"
+    env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+    env.setdefault("TRITON_CACHE_DIR", str(wangp / "triton_cache"))
+
+    cmd = [str(py), "wgp.py", "--process", str(cfg_path),
+           "--profile", str(profile), "--verbose", "2",
+           "--output-dir", str(outdir)]
+
+    before = _snapshot_mp4(outdir)
+
+    proc = subprocess.Popen(
+        cmd, cwd=str(wangp),
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        env=env, creationflags=CREATE_NO_WINDOW,
+    )
+
+    lines = []
+    interrupted = False
+    offset = 0
+    log_path.touch(exist_ok=True)
+
+    def _pump():
+        # 读线程负责把子进程输出落到日志文件; 主线程只 tail 文件, 不会被管道阻塞
+        try:
+            with open(log_path, "ab") as f:
+                while True:
+                    chunk = proc.stdout.read1(65536)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    f.flush()
+        except Exception:
+            pass
+
+    reader = threading.Thread(target=_pump, daemon=True)
+    reader.start()
+
+    try:
+        while True:
+            if log_path.is_file():
+                with open(log_path, "rb") as f:
+                    f.seek(offset)
+                    fresh = f.read()
+                    offset = f.tell()
+                if fresh:
+                    text = fresh.decode("utf-8", errors="replace")
+                    for ln in text.splitlines():
+                        if ln.strip():
+                            lines.append(ln.rstrip())
+                            if log_cb:
+                                log_cb(ln.rstrip())
+
+            if interrupt_cb and interrupt_cb():
+                interrupted = True
+                proc.terminate()
+                break
+
+            if proc.poll() is not None:
+                break
+
+            time.sleep(poll_seconds)
+    finally:
+        try:
+            proc.stdout.close()
+        except Exception:
+            pass
+
+    code = proc.wait()
+    log_text = "\n".join(lines[-400:])
+
+    if interrupted:
+        return False, None, log_text + "\n[已中断]"
+
+    if code != 0:
+        return False, None, log_text + f"\n[子进程退出码 {code}]"
+
+    video = _newest_new_mp4(outdir, before)
+    if video is None:
+        return False, None, log_text + "\n[未找到新生成的 mp4]"
+
+    return True, video, log_text

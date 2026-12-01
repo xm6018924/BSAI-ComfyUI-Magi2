@@ -1,0 +1,115 @@
+# BSAI-ComfyUI-Magi2
+
+**把 Mantis / MAGI-2 的两段式视频生成（preview → 1080p refiner，带音轨）接进 ComfyUI 工作流。**
+
+在 24 GB 显存的单卡上，一条 10 秒 1080p 带音轨的片子约 1 小时 33 分。
+
+![输出样帧](assets/preview_1080p_frame.jpg)
+
+---
+
+## 前置：需要先装 WanGP
+
+这个插件**不是**一个独立运行的模型包，它依赖已有的 WanGP 环境。
+
+原因是硬约束：ComfyUI 跑 Python 3.13 + torch 2.11，WanGP 跑 3.11 + torch 2.10，
+而 triton-windows、flash-attn、mmgp 三个包都锁死了 torch 版本。两个环境无法在同一个
+进程里共存，`import` WanGP 的模型会直接崩。
+
+所以插件只做调度：写配置 → 起 WanGP 子进程 → 盯日志 → 把 mp4 收回来。
+模型始终在 WanGP 自己的 venv 里跑。
+
+准备工作：
+
+1. 装好 WanGP（含 `.venv`），并确认 `wgp.py` 可运行
+2. 打 MoE kernel 补丁：`shared/kernels/expert_dense_triton.py` 里
+   `small_smem = major == 12` 改成 `major == 12 or major < 9`。
+   不打这个补丁，Ada / Ampere 会在专家流式阶段崩 `out of shared memory`。
+3. 下好权重到 `WanGP/ckpts`：
+   - `magi2_preview_nvfp4.safetensors`（66.9 GB）
+   - `magi2_refiner_int8_convrot.safetensors`（7.91 GB）
+   - `Qwen3.5-27B/`（25 GB）
+   - `stable-audio-open-1.0/`（4.5 GB）
+   - `Wan2.2_VAE.safetensors`（fp16 版 1.31 GB 即可）
+
+## 安装
+
+```powershell
+cd ComfyUI\custom_nodes
+git clone https://github.com/xm6018924/BSAI-ComfyUI-Magi2.git
+```
+
+重启 ComfyUI，节点菜单里搜 `BSAI Magi2`。
+
+装好后先拖一个 **BSAI Magi2 Check** 出来跑一次，它会检查 WanGP 路径、补丁状态、
+权重是否齐全、GPU 信息。全绿再往下。
+
+## 三个节点
+
+| 节点 | 作用 | 实测耗时 |
+|---|---|---|
+| **BSAI Magi2 Check** | 环境自检，不生成 | 秒级 |
+| **BSAI Magi2 Preview** | 896×512 / 12.5 fps 预览 | 1h17m（100 步） |
+| **BSAI Magi2 Refiner** | 把预览精修到 1904×1088 / 25 fps | 15m31s（5 步） |
+
+### Preview 参数
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `prompt` | 示例 | 画面 + 声音一起描述，模型是音视频联合生成 |
+| `resolution` | 896x512 | 还有 1280x720、1920x1088 可选 |
+| `steps` | 100 | 4 步够试构图，出片直接上 100 |
+| `seed` | 42 | |
+| `wanGP_dir` | 空 | 留空自动探测，找不到时手填 WanGP 根目录 |
+| `free_vram_first` | true | 启动前卸掉 ComfyUI 常驻模型，让出显存 |
+| `guidance` | 5.0 | |
+| `audio_guidance` | 7.0 | 音频引导强度 |
+| `flow_shift` | 7.0 | |
+
+### Refiner 参数
+
+输入既可以**连线**（接 Preview 的 `video_path`），也可以**手填路径**，连线优先。
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `steps` | 5 | 官方值，别乱改 |
+| `guidance` | 2.0 | 官方值 |
+| `flow_shift` | 5.0 | 官方值 |
+
+## 现成工作流
+
+`workflows/` 下有两个，直接拖进 ComfyUI：
+
+- **magi2_quick_test.json** — 4 步链路验证，约 25 分钟。第一次装完先跑这个。
+- **magi2_two_stage.json** — 完整两段式，Check → Preview → Refiner → SaveVideo。
+
+## 时间花在哪
+
+23 分钟的固定开销（装载 7 分 + 文本编码 6 分 + 音频 VAE 16 分）与步数无关。
+所以 4 步要 24m47s，100 步要 1h17m21s —— **试构图用 4 步，真要出片直接上 100 步，
+别在中间步数上纠结。**
+
+## 已知限制
+
+- 进度条不会动。模型在子进程里跑，进度只打在 ComfyUI 控制台日志里，画布上的
+  执行进度是空的。这是子进程方案绕不过去的代价。
+- 跑 refiner 前要清场。别的进程占着 14 GB 显存时，refiner 会顶满 24 GB、
+  单步从 113 秒劣化到 145 秒。`free_vram_first` 只能卸 ComfyUI 自己的模型。
+- 输出是 1904×1088，不是 1920×1088。右侧对齐裁掉 16 px，上游行为。
+- 音轨经重编码有损失：mean −29.7 dB / max −8.9 dB，preview 原始是 −24.4 / −0.2。
+  要发布成品得再过一遍响度归一化。
+- 只测过单卡 24 GB（RTX 4090）。更大显存更快，更小的卡跑不动。
+
+## 实测环境
+
+| 项 | 值 |
+|---|---|
+| GPU | RTX 4090 24 GB (sm_89) |
+| CPU / RAM | i9-14900K / 127.8 GB |
+| OS | Windows 11 |
+| ComfyUI | 0.46.0（Python 3.13.12） |
+| WanGP | v20.30（Python 3.11.9 / torch 2.10.0+cu130 / mmgp 4.7.0） |
+
+## License
+
+Apache-2.0。WanGP 与 Mantis / MAGI-2 权重遵循其各自许可。
