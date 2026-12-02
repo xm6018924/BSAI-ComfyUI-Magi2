@@ -44,13 +44,38 @@ git clone https://github.com/xm6018924/BSAI-ComfyUI-Magi2.git
 装好后先拖一个 **BSAI Magi2 Check** 出来跑一次，它会检查 WanGP 路径、补丁状态、
 权重是否齐全、GPU 信息。全绿再往下。
 
-## 三个节点
+## 四个节点
 
 | 节点 | 作用 | 实测耗时 |
 |---|---|---|
 | **BSAI Magi2 Check** | 环境自检，不生成 | 秒级 |
 | **BSAI Magi2 Preview** | 896×512 / 12.5 fps 预览 | 1h17m（100 步） |
 | **BSAI Magi2 Refiner** | 把预览精修到 1904×1088 / 25 fps | 15m31s（5 步） |
+| **BSAI Magi2 Batch** | 多段提示词一次跑完 | 约 1h45m × 段数 |
+
+### Batch：一次运行连渲全部段
+
+把整份分镜脚本粘进 `script`，节点自动按段切分、逐段 preview → refiner、落盘到
+`ComfyUI/output/magi2/batch_<段名>_00001_.mp4`。不用一段一段点了。
+
+段落用一行 `### 段名` 开头分隔（`---` 单独一行也行，会自动命名 SEG01/SEG02）：
+
+```
+### A1_race_00_10
+0-10s: ...画面与声音...
+### A2_race_10_20
+10-20s: ...
+```
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `segment_seconds` | 10 | 每段时长。模型在 125 帧上训练，改别的长度会不稳 |
+| `steps` | 100 | 低于 60 步画面接近全黑 |
+| `skip_existing` | true | 目标文件已存在就跳过 —— 中途挂了直接再点一次运行即可续跑 |
+| `only_segments` | 空 | 只跑部分段，如 `1-3` 或 `A1,A2` |
+| `dry_run` | false | 只解析分段、打印清单，不渲染。先开这个确认切段对不对 |
+
+跑起来后进度打在 ComfyUI 控制台；6 段大约 9 小时，中途关掉 ComfyUI 已完成的段不会丢。
 
 ### Preview 参数
 
@@ -78,10 +103,11 @@ git clone https://github.com/xm6018924/BSAI-ComfyUI-Magi2.git
 
 ## 现成工作流
 
-`workflows/` 下有两个，直接拖进 ComfyUI：
+`workflows/` 下有三个，直接拖进 ComfyUI：
 
-- **magi2_quick_test.json** — 4 步链路验证，约 25 分钟。第一次装完先跑这个。
-- **magi2_two_stage.json** — 完整两段式，Check → Preview → Refiner → SaveVideo。
+- **BSAI_Magi2_一键连渲多段.json** — 已填好 6 段提示词，点一次运行从第一段跑到最后一段。
+- **BSAI_Magi2_快速验证_12步.json** — 4/12 步链路验证。第一次装完先跑这个。
+- **BSAI_Magi2_两段式_1080p.json** — 单段完整两段式，Check → Preview → Refiner → SaveVideo。
 
 ## 时间花在哪
 

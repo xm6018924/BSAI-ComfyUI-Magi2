@@ -298,14 +298,24 @@ class Magi2Check:
         return (report,)
 
 
+try:
+    from .batch import Magi2Batch
+except Exception as _e:  # 批次节点加载失败不应拖垮基础节点
+    print(f"[Magi2] 批次节点加载失败: {_e}")
+    Magi2Batch = None
+
+
 NODE_CLASS_MAPPINGS = {
     "BSAI_Magi2_Preview": Magi2Preview,
     "BSAI_Magi2_Refiner": Magi2Refiner,
     "BSAI_Magi2_Check": Magi2Check,
 }
-
 NODE_DISPLAY_NAME_MAPPINGS = {
     "BSAI_Magi2_Preview": "BSAI Magi2 Preview (896x512)",
     "BSAI_Magi2_Refiner": "BSAI Magi2 Refiner (1080p)",
     "BSAI_Magi2_Check": "BSAI Magi2 Check",
 }
+
+if Magi2Batch is not None:
+    NODE_CLASS_MAPPINGS["BSAI_Magi2_Batch"] = Magi2Batch
+    NODE_DISPLAY_NAME_MAPPINGS["BSAI_Magi2_Batch"] = "BSAI Magi2 Batch (一键连渲多段)"

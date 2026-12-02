@@ -5,8 +5,14 @@
     {
       "id": 1,
       "type": "BSAI_Magi2_Check",
-      "pos": [60, 80],
-      "size": [420, 260],
+      "pos": [
+        60,
+        80
+      ],
+      "size": [
+        420,
+        260
+      ],
       "flags": {},
       "order": 0,
       "mode": 0,
@@ -29,8 +35,14 @@
     {
       "id": 2,
       "type": "BSAI_Magi2_Preview",
-      "pos": [60, 380],
-      "size": [430, 520],
+      "pos": [
+        60,
+        380
+      ],
+      "size": [
+        430,
+        520
+      ],
       "flags": {},
       "order": 1,
       "mode": 0,
@@ -54,24 +66,37 @@
           "links": null
         }
       ],
-      "title": "② 快速验证 4 步（约 25 分钟）",
+      "title": "② 快速验证 12 步（约 30 分钟）",
       "properties": {
         "Node name for S&R": "BSAI_Magi2_Preview"
       },
       "widgets_values": [
-        "A rainy neon street at night, cinematic, shallow depth of field. A woman in a yellow raincoat walks toward the camera under a transparent umbrella. Sound: steady rain drumming on the umbrella, distant traffic.",
+        "A rainy neon street at night, cinematic, shallow depth of field. A woman in a yellow raincoat walks toward the camera under a transparent umbrella. 0-4s: she walks past glowing shop signs, reflections shimmering on the wet pavement. 4-7s: she stops and looks up at the sky. 7-10s: she smiles and says \"Finally, the rain.\" Sound: steady rain drumming on the umbrella, distant traffic, her soft clear voice.",
         "896x512",
-        4,
+        12,
         42,
+        "fixed",
         "",
-        true
+        true,
+        125,
+        5.0,
+        7.0,
+        7.0,
+        "",
+        4
       ]
     },
     {
       "id": 3,
       "type": "SaveVideo",
-      "pos": [560, 380],
-      "size": [400, 420],
+      "pos": [
+        560,
+        380
+      ],
+      "size": [
+        400,
+        420
+      ],
       "flags": {},
       "order": 2,
       "mode": 0,

@@ -93,6 +93,9 @@ def build_preview_config(prompt, resolution="896x512", steps=100, seed=42,
     return {
         "model_type": "magi2",
         "prompt": prompt,
+        # 默认的 'PG' 会把 prompt 里每个换行当成一个独立任务；'FG' 表示
+        # 整段换行文本属于同一个 prompt，否则多行提示词会被拆成 N 个任务后报错
+        "multi_prompts_gen_type": "FG",
         "resolution": resolution,
         "video_length": int(video_length),
         "num_inference_steps": int(steps),
@@ -108,6 +111,7 @@ def build_refiner_config(preview_video: str, prompt, resolution="1920x1088",
     return {
         "model_type": "magi2_refiner",
         "prompt": prompt,
+        "multi_prompts_gen_type": "FG",
         "resolution": resolution,
         "video_length": 249,
         "num_inference_steps": int(steps),
