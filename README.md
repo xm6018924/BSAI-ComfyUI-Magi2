@@ -73,13 +73,18 @@ git clone https://github.com/xm6018924/BSAI-ComfyUI-Magi2.git
 
 | 参数 | 默认 | 说明 |
 |---|---|---|
-| `segment_seconds` | 10 | 每段时长。模型在 125 帧上训练，改别的长度会不稳 |
+| `auto_segment_seconds` | true | 按每段脚本里的 `0-3秒`、`3-6秒` 时间码自动决定该段渲几秒。脚本写 15 秒就渲 15 秒（189 帧），关掉则统一用 `segment_seconds` |
+| `segment_seconds` | 10 | 固定时长模式用；也是 auto 模式找不到时间码时的回退值 |
 | `steps` | 100 | 低于 60 步画面接近全黑 |
 | `skip_existing` | true | 目标文件已存在就跳过 —— 中途挂了直接再点一次运行即可续跑 |
 | `only_segments` | 空 | 只跑部分段，如 `1-3` 或 `A1,A2` |
 | `dry_run` | false | 只解析分段、打印清单，不渲染。先开这个确认切段对不对 |
 | `strip_at_refs` | true | 去掉正文里的 `@图12` 引用标记 |
 | `allow_single_segment` | false | 确实只有一段时才勾。不勾且切不出多段会直接报错，不会白跑一小时 |
+
+帧数按 `秒 × 12.5` 换算后对齐到 `4n+1`（模型要求），上限 249 帧 ≈ 19.9 秒。
+125 帧（10 秒）是模型的训练长度，别的帧数（比如 15 秒的 189 帧）没验证过，
+结构可能不稳——批量跑之前建议先用 `only_segments=1` 试一段。
 
 跑起来后进度打在 ComfyUI 控制台；6 段大约 9 小时，中途关掉 ComfyUI 已完成的段不会丢。
 

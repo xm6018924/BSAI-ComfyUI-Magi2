@@ -142,6 +142,18 @@ def detect_seconds(prompt: str):
     return max(ends) if ends else 0.0
 
 
+MAX_FRAMES = 249          # 模型上限约 19.9s
+MAX_SECONDS = 19.9
+
+
+def frames_for(seconds: float) -> int:
+    """秒 -> 合法帧数。模型要求 4n+1 帧, 上限 249; 125 帧(10s)是训练长度。"""
+    n = int(round(float(seconds) * 12.5))
+    n = max(1, min(n, MAX_FRAMES))
+    k = max(0, int(round((n - 1) / 4)))
+    return min(4 * k + 1, MAX_FRAMES)
+
+
 
 def parse_only(only: str, total: int):
     """'1-3,5' 或 'A1,A2' -> 允许渲染的索引/名字集合。空 = 全部。"""
@@ -200,6 +212,8 @@ class Magi2Batch:
                                               "tooltip": "去掉正文里的 '@图12' 这类引用标记(模型不认识, 是噪声)"}),
                 "allow_single_segment": ("BOOLEAN", {"default": False,
                                                      "tooltip": "确实只有一段时才勾; 否则切不开会直接报错, 不会白跑一小时"}),
+                "auto_segment_seconds": ("BOOLEAN", {"default": True,
+                                                     "tooltip": "按每段脚本里的 '0-3秒 3-6秒' 时间码自动决定该段渲几秒; 关掉则统一用 segment_seconds"}),
             },
         }
 
@@ -217,7 +231,7 @@ class Magi2Batch:
             preview_resolution="896x512", guidance=5.0, audio_guidance=7.0, flow_shift=7.0,
             refiner_steps=5, refiner_guidance=2.0, refiner_flow_shift=5.0,
             output_dir="", profile=4, skip_existing=True, only_segments="", dry_run=False,
-            strip_at_refs=True, allow_single_segment=False):
+            strip_at_refs=True, allow_single_segment=False, auto_segment_seconds=True):
 
         raw_len = len((script or "").strip())
         segs = parse_script(script, strip_at_refs=strip_at_refs)
@@ -240,9 +254,17 @@ class Magi2Batch:
         out_root.mkdir(parents=True, exist_ok=True)
         tmp_out = str(default_output_dir(wangp))
 
-        frames = max(1, int(round(float(segment_seconds) * 12.5)))
-        if frames != 125:
-            print(f"[Batch] 提示: 本模型在 125 帧(10s)上训练, 当前 {frames} 帧可能不稳")
+        auto = bool(auto_segment_seconds)
+
+        def seg_span(prompt):
+            """这一段该渲几秒 / 几帧。auto 时以段内 '0-3秒 3-6秒' 的最大时间码为准。"""
+            sec = float(segment_seconds)
+            if auto:
+                d = detect_seconds(prompt)
+                if d > 0:
+                    sec = min(d, MAX_SECONDS)
+            frames = frames_for(sec)
+            return (frames / 12.5), frames
 
         only = parse_only(only_segments, len(segs))
         lines = []
@@ -250,7 +272,8 @@ class Magi2Batch:
 
         lines.append(f"WanGP: {wangp}")
         lines.append(f"输出: {out_root}")
-        lines.append(f"共 {len(segs)} 段, 每段 {segment_seconds}s / {frames} 帧, preview {preview_resolution} {steps} 步")
+        mode = f"自动(按脚本时间码, 上限 {MAX_SECONDS:g}s)" if auto else f"固定 {segment_seconds:g}s"
+        lines.append(f"共 {len(segs)} 段, 每段时长: {mode}, preview {preview_resolution} {steps} 步")
 
         def picked(i, name):
             if only is None:
@@ -262,20 +285,23 @@ class Magi2Batch:
         todo = [(i, n, p) for i, (n, p) in enumerate(segs) if picked(i, n)]
         lines.append("本次计划: " + ", ".join(n for _, n, _ in todo))
 
-        # 脚本自带 '0-3秒 / 3-6秒' 时间码时, 提示每段实际写了多少秒
-        over = []
+        # 每段的实际时长/帧数; 非 125 帧的单独提示(模型是在 125 帧上训的)
+        spans = {}
         for _, n, p in todo:
-            need = detect_seconds(p)
-            if need and need > float(segment_seconds) + 0.5:
-                over.append((n, need))
-        if over:
-            warn = ", ".join(f"{n} 写到 {need:g}s" for n, need in over)
-            lines.append(f"注意: 每段只渲 {segment_seconds:g}s, 但 {warn}, 超出部分会被截断")
-            print(f"[Batch] 注意: 每段只渲 {segment_seconds:g}s, 但 {warn}")
+            sec, fr = seg_span(p)
+            spans[n] = (sec, fr)
+            if auto and detect_seconds(p) <= 0:
+                lines.append(f"提示: {n} 没找到 '0-3秒' 这类时间码, 回落 {segment_seconds:g}s")
+        odd = [(n, s, f) for n, (s, f) in spans.items() if f != 125]
+        if odd:
+            desc = ", ".join(f"{n}={s:g}s/{f}帧" for n, s, f in odd[:6])
+            lines.append(f"注意: 以下段不是 125 帧(模型训练长度), 可能不稳: {desc}")
+            print(f"[Batch] 注意: 非 125 帧的段 -> {desc}")
 
         if dry_run:
             for i, n, p in todo:
-                lines.append(f"\n[{i+1}] {n}  ({len(p)} 字符)")
+                sec, fr = spans[n]
+                lines.append(f"\n[{i+1}] {n}  ({len(p)} 字符, {sec:g}s / {fr} 帧)")
                 lines.append("    " + p[:120].replace("\n", " ") + ("..." if len(p) > 120 else ""))
             report = "\n".join(lines)
             print(report)
@@ -310,12 +336,13 @@ class Magi2Batch:
                 lines.append("\n[已取消] 停止后续段")
                 break
 
-            print(f"\n[Batch] ==== {i+1}/{len(segs)} {name} ====")
-            lines.append(f"\n[{i+1}/{len(segs)}] {name} 开始")
+            seg_sec, seg_frames = spans[name]
+            print(f"\n[Batch] ==== {i+1}/{len(segs)} {name}  {seg_sec:g}s / {seg_frames} 帧 ====")
+            lines.append(f"\n[{i+1}/{len(segs)}] {name} 开始 ({seg_sec:g}s / {seg_frames} 帧)")
 
             cfg_p = build_preview_config(
                 prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
-                video_length=frames, guidance=guidance,
+                video_length=seg_frames, guidance=guidance,
                 audio_guidance=audio_guidance, flow_shift=flow_shift,
             )
             ok, prev, log1 = run_job(wangp, cfg_p, tmp_out, profile=profile,
