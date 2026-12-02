@@ -77,6 +77,11 @@ git clone https://github.com/xm6018924/BSAI-ComfyUI-Magi2.git
 
 跑起来后进度打在 ComfyUI 控制台；6 段大约 9 小时，中途关掉 ComfyUI 已完成的段不会丢。
 
+> **手改工作流 JSON 的坑**：前端会在 `seed` 后面自动挂一个 `control_after_generate`
+> 下拉（`fixed` / `random` / `increment` / `decrement`），它同样占 `widgets_values` 的一位。
+> 漏写这一位，`wanGP_dir` 之后的所有参数会整体错一位，报
+> `preview_resolution: 5 not in [...]` 和 `refiner_flow_shift 无法转 float: ''`。
+
 ### Preview 参数
 
 | 参数 | 默认 | 说明 |

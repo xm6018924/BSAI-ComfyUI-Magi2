@@ -121,7 +121,11 @@ class Magi2Batch:
                                               "step": 0.5, "tooltip": "每段时长(秒), 10s=125 帧"}),
                 "steps": ("INT", {"default": 100, "min": 1, "max": 200, "step": 1,
                                   "tooltip": "preview 采样步数, 少于 60 步画面会接近全黑"}),
-                "seed": ("INT", {"default": 42, "min": 0, "max": 2**31 - 1}),
+                # control_after_generate: 让前端在 seed 后面固定挂一个
+                # random/fixed/increment/decrement 下拉。不显式声明前端也会自动注入,
+                # 但那样 widgets_values 会多一位, 手写工作流 JSON 极易整体错位。
+                "seed": ("INT", {"default": 42, "min": 0, "max": 2**31 - 1,
+                                 "control_after_generate": True}),
                 "wanGP_dir": ("STRING", {"default": "", "tooltip": "留空自动探测"}),
                 "free_vram_first": ("BOOLEAN", {"default": True}),
             },
