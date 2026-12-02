@@ -61,33 +61,86 @@ def _safe_name(name: str, idx: int) -> str:
     return name[:60]
 
 
-def parse_script(script: str):
-    """把整份脚本拆成 [(段名, 提示词), ...]。"""
+# 段头识别: 按优先级依次尝试, 前一种命中就不看后面的
+_PAT_HASH = re.compile(r"(?m)^[ \t]*#{2,}[ \t]*(?P<id>.+?)[ \t]*$")
+_PAT_BRACKET = re.compile(
+    r"(?m)^[ \t]*[\[【][ \t]*"
+    r"(?P<id>(?:分镜|镜头|段落?|SEG(?:MENT)?|SHOT|SCENE)[ \t]*\d{1,3}|[A-Za-z]{1,3}\d{1,3})"
+    r"[ \t]*[\]】][ \t]*[：:]?[ \t]*(?P<title>[^\n]*)$"
+)
+_PAT_CN = re.compile(
+    r"(?m)^[ \t]*(?P<id>(?:分镜|镜头|段落?)[ \t]*\d{1,3})[ \t]*[：:][ \t]*(?P<title>[^\n]*)$"
+)
+_PAT_RULE = re.compile(r"(?m)^[ \t]*(?:-{3,}|={3,}|\*{3,}|_{3,})[ \t]*$")
+_AT_REF = re.compile(r"@图[ \t]*\d+")
+_TIME_RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*[-~—]\s*(\d+(?:\.\d+)?)\s*秒")
+
+
+def _name_from_id(raw: str, idx: int) -> str:
+    """'分镜1' -> '分镜01'; 'A1' -> 'A1'; '' -> 'SEG01'。数字补零保证文件名排序正确。"""
+    raw = (raw or "").strip()
+    m = re.fullmatch(r"([^\d]{0,8}?)[ \t]*(\d{1,3})", raw)
+    if m:
+        prefix = m.group(1).strip() or "SEG"
+        return _safe_name(f"{prefix}{int(m.group(2)):02d}", idx)
+    return _safe_name(raw, idx)
+
+
+def _slice(text, matches, keep_title):
+    """按段头位置切片; keep_title 时把段头行标题并入该段正文。"""
+    out = []
+    for i, m in enumerate(matches):
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        body = text[m.end():end].strip()
+        title = (m.groupdict().get("title") or "").strip()
+        if title and keep_title:
+            body = f"{title}\n{body}".strip()
+        if body:
+            out.append((_name_from_id(m.groupdict().get("id"), i + 1), body))
+    return out
+
+
+def parse_script(script: str, strip_at_refs: bool = True):
+    """把整份脚本拆成 [(段名, 提示词), ...]。
+
+    段头依次尝试:  '### 名字' / '[分镜1]：标题' / '分镜1：标题' / 单独一行 --- === *** ___
+    都不命中则整份算 1 段(段名 SEG01), 由调用方决定是否允许。
+    """
     text = (script or "").replace("\r\n", "\n").replace("\r", "\n")
     if not text.strip():
         return []
 
-    # 规则 1: 行首 ###
-    heads = [m for m in re.finditer(r"(?m)^\s*#{2,}\s*(.+?)\s*$", text)]
-    if heads:
-        out = []
-        for i, m in enumerate(heads):
-            start = m.end()
-            end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
-            body = text[start:end].strip()
-            if body:
-                out.append((_safe_name(m.group(1), i + 1), body))
-        if out:
-            return out
+    for pattern, keep_title in ((_PAT_HASH, False), (_PAT_BRACKET, True), (_PAT_CN, True)):
+        matches = list(pattern.finditer(text))
+        if matches:
+            segs = _slice(text, matches, keep_title)
+            if segs:
+                return _clean(segs, strip_at_refs)
 
-    # 规则 2: 单独一行 ---
-    parts = re.split(r"(?m)^\s*-{3,}\s*$", text)
-    parts = [p.strip() for p in parts if p.strip()]
-    if len(parts) > 1:
-        return [(_safe_name("", i + 1), p) for i, p in enumerate(parts)]
+    rules = list(_PAT_RULE.finditer(text))
+    if rules:
+        parts = [p.strip() for p in _PAT_RULE.split(text) if p.strip()]
+        if len(parts) > 1:
+            segs = [(f"SEG{i:02d}", p) for i, p in enumerate(parts, 1)]
+            return _clean(segs, strip_at_refs)
 
-    # 规则 3: 整份一段
-    return [("SEG01", text.strip())]
+    return _clean([("SEG01", text.strip())], strip_at_refs)
+
+
+def _clean(segs, strip_at_refs):
+    if not strip_at_refs:
+        return segs
+    out = []
+    for name, body in segs:
+        out.append((name, _AT_REF.sub("", body)))
+    return out
+
+
+def detect_seconds(prompt: str):
+    """从 '0-3秒' '3-6秒' 这类时间码推断这段脚本自身写到了第几秒。"""
+    ends = [float(m.group(2)) for m in _TIME_RANGE.finditer(prompt or "")]
+    return max(ends) if ends else 0.0
+
 
 
 def parse_only(only: str, total: int):
@@ -143,6 +196,10 @@ class Magi2Batch:
                                               "tooltip": "目标文件已存在则跳过, 可断点续跑"}),
                 "only_segments": ("STRING", {"default": "", "tooltip": "只跑指定段: 1-3,5 或 A1,A2; 留空=全部"}),
                 "dry_run": ("BOOLEAN", {"default": False, "tooltip": "只解析不渲染, 检查分段是否正确"}),
+                "strip_at_refs": ("BOOLEAN", {"default": True,
+                                              "tooltip": "去掉正文里的 '@图12' 这类引用标记(模型不认识, 是噪声)"}),
+                "allow_single_segment": ("BOOLEAN", {"default": False,
+                                                     "tooltip": "确实只有一段时才勾; 否则切不开会直接报错, 不会白跑一小时"}),
             },
         }
 
@@ -159,11 +216,23 @@ class Magi2Batch:
     def run(self, script, segment_seconds, steps, seed, wanGP_dir, free_vram_first,
             preview_resolution="896x512", guidance=5.0, audio_guidance=7.0, flow_shift=7.0,
             refiner_steps=5, refiner_guidance=2.0, refiner_flow_shift=5.0,
-            output_dir="", profile=4, skip_existing=True, only_segments="", dry_run=False):
+            output_dir="", profile=4, skip_existing=True, only_segments="", dry_run=False,
+            strip_at_refs=True, allow_single_segment=False):
 
-        segs = parse_script(script)
+        raw_len = len((script or "").strip())
+        segs = parse_script(script, strip_at_refs=strip_at_refs)
         if not segs:
             raise RuntimeError("没解析到任何段落, 检查 script 是否为空")
+
+        if len(segs) == 1 and not allow_single_segment and raw_len > 600:
+            msg = (
+                f"只解析出 1 段(脚本 {raw_len} 字符)。如果脚本本来就只有一段, "
+                f"请勾上 allow_single_segment; 否则是段头没被识别。\n"
+                f"支持的段头写法: '### 名字' / '[分镜1]：标题' / '分镜1：标题' / 单独一行 --- === *** ___"
+            )
+            if not dry_run:
+                raise RuntimeError(msg)
+            print(f"[Batch] 警告: {msg}")
 
         wangp = find_wangp(wanGP_dir)
         out_root = Path(output_dir.strip()) if output_dir.strip() else \
@@ -192,6 +261,17 @@ class Magi2Batch:
 
         todo = [(i, n, p) for i, (n, p) in enumerate(segs) if picked(i, n)]
         lines.append("本次计划: " + ", ".join(n for _, n, _ in todo))
+
+        # 脚本自带 '0-3秒 / 3-6秒' 时间码时, 提示每段实际写了多少秒
+        over = []
+        for _, n, p in todo:
+            need = detect_seconds(p)
+            if need and need > float(segment_seconds) + 0.5:
+                over.append((n, need))
+        if over:
+            warn = ", ".join(f"{n} 写到 {need:g}s" for n, need in over)
+            lines.append(f"注意: 每段只渲 {segment_seconds:g}s, 但 {warn}, 超出部分会被截断")
+            print(f"[Batch] 注意: 每段只渲 {segment_seconds:g}s, 但 {warn}")
 
         if dry_run:
             for i, n, p in todo:
