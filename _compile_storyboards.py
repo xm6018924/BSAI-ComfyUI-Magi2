@@ -1,0 +1,225 @@
+# -*- coding: utf-8 -*-
+"""
+把 分镜01~10 的官方 JSON（global_layer / dynamic_layer）
+编译成 BSAI_Magi2_Batch 能直接吃的「自动续接」渲染稿。
+
+为什么必须切成 10 秒一块：
+  WanGP/models/magi2/infos.py 里写死了 preview = 125 帧 @12.5fps（10 秒），
+  refiner = 249 帧 @25fps（10 秒输出），都不许改。
+  所以每个 15 秒分镜 = 10 秒块 + 5 秒块（第二块照 10 秒渲，只用前 5 秒）。
+
+编译规则：
+  - 只保留模型看得懂的字段，20KB 的 JSON 压到 2KB 上下的 caption，
+    字段名严格按官方 caption: context / aesthetics / lighting / setting /
+    audio / subjects / objects / timeline / forbidden
+  - 实体统一用 <subject N> / <object N> 的 ID，跨块复用时 ID 不变，防止换脸换衣
+  - 第二块开头强制「直接延续上一帧」，结尾块强制「不许淡黑/白闪/重建场景」
+"""
+
+import json
+import re
+from pathlib import Path
+
+SRC = Path(r"C:\Users\admin\OneDrive\2025AI-完美工作流\Comfyui-BSAI\BSAI电影工厂专用skill\Magi-2专用SKILL\百声芯\Magi2提示词")
+OUT_SCRIPT = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2\_prompts_storyboard10.txt")
+
+BLOCK = 10.0          # 每块 10 秒（模型硬限制）
+PREVIEW_FRAMES = 125
+
+
+def tc(sec):
+    sec = max(0.0, float(sec))
+    m = int(sec // 60)
+    return f"{m:02d}:{sec - m * 60:04.1f}"
+
+
+def parse_range(s):
+    """'00:09.0-00:12.0' -> (9.0, 12.0)"""
+    m = re.findall(r"(\d{2}:\d{2}\.\d)", str(s))
+    if len(m) < 2:
+        return (0.0, 0.0)
+
+    def to_sec(x):
+        mm, ss = x.split(":")
+        return int(mm) * 60 + float(ss)
+
+    return (to_sec(m[0]), to_sec(m[1]))
+
+
+def sq(s, limit=None):
+    s = " ".join(str(s or "").split())
+    return s[:limit] if limit else s
+
+
+def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=None):
+    """block_idx 从 1 开始；block_start/end 是原始分镜里的绝对秒。"""
+    g = data["global_layer"]
+    segs = data["dynamic_layer"]["timeline_segments"]
+
+    context = sq(g.get("context"), 180)
+    desc = sq(g.get("description"), 320)
+
+    a = g.get("aesthetics", {})
+    aesthetics = (f"style={sq(a.get('style'))}; contrast={sq(a.get('contrast'))}; "
+                  f"saturation={sq(a.get('saturation'))}; color={sq(a.get('color_scheme'))}; "
+                  f"mood={sq(a.get('mood_atmosphere'))}")
+
+    li = g.get("lighting_baseline", {})
+    lighting = (f"{sq(li.get('conditions'))}; direction={sq(li.get('direction'))}; "
+                f"shadows={sq(li.get('shadows'))}; consistency={sq(li.get('source_consistency'))}")
+
+    setting = sq(g.get("environment_baseline", {}).get("background_setting"), 240)
+
+    au = g.get("audio_baseline", {})
+    lang = sq(au.get("dialogue", {}).get("language")) or "None"
+    ambience = sq(au.get("ambience"), 200)
+
+    # 本块覆盖的段（跨块的段截断到块边界）
+    lines_tl = []
+    tail_clipped = False
+    for s in segs:
+        b = s.get("segment_basic_info", {})
+        s0, s1 = parse_range(b.get("timestamp_range"))
+        if s1 <= block_start or s0 >= block_end:
+            continue
+        lo = max(s0, block_start)
+        hi = min(s1, block_end)
+        clipped_tail = hi < s1 - 0.05
+        text = sq(b.get("segment_description"), 320)
+        if clipped_tail:
+            # 只保留这个节拍最前面的动作，然后明确收尾，避免 1 秒里塞 3 秒的动作
+            clauses = [c.strip() for c in re.split(r"(?<=;)\s+", text) if c.strip()]
+            text = " ".join(clauses[:2])
+            if not text.endswith("."):
+                text += "."
+            text += (" The take ends right here, still inside this same beat: no fade to black, "
+                     "no white flash, no bloom, no cut, no camera reset.")
+            tail_clipped = True
+        cam = b.get("camera_delta", {})
+        mv = cam.get("camera_movement", {}) or {}
+        cam_txt = ""
+        if mv:
+            cam_txt = (f"camera {sq(mv.get('type'))}, {sq(mv.get('direction'))}, "
+                       f"{sq(mv.get('intensity'))}")
+        if cam.get("composition"):
+            cam_txt += f"; composition {sq(cam.get('composition'), 120)}"
+        bg = sq(b.get("active_background"), 120)
+        one = text
+        if cam_txt:
+            one += f" ({cam_txt})"
+        if bg:
+            one += f" Background: {bg}."
+        lines_tl.append((lo - block_start, hi - block_start, one))
+
+    # 块尾收口：A 块若已在上面的节拍里收尾，就不再重复加锚点
+    if block_idx < n_blocks and not tail_clipped:
+        lines_tl.append((max(0.0, (block_end - block_start) - 1.0), block_end - block_start,
+                         "the take ends on this beat still inside the same continuous motion: "
+                         "no fade to black, no white flash, no bloom, no cut, no camera reset."))
+    elif block_idx >= n_blocks:
+        # B 块只取前 5 秒，剩下 5 秒给模型一个"顺其自然滑走"的指令，避免它自己加戏
+        start_extra = max(0.0, (used_end or block_end) - block_start)
+        lines_tl.append((start_extra, max(start_extra + 0.1, BLOCK),
+                         "the motion simply continues along the same trajectory at the same pace; "
+                         "nothing new enters, nobody moves to a new room, no cuts, no speed change, "
+                         "no fade, no flash, no freeze."))
+
+    # subjects / objects
+    subj_lines = []
+    for s in g.get("alive_subjects_static", []):
+        va = s.get("visual_attributes", {}) or {}
+        bits = []
+        for k, label in (("gender", "gender"), ("age_group", "age"), ("ethnicity", "ethnicity"),
+                         ("facial_features", "face"), ("clothing", "clothing"),
+                         ("appearance_details", "detail")):
+            if va.get(k) and str(va.get(k)).lower() not in ("n/a", "none"):
+                bits.append(f"{label}={sq(va.get(k), 120)}")
+        subj_lines.append(
+            f" - {s.get('subject_id')} | {sq(s.get('description'), 90)} :: " + "; ".join(bits)
+        )
+
+    obj_lines = []
+    for o in g.get("objects_static", []):
+        bits = [f"shape={sq(o.get('shape_and_color'), 100)}",
+                f"texture={sq(o.get('texture'), 80)}",
+                f"size={sq(o.get('relative_size'), 60)}"]
+        obj_lines.append(f" - {o.get('object_id')} | {sq(o.get('description'), 80)} :: " + "; ".join(bits))
+
+    # 动作音频（块内的特殊音效）
+    sfx = []
+    for s in segs:
+        s0, s1 = parse_range(s.get("segment_basic_info", {}).get("timestamp_range"))
+        if s1 <= block_start or s0 >= block_end:
+            continue
+        for ev in (s.get("audio", {}) or {}).get("special_audio_events", []) or []:
+            sfx.append(f"{sq(ev.get('sound_description'), 70)} at {tc(parse_range(ev.get('timestamp') + '-' + ev.get('timestamp'))[0] - block_start)}")
+    audio = f"language={lang}; ambience={ambience}"
+    if sfx:
+        audio += "; sfx=" + "; ".join(sfx[:6])
+
+    # 正文
+    body = f"{desc} A single continuous {BLOCK:g}-second take, one unbroken shot."
+    if block_idx > 1:
+        body += (" This shot continues the previous frame directly: the room, the light, "
+                 "the subjects and the props are already in place, so no rebuilding, "
+                 "no re-introduction, no re-staging.")
+    else:
+        body += " The action is already underway in the very first frame, mid-motion."
+
+    lines = [f"context: {context}", "", body, "",
+             f"aesthetics: {aesthetics}", "",
+             f"lighting: {lighting}", "",
+             f"setting: {setting}", "",
+             f"audio: {audio}", "",
+             "subjects:"]
+    lines += subj_lines
+    if obj_lines:
+        lines += ["", "objects:"]
+        lines += obj_lines
+    lines += ["", "timeline:"]
+    for lo, hi, text in lines_tl:
+        if hi <= lo:
+            continue
+        lines.append(f" - {tc(lo)}-{tc(hi)} {text}")
+
+    forbidden = ("changing faces, changing hairstyles, changing clothing, changing body proportions, "
+                 "duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, "
+                 "text, subtitles, watermarks, logos, UI overlays, "
+                 "scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, "
+                 "jump cuts, hard cuts to another location, camera teleporting or resetting, "
+                 "speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs")
+    lines += ["", f"forbidden: {forbidden}"]
+    return "\n".join(lines).strip()
+
+
+def main():
+    files = sorted(SRC.glob("分镜*.json"))
+    if not files:
+        raise SystemExit(f"没找到分镜 JSON: {SRC}")
+
+    blocks_out = []
+    for i, f in enumerate(files, 1):
+        data = json.load(open(f, encoding="utf-8"))
+        dur = float(data["global_layer"]["video_metadata"]["duration"])
+        key = f"ST{i:02d}"
+        name_a = f"{key}_A"
+        name_b = f"{key}_B"
+
+        blocks_out.append((name_a, compile_caption(data, 1, 2, 0.0, min(BLOCK, dur), None)))
+        if dur > BLOCK:
+            blocks_out.append((name_b, compile_caption(data, 2, 2, BLOCK, dur, dur)))
+
+    parts = []
+    for i, (name, cap) in enumerate(blocks_out, 1):
+        parts.append(f"### {name}\n{cap}")
+    text = "\n\n".join(parts) + "\n"
+    OUT_SCRIPT.write_text(text, encoding="utf-8")
+
+    print(f"分镜文件: {len(files)}  输出块: {len(blocks_out)}")
+    print(f"总字符: {len(text)}  写到: {OUT_SCRIPT}")
+    for name, cap in blocks_out:
+        print(f"  {name:28s} {len(cap):5d} 字符")
+
+
+if __name__ == "__main__":
+    main()

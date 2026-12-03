@@ -53,6 +53,30 @@ def _emit(line: str):
         print(f"[WanGP] {line}")
 
 
+def _group_key(name: str) -> str:
+    """ST01_A / ST01_B -> ST01, 用来判断哪些段属于同一条长镜头。"""
+    return re.sub(r"[_\-.](?:A|B)$", "", str(name), flags=re.I)
+
+
+def _last_frame(video, dst, wangp=None):
+    """抽上一段 preview 的最后一帧, 当作下一段的 image_start。"""
+    import subprocess
+    from .refvideo import grab_frame, find_ffmpeg
+
+    dur = 10.0
+    try:
+        ff = Path(find_ffmpeg(wangp))
+        probe = ff.with_name("ffprobe.exe" if ff.suffix.lower() == ".exe" else "ffprobe")
+        r = subprocess.run([str(probe), "-v", "error", "-show_entries", "format=duration",
+                            "-of", "csv=p=0", str(video)],
+                           capture_output=True, text=True, encoding="utf-8", errors="ignore")
+        dur = float((r.stdout or "").strip() or dur)
+    except Exception:
+        pass
+    return grab_frame(video, dst, time_sec=max(0.0, dur - 0.08), wangp=wangp)
+
+
+
 def _safe_name(name: str, idx: int) -> str:
     name = (name or "").strip().strip("#").strip()
     name = re.sub(r"[\\/:*?\"<>|\s]+", "_", name)
@@ -224,6 +248,8 @@ class Magi2Batch:
                                                      "tooltip": "按每段脚本里的 '0-3秒 3-6秒' 时间码自动决定该段渲几秒; 关掉则统一用 segment_seconds"}),
                 "ref_video": ("STRING", {"default": "",
                                          "tooltip": "参考视频(原片)路径或已抽好的图片; 只作用于第一段的起始图, 留空=不用"}),
+                "chain_segments": ("BOOLEAN", {"default": True,
+                                               "tooltip": "自动续接: 同一分镜的 _B 段用 _A 段最后一帧当起始图, 串成一条长镜头"}),
             },
         }
 
@@ -242,7 +268,7 @@ class Magi2Batch:
             refiner_steps=5, refiner_guidance=2.0, refiner_flow_shift=5.0,
             output_dir="", profile=4, skip_existing=True, only_segments="", dry_run=False,
             strip_at_refs=True, allow_single_segment=False, auto_segment_seconds=True,
-            ref_video=""):
+            ref_video="", chain_segments=True):
 
         raw_len = len((script or "").strip())
         segs = parse_script(script, strip_at_refs=strip_at_refs)
@@ -385,7 +411,46 @@ class Magi2Batch:
             return ok
 
         finals = {}
-        if work:
+        # 续接判定: 同一个分镜的 _A/_B 归一组, 只有组内第二段起才需要上一段的末帧
+        use_chain = False
+        if chain_segments and len(work) > 1:
+            keys = [_group_key(n) for _, n, _ in work]
+            use_chain = any(keys[i] == keys[i - 1] for i in range(1, len(keys)))
+
+        if work and use_chain:
+            lines.append("\n自动续接: 逐段顺序渲, 上一段 preview 的末帧会喂给下一段当起始图")
+            print("[Batch] 自动续接模式: 逐段顺序渲染")
+            prev_name, prev_prev = None, None
+            for i, name, prompt in work:
+                if mm.processing_interrupted():
+                    break
+                seg_sec, seg_frames = spans[name]
+                start_img = ref_img if name == ref_target else None
+                if prev_prev is not None and _group_key(name) == _group_key(prev_name):
+                    try:
+                        start_img = str(_last_frame(
+                            prev_prev, out_root / f"_chain_{_safe_name(name, 0)}.png", wangp))
+                        lines.append(f"    {name} 起始图 <- {prev_name} 末帧 {Path(start_img).name}")
+                    except Exception as e:
+                        lines.append(f"    {name} 续接抽帧失败(退回纯文本): {e}")
+                cfg = build_preview_config(
+                    prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
+                    video_length=seg_frames, guidance=guidance,
+                    audio_guidance=audio_guidance, flow_shift=flow_shift,
+                    image_start=start_img)
+                ok, prev, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
+                                       interrupt_cb=lambda: mm.processing_interrupted())
+                if ok:
+                    previews[name] = Path(prev)
+                    lines.append(f"    {name} preview 完成: {Path(prev).name}")
+                else:
+                    failed.append(name)
+                    lines.append(f"    {name} preview 失败:\n{lg[-600:]}")
+                prev_name, prev_prev = name, previews.get(name)
+                if pbar:
+                    pbar.update(1)
+
+        if work and not use_chain:
             cfgs_p = []
             for i, name, prompt in work:
                 seg_sec, seg_frames = spans[name]
@@ -414,41 +479,43 @@ class Magi2Batch:
                             break
                         _one_preview(i, name, prompt)
 
-            ref_work = [(i, n, p) for (i, n, p) in work if n in previews]
-            if ref_work:
-                cfgs_r = [build_refiner_config(
-                    preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
-                    seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
-                    for (i, n, p) in ref_work]
-                lines.append(f"\n合并提交: {len(ref_work)} 段 refiner 打包成一次任务队列")
-                print(f"[Batch] 合并提交 {len(ref_work)} 段 refiner")
-                ok2, fins, log2 = run_queue(wangp, cfgs_r, tmp_out, profile=profile,
-                                            log_cb=_emit,
-                                            interrupt_cb=lambda: mm.processing_interrupted())
-                if ok2 and len(fins) == len(ref_work):
-                    for (i, n, p), f in zip(ref_work, fins):
-                        finals[n] = Path(f)
-                        if pbar:
-                            pbar.update(1)
-                    lines.append(f"    合并 refiner 全部完成: {len(fins)} 段")
-                else:
-                    lines.append(f"    合并 refiner 只成功 {len(fins)}/{len(ref_work)}, 回退逐段")
-                    for (i, n, p) in ref_work:
-                        if mm.processing_interrupted():
-                            break
-                        cfg = build_refiner_config(
-                            preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
-                            seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
-                        ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
-                                              interrupt_cb=lambda: mm.processing_interrupted())
-                        if ok:
-                            finals[n] = Path(fin)
-                        else:
-                            failed.append(n)
-                            lines.append(f"    {n} refiner 失败:\n{lg[-600:]}")
-                        if pbar:
-                            pbar.update(1)
+        # refiner 与落盘对两种 preview 路径(合并提交 / 逐段续接)都要跑
+        ref_work = [(i, n, p) for (i, n, p) in work if n in previews]
+        if ref_work:
+            cfgs_r = [build_refiner_config(
+                preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
+                seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+                for (i, n, p) in ref_work]
+            lines.append(f"\n合并提交: {len(ref_work)} 段 refiner 打包成一次任务队列")
+            print(f"[Batch] 合并提交 {len(ref_work)} 段 refiner")
+            ok2, fins, log2 = run_queue(wangp, cfgs_r, tmp_out, profile=profile,
+                                        log_cb=_emit,
+                                        interrupt_cb=lambda: mm.processing_interrupted())
+            if ok2 and len(fins) == len(ref_work):
+                for (i, n, p), f in zip(ref_work, fins):
+                    finals[n] = Path(f)
+                    if pbar:
+                        pbar.update(1)
+                lines.append(f"    合并 refiner 全部完成: {len(fins)} 段")
+            else:
+                lines.append(f"    合并 refiner 只成功 {len(fins)}/{len(ref_work)}, 回退逐段")
+                for (i, n, p) in ref_work:
+                    if mm.processing_interrupted():
+                        break
+                    cfg = build_refiner_config(
+                        preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
+                        seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+                    ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
+                                          interrupt_cb=lambda: mm.processing_interrupted())
+                    if ok:
+                        finals[n] = Path(fin)
+                    else:
+                        failed.append(n)
+                        lines.append(f"    {n} refiner 失败:\n{lg[-600:]}")
+                    if pbar:
+                        pbar.update(1)
 
+        if work:
             for i, name, prompt in work:
                 fin = finals.get(name)
                 if fin is None:
