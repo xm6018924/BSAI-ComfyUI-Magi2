@@ -1,0 +1,19 @@
+context: A lived-in modern Japanese city street.
+
+A continuous 10-second walk along this street, camera locked at ground-level pedestrian eye level for the whole shot, no rising, no flying, no aerial or rooftop overview. People are already walking on the sidewalk in the very first frame, mid-stride; each weight-bearing foot plants on the pavement with a contact shadow, no floating, no foot-sliding. This shot continues the previous frame directly: the street, the people and the light are already established, so no rebuilding, no re-assembly, no reintroduction of the scene.
+
+aesthetics: style=Refined anime hand-painted backgrounds with clean linework and color blocks, soft cel shading.; mood=lived-in, warm, orderly; color=Warm golden late-afternoon sun, blue sky with white clouds; streetfront shops, cafe terraces, residential buildings, roadside trees, street lamps, benches, bicycle racks, curbs, and sidewalks.
+
+audio: language=None; ambience=light street ambience, footsteps on pavement, distant traffic, soft pedestrian chatter
+
+subjects:
+ - subject 1 | adult pedestrian, near-to-mid shot (sidewalk) :: gender=male; age_group=adult; clothing=casual coat
+ - subject 2 | adult pedestrian, mid distance (sidewalk) :: gender=female; age_group=adult; clothing=light jacket
+ - subject 3 | adult pedestrian waiting to cross (crosswalk) :: gender=male; age_group=adult; clothing=neutral shirt
+
+timeline:
+ - 00:00.0-00:00.9 A soft white-gold bloom spreads along the screen borders, swallowing the black seams; the dividing frames begin to dissolve.
+ - 00:00.9-00:01.8 As the bloom recedes, all grids, frames, tunnel shell, and the central black hole vanish completely; the screen floor seamlessly becomes a real continuous sidewalk, and the image opens into a complete, undivided city streetscape. Keep the same street, the same people, and the same light as before the transition. No hard cut.
+ - 00:01.8-00:08.0 The camera sits on the sidewalk at an average adult eye height about 1.5 m above ground, dollying forward at walking pace over the flat pavement. Fixed rig height, level lens, stable horizon. The near pavement and crisp curb stay visible along the bottom; shops and pedestrians to both sides; extended streets and buildings in mid-to-far view. 2–3 near-to-mid pedestrians fully in frame with feet clearly grounded; other passersby walking, chatting, waiting to cross at the sides. Normal parallax between foreground pedestrians and the street; people must not suddenly enlarge or float. Show the full streetscape for at least 6 seconds and end on a lively city at ground level — no fade to black.
+
+forbidden: Forests, live-action photographic style, floating people, airborne feet, lost contact shadows, foot-sliding, limb deformation, empty uninhabited cities, huge empty lots, aerial cameras, rooftop overviews, camera rising or descending, residual black grid or tunnel after the bloom, overexposed white ending, subtitles, logos, watermarks., white flash, overexposure, bloom before the transition, aerial shots, rooftop overview, camera rising or descending, scene rebuilt from black

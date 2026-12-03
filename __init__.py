@@ -13,4 +13,4 @@ from .nodes.nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
 
-print("[BSAI-Magi2] 节点已加载: Preview / Refiner / Check")
+print("[BSAI-Magi2] 节点已加载: Preview / Refiner / Check / Batch / RefVideo")

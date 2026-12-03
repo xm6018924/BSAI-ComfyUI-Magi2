@@ -1,0 +1,26 @@
+[
+  {
+    "name": "A1_race_00_10",
+    "prompt_id": "0a6f4c62-3361-47c7-bb6b-6c6bce68ce44"
+  },
+  {
+    "name": "A2_race_10_20",
+    "prompt_id": "4eeac6ec-b5fd-4515-9ace-30f33beaeabe"
+  },
+  {
+    "name": "A3_race_20_30",
+    "prompt_id": "c5511acd-548a-49ce-be2f-819cd742774a"
+  },
+  {
+    "name": "B1_chase_00_10",
+    "prompt_id": "eb2cff3f-a7fb-4de6-8e62-9d0aedc639cf"
+  },
+  {
+    "name": "B2_chase_10_20",
+    "prompt_id": "a710c85a-d517-4bb6-93a0-d47842d6d3cc"
+  },
+  {
+    "name": "B3_chase_20_30",
+    "prompt_id": "d55b59c0-930c-4630-b139-5f44280ec98a"
+  }
+]

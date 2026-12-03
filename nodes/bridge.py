@@ -89,8 +89,8 @@ def _newest_new_mp4(folder: Path, before: set):
 
 def build_preview_config(prompt, resolution="896x512", steps=100, seed=42,
                          video_length=125, guidance=5.0, audio_guidance=7.0,
-                         flow_shift=7.0):
-    return {
+                         flow_shift=7.0, video_decoder="wan", image_start=None):
+    cfg = {
         "model_type": "magi2",
         "prompt": prompt,
         # 默认的 'PG' 会把 prompt 里每个换行当成一个独立任务；'FG' 表示
@@ -104,11 +104,24 @@ def build_preview_config(prompt, resolution="896x512", steps=100, seed=42,
         "flow_shift": float(flow_shift),
         "seed": int(seed),
     }
+    if str(video_decoder).lower() == "turbo":
+        # SandAI 蒸馏解码器: 1080p 解码约快 2 倍, 代价是平滑区域有淡淡 crosshatch。
+        # 编码(start image / refiner 控制视频)仍然走 Wan2.2 VAE, 不受此影响。
+        cfg["video_decoder"] = "turbo"
+    if image_start:
+        # magi2 preview 的 image_prompt_types_allowed 是 "TS":
+        # 只有文本和起始图两条通道, 没有视频条件, 所以"参考视频"只能落成一张起始帧。
+        p = Path(str(image_start)).expanduser()
+        if p.is_file():
+            cfg["image_start"] = str(p.resolve())
+            cfg["image_prompt_type"] = "S"
+    return cfg
 
 
 def build_refiner_config(preview_video: str, prompt, resolution="1920x1088",
-                         steps=5, seed=42, guidance=2.0, flow_shift=5.0):
-    return {
+                         steps=5, seed=42, guidance=2.0, flow_shift=5.0,
+                         video_decoder="wan"):
+    cfg = {
         "model_type": "magi2_refiner",
         "prompt": prompt,
         "multi_prompts_gen_type": "FG",
@@ -123,6 +136,9 @@ def build_refiner_config(preview_video: str, prompt, resolution="1920x1088",
         "video_prompt_type": "V",
         "audio_prompt_type": "K",
     }
+    if str(video_decoder).lower() == "turbo":
+        cfg["video_decoder"] = "turbo"
+    return cfg
 
 
 def run_job(wangp: Path, config: dict, output_dir: Path = None,
@@ -139,6 +155,12 @@ def run_job(wangp: Path, config: dict, output_dir: Path = None,
     outdir.mkdir(parents=True, exist_ok=True)
 
     cfg_path = wangp / "comfy_magi2_generated.json"
+    try:
+        # 把 NVMe 迁移目录 / ComfyUI models 等候选路径补进 wgp 的 checkpoints_paths
+        from .model_paths import ensure_checkpoints_paths
+        ensure_checkpoints_paths(wangp)
+    except Exception as e:
+        print(f"[Magi2] 补齐权重路径失败(忽略): {e}")
     cfg_path.write_text(json.dumps(config, ensure_ascii=False, indent=4), encoding="utf-8")
 
     stamp = time.strftime("%Y%m%d_%H%M%S")
@@ -229,3 +251,117 @@ def run_job(wangp: Path, config: dict, output_dir: Path = None,
         return False, None, log_text + "\n[未找到新生成的 mp4]"
 
     return True, video, log_text
+
+
+def run_queue(wangp: Path, configs: list, output_dir: Path = None,
+              profile: int = 4, log_cb=None, interrupt_cb=None,
+              poll_seconds: float = 2.0):
+    """把 N 个 config 打包成 list 一次提交, 模型只在开头装载一次。
+
+    wgp.py 的 _parse_settings_json 接受 list 并转成多任务队列, 同一模型的排队任务
+    会复用已装载的权重(卸载时只 unload_all 一次, 留给下一个同模型任务)。
+    refiner 是另一个模型, 所以要和 preview 分两批。
+
+    返回 (ok, [video_path, ...], log_text); 输出按任务完成顺序排列, 数量可能少于
+    configs(某段失败时), 由调用方按长度对齐。
+    """
+    wangp = Path(wangp)
+    py = wangp_python(wangp)
+    outdir = Path(output_dir) if output_dir else default_output_dir(wangp)
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    cfg_path = wangp / "comfy_magi2_queue.json"
+    try:
+        from .model_paths import ensure_checkpoints_paths
+        ensure_checkpoints_paths(wangp)
+    except Exception as e:
+        print(f"[Magi2] 补齐权重路径失败(忽略): {e}")
+    cfg_path.write_text(json.dumps(configs, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    log_path = outdir / f"comfy_magi2_{stamp}.log"
+
+    env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    env["HF_ENDPOINT"] = env.get("HF_ENDPOINT", "https://hf-mirror.com")
+    env["HF_HUB_DISABLE_XET"] = "1"
+    env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
+    env.setdefault("TRITON_CACHE_DIR", str(wangp / "triton_cache"))
+
+    cmd = [str(py), "wgp.py", "--process", str(cfg_path),
+           "--profile", str(profile), "--verbose", "2",
+           "--output-dir", str(outdir)]
+
+    before = _snapshot_mp4(outdir)
+
+    proc = subprocess.Popen(
+        cmd, cwd=str(wangp),
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        env=env, creationflags=CREATE_NO_WINDOW,
+    )
+
+    lines = []
+    interrupted = False
+    offset = 0
+    log_path.touch(exist_ok=True)
+
+    def _pump():
+        try:
+            with open(log_path, "ab") as f:
+                while True:
+                    chunk = proc.stdout.read1(65536)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+                    f.flush()
+        except Exception:
+            pass
+
+    reader = threading.Thread(target=_pump, daemon=True)
+    reader.start()
+
+    try:
+        while True:
+            if log_path.is_file():
+                with open(log_path, "rb") as f:
+                    f.seek(offset)
+                    fresh = f.read()
+                    offset = f.tell()
+                if fresh:
+                    text = fresh.decode("utf-8", errors="replace")
+                    for ln in text.splitlines():
+                        if ln.strip():
+                            lines.append(ln.rstrip())
+                            if log_cb:
+                                log_cb(ln.rstrip())
+
+            if interrupt_cb and interrupt_cb():
+                interrupted = True
+                proc.terminate()
+                break
+
+            if proc.poll() is not None:
+                break
+
+            time.sleep(poll_seconds)
+    finally:
+        try:
+            proc.stdout.close()
+        except Exception:
+            pass
+
+    code = proc.wait()
+    log_text = "\n".join(lines[-600:])
+
+    fresh_videos = [p for p in outdir.glob("*.mp4") if p.name not in before]
+    fresh_videos.sort(key=lambda p: p.stat().st_mtime)
+
+    if interrupted:
+        return False, fresh_videos, log_text + "\n[已中断]"
+    if code != 0 and not fresh_videos:
+        return False, fresh_videos, log_text + f"\n[子进程退出码 {code}]"
+    if not fresh_videos:
+        return False, fresh_videos, log_text + "\n[未找到新生成的 mp4]"
+
+    return True, fresh_videos, log_text

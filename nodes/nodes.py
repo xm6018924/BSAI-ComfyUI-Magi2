@@ -252,30 +252,26 @@ class Magi2Check:
         kernel = wangp / "shared" / "kernels" / "expert_dense_triton.py"
         if kernel.is_file():
             src = kernel.read_text(encoding="utf-8", errors="replace")
-            if re.search(r"major\s*<\s*9", src):
-                ok("MoE kernel 补丁已打")
+            if re.search(r"major\s*<\s*9", src) or "shared_memory_per_block_optin" in src:
+                ok("MoE kernel 共享内存适配已就位")
             else:
-                bad("MoE kernel 补丁未打 —— Ada/Ampere 会在 shared memory 处崩溃")
+                bad("MoE kernel 未适配 —— Ada/Ampere 会在 shared memory 处崩溃")
         else:
             bad(f"缺少 {kernel}")
 
-        # 权重
-        ck = wangp / "ckpts"
-        for name, need in (
-            ("magi2_preview_nvfp4.safetensors", "preview 主权重"),
-            ("magi2_refiner_int8_convrot.safetensors", "refiner 权重"),
-            ("Qwen3.5-27B", "文本编码器"),
-            ("stable-audio-open-1.0", "音频编码器"),
-            ("Wan2.2_VAE.safetensors", "VAE"),
-        ):
-            p = ck / name
-            if p.exists():
+        # 权重（多路径：WanGP/ckpts、NVMe 迁移目录、ComfyUI/models）
+        from .model_paths import WEIGHTS, candidate_ckpt_dirs, find_weight
+        dirs = candidate_ckpt_dirs(wangp)
+        ok(f"权重搜索路径({len(dirs)}): " + " | ".join(str(d) for d in dirs))
+        for name, need in WEIGHTS:
+            p = find_weight(name, dirs)
+            if p is not None:
                 if p.is_file():
-                    ok(f"{name} ({p.stat().st_size / 2**30:.2f} GB)")
+                    ok(f"{name} ({p.stat().st_size / 2**30:.2f} GB) @ {p.parent}")
                 else:
-                    ok(f"{name}/")
+                    ok(f"{name}/ @ {p.parent}")
             else:
-                bad(f"缺少 {name} ({need})")
+                bad(f"缺少 {name} ({need}) — 以上 {len(dirs)} 个目录都没有")
 
         # GPU
         try:
@@ -319,3 +315,10 @@ NODE_DISPLAY_NAME_MAPPINGS = {
 if Magi2Batch is not None:
     NODE_CLASS_MAPPINGS["BSAI_Magi2_Batch"] = Magi2Batch
     NODE_DISPLAY_NAME_MAPPINGS["BSAI_Magi2_Batch"] = "BSAI Magi2 Batch (一键连渲多段)"
+
+try:
+    from .refvideo import Magi2RefVideo
+    NODE_CLASS_MAPPINGS["BSAI_Magi2_RefVideo"] = Magi2RefVideo
+    NODE_DISPLAY_NAME_MAPPINGS["BSAI_Magi2_RefVideo"] = "BSAI Magi2 RefVideo (参考视频->首帧)"
+except Exception as _e:
+    print(f"[Magi2] 参考视频节点加载失败: {_e}")

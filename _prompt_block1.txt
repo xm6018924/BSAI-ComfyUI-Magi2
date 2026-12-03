@@ -1,0 +1,21 @@
+context: A lived-in modern Japanese city street.
+
+A continuous 10-second walk along this street, camera locked at ground-level pedestrian eye level for the whole shot, no rising, no flying, no aerial or rooftop overview. People are already walking on the sidewalk in the very first frame, mid-stride; each weight-bearing foot plants on the pavement with a contact shadow, no floating, no foot-sliding.
+
+aesthetics: style=Refined anime hand-painted backgrounds with clean linework and color blocks, soft cel shading.; mood=lived-in, warm, orderly; color=Warm golden late-afternoon sun, blue sky with white clouds; streetfront shops, cafe terraces, residential buildings, roadside trees, street lamps, benches, bicycle racks, curbs, and sidewalks.
+
+audio: language=None; ambience=light street ambience, footsteps on pavement, distant traffic, soft pedestrian chatter
+
+subjects:
+ - subject 1 | adult pedestrian, near-to-mid shot (sidewalk) :: gender=male; age_group=adult; clothing=casual coat
+ - subject 2 | adult pedestrian, mid distance (sidewalk) :: gender=female; age_group=adult; clothing=light jacket
+ - subject 3 | adult pedestrian waiting to cross (crosswalk) :: gender=male; age_group=adult; clothing=neutral shirt
+
+timeline:
+ - 00:00.0-00:00.3 Pure black space. camera locked at ground-level pedestrian eye level for the whole shot, no rising, no flying, no aerial or rooftop overview.
+ - 00:00.3-00:02.0 The trapezoid screens of the city sidewalk appear from near to far, keeping the reference's block-by-block assembly rhythm. camera locked at ground-level pedestrian eye level for the whole shot, no rising, no flying, no aerial or rooftop overview.
+ - 00:02.0-00:04.7 Rectangular city screens appear one after another on both sides, showing shops, trees, curbs, and walking pedestrians. The camera pushes forward along the curve.
+ - 00:04.7-00:06.9 The upper screens gradually enclose into an incomplete vault; black seams and grids visible. camera locked at ground-level pedestrian eye level for the whole shot, no rising, no flying, no aerial or rooftop overview.
+ - 00:06.9-00:10.0 The camera keeps moving through the city-screen tunnel, keeping the original's slight turn but gradually returning to level view. The screens already hold a coherent ground-level streetscape with pedestrians — not an empty city. The shot ends while still inside the tunnel at ground level: no bloom, no white flash, no overexposure, no fade to black.
+
+forbidden: Forests, live-action photographic style, floating people, airborne feet, lost contact shadows, foot-sliding, limb deformation, empty uninhabited cities, huge empty lots, aerial cameras, rooftop overviews, camera rising or descending, residual black grid or tunnel after the bloom, overexposed white ending, subtitles, logos, watermarks., white flash, overexposure, bloom before the transition, aerial shots, rooftop overview, camera rising or descending, scene rebuilt from black

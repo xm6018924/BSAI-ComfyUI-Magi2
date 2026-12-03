@@ -29,6 +29,7 @@ from .bridge import (
     default_output_dir,
     find_wangp,
     run_job,
+    run_queue,
 )
 
 PREVIEW_RES = ["896x512", "1280x720"]
@@ -127,12 +128,19 @@ def parse_script(script: str, strip_at_refs: bool = True):
     return _clean([("SEG01", text.strip())], strip_at_refs)
 
 
+_RULE_LINE = re.compile(r"(?m)^[ \t]*(?:-{3,}|={3,}|\*{3,}|_{3,})[ \t]*$")
+
+
 def _clean(segs, strip_at_refs):
-    if not strip_at_refs:
-        return segs
+    """剥掉段正文里的 @图N 引用标记和单独成行的分隔线(--- / === / *** / ___)。
+    分隔线在 '### 段名' 分段时不会被吃掉, 留在正文里会被当成提示词噪声。"""
     out = []
     for name, body in segs:
-        out.append((name, _AT_REF.sub("", body)))
+        b = _RULE_LINE.sub("", body or "")
+        if strip_at_refs:
+            b = _AT_REF.sub("", b)
+        b = re.sub(r"\n{3,}", "\n\n", b).strip()
+        out.append((name, b))
     return out
 
 
@@ -214,6 +222,8 @@ class Magi2Batch:
                                                      "tooltip": "确实只有一段时才勾; 否则切不开会直接报错, 不会白跑一小时"}),
                 "auto_segment_seconds": ("BOOLEAN", {"default": True,
                                                      "tooltip": "按每段脚本里的 '0-3秒 3-6秒' 时间码自动决定该段渲几秒; 关掉则统一用 segment_seconds"}),
+                "ref_video": ("STRING", {"default": "",
+                                         "tooltip": "参考视频(原片)路径或已抽好的图片; 只作用于第一段的起始图, 留空=不用"}),
             },
         }
 
@@ -231,7 +241,8 @@ class Magi2Batch:
             preview_resolution="896x512", guidance=5.0, audio_guidance=7.0, flow_shift=7.0,
             refiner_steps=5, refiner_guidance=2.0, refiner_flow_shift=5.0,
             output_dir="", profile=4, skip_existing=True, only_segments="", dry_run=False,
-            strip_at_refs=True, allow_single_segment=False, auto_segment_seconds=True):
+            strip_at_refs=True, allow_single_segment=False, auto_segment_seconds=True,
+            ref_video=""):
 
         raw_len = len((script or "").strip())
         segs = parse_script(script, strip_at_refs=strip_at_refs)
@@ -285,6 +296,26 @@ class Magi2Batch:
         todo = [(i, n, p) for i, (n, p) in enumerate(segs) if picked(i, n)]
         lines.append("本次计划: " + ", ".join(n for _, n, _ in todo))
 
+        # 参考视频: magi2 preview 只有 "TS"(文本+起始图)两条通道, 没有视频条件,
+        # 所以只能抽一帧当第一段的 image_start, 让首帧构图/影调跟原片对齐。
+        ref_img = ""
+        _rv = (ref_video or "").strip().strip('"')
+        if _rv:
+            v = Path(_rv).expanduser()
+            if v.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".bmp") and v.is_file():
+                ref_img = str(v)
+                lines.append(f"参考图: {v.name}")
+            elif v.is_file():
+                try:
+                    from .refvideo import grab_frame
+                    dst = out_root / f"_ref_{_safe_name(v.stem, 0)}.png"
+                    ref_img = str(grab_frame(v, dst, time_sec=0.0, wangp=wangp))
+                    lines.append(f"参考视频: {v.name} -> 首帧 {Path(ref_img).name}")
+                except Exception as e:
+                    lines.append(f"参考视频抽帧失败(忽略): {e}")
+            else:
+                lines.append(f"参考视频不存在, 忽略: {v}")
+
         # 每段的实际时长/帧数; 非 125 帧的单独提示(模型是在 125 帧上训的)
         spans = {}
         for _, n, p in todo:
@@ -322,74 +353,126 @@ class Magi2Batch:
 
         done, skipped, failed = [], [], []
 
-        for k, (i, name, prompt) in enumerate(todo):
+        work = []
+        for i, name, prompt in todo:
             target_glob = list(out_root.glob(f"batch_{name}_*.mp4"))
             if skip_existing and target_glob:
                 skipped.append(name)
                 lines.append(f"\n[{i+1}/{len(segs)}] {name} 已存在, 跳过 -> {target_glob[0].name}")
-                print(f"[Batch] {name} 已存在, 跳过")
-                if pbar:
-                    pbar.update(2)
                 continue
+            work.append((i, name, prompt))
 
-            if mm.processing_interrupted():
-                lines.append("\n[已取消] 停止后续段")
-                break
+        previews = {}
+        # 参考帧只喂给排在最前面的那一段(通常是 01 段), 后面各段靠自己的前后关系
+        ref_target = work[0][1] if (work and ref_img) else None
 
+        def _one_preview(i, name, prompt):
             seg_sec, seg_frames = spans[name]
-            print(f"\n[Batch] ==== {i+1}/{len(segs)} {name}  {seg_sec:g}s / {seg_frames} 帧 ====")
-            lines.append(f"\n[{i+1}/{len(segs)}] {name} 开始 ({seg_sec:g}s / {seg_frames} 帧)")
-
-            cfg_p = build_preview_config(
+            cfg = build_preview_config(
                 prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
                 video_length=seg_frames, guidance=guidance,
                 audio_guidance=audio_guidance, flow_shift=flow_shift,
-            )
-            ok, prev, log1 = run_job(wangp, cfg_p, tmp_out, profile=profile,
-                                     log_cb=_emit,
-                                     interrupt_cb=lambda: mm.processing_interrupted())
+                image_start=(ref_img if name == ref_target else None))
+            ok, prev, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
+                                   interrupt_cb=lambda: mm.processing_interrupted())
+            if ok:
+                previews[name] = Path(prev)
+            else:
+                failed.append(name)
+                lines.append(f"    {name} preview 失败:\n{lg[-600:]}")
             if pbar:
                 pbar.update(1)
-            if not ok:
-                failed.append(name)
-                lines.append(f"    preview 失败:\n{log1[-800:]}")
-                print(f"[Batch] {name} preview 失败, 跳过该段")
-                continue
+            return ok
 
-            cfg_r = build_refiner_config(
-                preview_video=str(prev), prompt=prompt, steps=refiner_steps,
-                seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift,
-            )
-            ok, fin, log2 = run_job(wangp, cfg_r, tmp_out, profile=profile,
-                                    log_cb=_emit,
-                                    interrupt_cb=lambda: mm.processing_interrupted())
-            if pbar:
-                pbar.update(1)
-            if not ok:
-                failed.append(name)
-                lines.append(f"    refiner 失败:\n{log2[-800:]}")
-                print(f"[Batch] {name} refiner 失败")
-                continue
+        finals = {}
+        if work:
+            cfgs_p = []
+            for i, name, prompt in work:
+                seg_sec, seg_frames = spans[name]
+                cfgs_p.append(build_preview_config(
+                    prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
+                    video_length=seg_frames, guidance=guidance,
+                    audio_guidance=audio_guidance, flow_shift=flow_shift,
+                    image_start=(ref_img if name == ref_target else None)))
+            lines.append(f"\n合并提交: {len(work)} 段 preview 打包成一次任务队列(模型只装载一次)")
+            print(f"[Batch] 合并提交 {len(work)} 段 preview")
+            ok1, prevs, log1 = run_queue(wangp, cfgs_p, tmp_out, profile=profile,
+                                         log_cb=_emit,
+                                         interrupt_cb=lambda: mm.processing_interrupted())
+            if ok1 and len(prevs) == len(work):
+                for (i, name, prompt), p in zip(work, prevs):
+                    previews[name] = Path(p)
+                    if pbar:
+                        pbar.update(1)
+                lines.append(f"    合并 preview 全部完成: {len(prevs)} 段")
+            else:
+                lines.append(f"    合并 preview 只成功 {len(prevs)}/{len(work)}, 回退逐段重跑")
+                print(f"[Batch] 合并 preview 部分失败({len(prevs)}/{len(work)}), 回退逐段")
+                if not mm.processing_interrupted():
+                    for i, name, prompt in work:
+                        if mm.processing_interrupted():
+                            break
+                        _one_preview(i, name, prompt)
 
-            dst = out_root / f"batch_{name}_00001_.mp4"
-            try:
-                if dst.exists():
-                    dst.unlink()
-                shutil.move(str(fin), str(dst))
-            except Exception as e:
-                lines.append(f"    移动文件失败({e}), 保留在 {fin}")
-                dst = Path(fin)
+            ref_work = [(i, n, p) for (i, n, p) in work if n in previews]
+            if ref_work:
+                cfgs_r = [build_refiner_config(
+                    preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
+                    seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+                    for (i, n, p) in ref_work]
+                lines.append(f"\n合并提交: {len(ref_work)} 段 refiner 打包成一次任务队列")
+                print(f"[Batch] 合并提交 {len(ref_work)} 段 refiner")
+                ok2, fins, log2 = run_queue(wangp, cfgs_r, tmp_out, profile=profile,
+                                            log_cb=_emit,
+                                            interrupt_cb=lambda: mm.processing_interrupted())
+                if ok2 and len(fins) == len(ref_work):
+                    for (i, n, p), f in zip(ref_work, fins):
+                        finals[n] = Path(f)
+                        if pbar:
+                            pbar.update(1)
+                    lines.append(f"    合并 refiner 全部完成: {len(fins)} 段")
+                else:
+                    lines.append(f"    合并 refiner 只成功 {len(fins)}/{len(ref_work)}, 回退逐段")
+                    for (i, n, p) in ref_work:
+                        if mm.processing_interrupted():
+                            break
+                        cfg = build_refiner_config(
+                            preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
+                            seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+                        ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
+                                              interrupt_cb=lambda: mm.processing_interrupted())
+                        if ok:
+                            finals[n] = Path(fin)
+                        else:
+                            failed.append(n)
+                            lines.append(f"    {n} refiner 失败:\n{lg[-600:]}")
+                        if pbar:
+                            pbar.update(1)
 
-            try:
-                prev.unlink()
-            except Exception:
-                pass
-
-            done.append(name)
-            paths.append(str(dst))
-            size_mb = dst.stat().st_size / 2**20 if dst.exists() else 0
-            lines.append(f"    完成 -> {dst.name} ({size_mb:.1f} MB)")
-            print(f"[Batch] {name} 完成 -> {dst}")
+            for i, name, prompt in work:
+                fin = finals.get(name)
+                if fin is None:
+                    if name not in failed:
+                        failed.append(name)
+                    continue
+                dst = out_root / f"batch_{name}_00001_.mp4"
+                try:
+                    if dst.exists():
+                        dst.unlink()
+                    shutil.move(str(fin), str(dst))
+                except Exception as e:
+                    lines.append(f"    移动文件失败({e}), 保留在 {fin}")
+                    dst = Path(fin)
+                try:
+                    if name in previews and previews[name].exists():
+                        previews[name].unlink()
+                except Exception:
+                    pass
+                done.append(name)
+                paths.append(str(dst))
+                size_mb = dst.stat().st_size / 2**20 if dst.exists() else 0
+                lines.append(f"    {name} 完成 -> {dst.name} ({size_mb:.1f} MB)")
+                print(f"[Batch] {name} 完成 -> {dst}")
 
         lines.append("\n==== 汇总 ====")
         lines.append(f"完成 {len(done)}: " + (", ".join(done) or "-"))
