@@ -1,6 +1,6 @@
 {
   "last_node_id": 3,
-  "last_link_id": 0,
+  "last_link_id": 1,
   "nodes": [
     {
       "id": 2,
@@ -10,18 +10,20 @@
         80
       ],
       "size": [
-        420,
-        240
+        440,
+        620
       ],
       "flags": {},
       "order": 0,
-      "mode": 4,
+      "mode": 0,
       "inputs": [],
       "outputs": [
         {
           "name": "frame_path",
           "type": "STRING",
-          "links": null,
+          "links": [
+            1
+          ],
           "slot_index": 0
         },
         {
@@ -37,6 +39,7 @@
       "widgets_values": [
         "",
         0.0,
+        "",
         "",
         ""
       ]
@@ -55,7 +58,16 @@
       "flags": {},
       "order": 0,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "ref_video",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "ref_video"
+          }
+        }
+      ],
       "outputs": [
         {
           "name": "video_paths",
@@ -125,7 +137,16 @@
       "bgcolor": "#653"
     }
   ],
-  "links": [],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      1,
+      0,
+      "STRING"
+    ]
+  ],
   "groups": [],
   "config": {},
   "extra": {},

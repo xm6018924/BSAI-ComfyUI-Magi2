@@ -11,6 +11,9 @@ BSAI ComfyUI Magi2
 
 from .nodes.nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 
-__all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
+# 前端扩展：给 RefVideo 节点加「加载图片 / 加载视频」两个上传按钮
+WEB_DIRECTORY = "./web"
+
+__all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
 
 print("[BSAI-Magi2] 节点已加载: Preview / Refiner / Check / Batch / RefVideo")
