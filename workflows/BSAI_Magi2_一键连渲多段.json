@@ -1,7 +1,46 @@
 {
-  "last_node_id": 1,
+  "last_node_id": 3,
   "last_link_id": 0,
   "nodes": [
+    {
+      "id": 2,
+      "type": "BSAI_Magi2_RefVideo",
+      "pos": [
+        -520,
+        80
+      ],
+      "size": [
+        420,
+        240
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "frame_path",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "note",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_RefVideo"
+      },
+      "widgets_values": [
+        "",
+        0.0,
+        "",
+        ""
+      ]
+    },
     {
       "id": 1,
       "type": "BSAI_Magi2_Batch",
@@ -56,8 +95,34 @@
         false,
         true,
         false,
-        true
+        true,
+        ""
       ]
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        -520,
+        360
+      ],
+      "size": [
+        420,
+        330
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "【参考视频怎么用】\nmagi2 preview 只接受文本 + 起始图(TS)，没有视频条件通道。\n所以要“拿原片当参考”，只能抽一帧当第一段的起始图：\n  1. 上面那个 RefVideo 节点现在是紫色 bypass 状态，不参与执行。\n  2. 填 video 路径 + time_sec(0=第一帧)，按 Ctrl+B 取消 bypass。\n  3. 它抽出 frame_path，再接到本节点(Batch)的 ref_video 上。\n  4. 也可以直接单跑 RefVideo，把输出的图片路径粘进 ref_video。\nref_video 也可以直接填图片路径，省掉抽帧。留空 = 不用参考。\n只作用于排在最前面的那一段，后面的段靠自己的前后关系。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
     }
   ],
   "links": [],
