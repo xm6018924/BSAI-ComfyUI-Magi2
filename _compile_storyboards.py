@@ -46,6 +46,79 @@ _CUT_LABEL = re.compile(r"^\s*(?:cut(?:\s+to|\s+back\s+to)?|match\s+cut)\s+", re
 _CAM_WORD = re.compile(r"\b(camera|lens|zoom(?:ing)?|pans?|tilts?|dolly|crane(?:s|d)?|"
                        r"tracking shot|handheld|focus pull|re-?fram(?:e|ing)|push(?:es)? in)\b", re.I)
 
+# 投影类主体(全息/光形)检测: 这类块的透明度措辞会渗到真人身上, 要单独收口
+PROJECTION_MARK = re.compile(r"(projected|projection|hologra|made of light|blue-white light)", re.I)
+
+# 透明措辞一律改成不透明/光形正向描述: 模型只吃正向词, "半透明"会被搬到真人身上
+_PURIFY = [
+    (r"thirty percent translucent", "cut from crisp blue-white light"),
+    (r"semi-?transparent", "opaque"),
+    (r"a sheer hem", "a plain hem"),
+    (r"\bsheer\b", "opaque"),
+    (r"\btranslucent\b", "light-formed"),
+    (r"a light-formed bust", "a bust of blue-white light"),
+    (r"\bthe bust's\b", "the panel's"),
+    (r"\bthe bust\b", "the panel portrait"),
+    (r"\bthe projected bust\b", "the panel portrait"),
+    (r"holographic bust", "projected bust"),
+    (r"holographic terminal", "projector terminal"),
+    (r"holographic", "projected"),
+    (r"a light-formed panel", "a panel of blue-white light"),
+    (r"faint rim glow", "crisp bright edge"),
+    (r"\bsee-through\b", "opaque"),
+    (r"\ba opaque\b", "an opaque"),
+    (r"\ba light-formed\b", "a figure of blue-white light"),
+]
+
+
+def purify(text):
+    for pat, rep in _PURIFY:
+        text = re.sub(pat, rep, text, flags=re.I)
+    return text
+
+
+# 一块 10 秒只许出现一个真人: 投影人(全息老者)降级为"面板里的平面肖像",
+# 否则第二具人形会以半透明重边/倒影的形式渗到真人身上(实测 ST03_A 就是这样翻车的)
+SUBJECT_OVERRIDE = {
+    ("分镜03", "<subject 3>"): dict(
+        description="a still portrait of an older man shown flat inside the glowing panel",
+        appearance_details=("a flat two-dimensional picture inside the glowing rectangle, hard "
+                            "bright pixel edges along the collar, contained in the frame"),
+        clothing="a dark high-collared jacket drawn in flat blue-white pixels",
+    ),
+}
+
+TIMELINE_OVERRIDE = {
+    ("分镜03", 6.0): (
+        "The panel fills out into a tall rectangle of blue-white light and a still portrait of an "
+        "older man settles inside it, flat and sharp-edged; <subject 2> lunges at the bright panel, "
+        "passes through the open light beside it, clips <object 2> with his head and yelps; "
+        "<subject 1> turns toward the panel and speaks first."),
+    ("分镜03", 9.0): (
+        "Inside the panel the portrait switches to a second still frame and holds, its lips moving "
+        "once while the summons plays out through the terminal speaker; <subject 2> pops his head "
+        "around the table and barks three times; <subject 1> presses his crown with one hand while "
+        "her pupils tighten and her fingertips hover at the panel edge."),
+    ("分镜03", 12.0): (
+        "<subject 1> sweeps her hand across the panel and its light breaks into settling specks; she "
+        "turns and walks toward the hall with her hem swinging, <subject 2> trotting at her ankle."),
+}
+
+DESC_OVERRIDE = {
+    "分镜03": [
+        (r"projects a (?:translucent|holographic|light-formed)?\s*bust[^.;]*?invitation",
+         "lights a tall blue-white panel above the table that carries the invitation"),
+        (r"holographic terminal", "projector terminal"),
+    ],
+}
+
+
+def _ov(table, src_key, key):
+    for (sk, k2), v in table.items():
+        if src_key.startswith(sk) and k2 == key:
+            return v
+    return None
+
 
 def deghost_text(text):
     """剥掉段描写里的机位/景别语言。
@@ -78,16 +151,29 @@ def parse_range(s):
 
 def sq(s, limit=None):
     s = " ".join(str(s or "").split())
-    return s[:limit] if limit else s
+    if not limit or len(s) <= limit:
+        return s
+    # 按词边界截断, 不要把单词切成 "re" 这种半截
+    head = s[:limit]
+    cut = head.rsplit(" ", 1)[0].rstrip(",;:-")
+    # 若截断点前有完整句, 收在句号上, 不要留 "against." 这种残句
+    if "." in cut[:-1]:
+        cut = cut[:cut.rindex(".") + 1]
+    else:
+        cut = cut + "."
+    return cut
 
 
-def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=None):
+def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=None, src_key=""):
     """block_idx 从 1 开始；block_start/end 是原始分镜里的绝对秒。"""
     g = data["global_layer"]
     segs = data["dynamic_layer"]["timeline_segments"]
 
     context = sq(g.get("context"), 180)
-    desc = sq(g.get("description"), 320)
+    raw_desc = str(g.get("description") or "")
+    for pat, rep in DESC_OVERRIDE.get(next((k for k in DESC_OVERRIDE if src_key.startswith(k)), ""), []):
+        raw_desc = re.sub(pat, rep, raw_desc, flags=re.I)
+    desc = sq(raw_desc, 320)
 
     a = g.get("aesthetics", {})
     aesthetics = (f"style={sq(a.get('style'))}; contrast={sq(a.get('contrast'))}; "
@@ -116,17 +202,18 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
         lo = max(s0, block_start)
         hi = min(s1, block_end)
         clipped_tail = hi < s1 - 0.05
-        text = sq(b.get("segment_description"), 320)
+        ov = _ov(TIMELINE_OVERRIDE, src_key, round(s0, 1))
+        text = ov if ov else sq(b.get("segment_description"), 320)
         if ANTI_GHOST:
             text = deghost_text(text)
         if clipped_tail:
             # 只保留这个节拍最前面的动作，然后明确收尾，避免 1 秒里塞 3 秒的动作
             clauses = [c.strip() for c in re.split(r"(?<=;)\s+", text) if c.strip()]
-            text = " ".join(clauses[:2])
+            text = " ".join(clauses[:2]).rstrip(";, ")
             if not text.endswith("."):
                 text += "."
-            text += (" The take ends right here, still inside this same beat: no fade to black, "
-                     "no white flash, no bloom, no cut, no camera reset.")
+            text += (" The take ends right here, still inside this same beat: the same framing "
+                     "and the same motion carry straight on to the last frame.")
             tail_clipped = True
         cam = b.get("camera_delta", {})
         mv = cam.get("camera_movement", {}) or {}
@@ -150,20 +237,27 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
     # 块尾收口：A 块若已在上面的节拍里收尾，就不再重复加锚点
     if block_idx < n_blocks and not tail_clipped:
         lines_tl.append((max(0.0, (block_end - block_start) - 1.0), block_end - block_start,
-                         "the take ends on this beat still inside the same continuous motion: "
-                         "no fade to black, no white flash, no bloom, no cut, no camera reset."))
+                         "the take ends on this beat, still inside the same continuous motion "
+                         "and the same framing."))
     elif block_idx >= n_blocks:
         # B 块只取前 5 秒，剩下 5 秒给模型一个"顺其自然滑走"的指令，避免它自己加戏
         start_extra = max(0.0, (used_end or block_end) - block_start)
         lines_tl.append((start_extra, max(start_extra + 0.1, BLOCK),
                          "the motion simply continues along the same trajectory at the same pace; "
-                         "nothing new enters, nobody moves to a new room, no cuts, no speed change, "
-                         "no fade, no flash, no freeze."))
+                         "the same subject, the same room and the same light stay in the frame "
+                         "to the last moment."))
 
     # subjects / objects
     subj_lines = []
+    has_proj_subject = False
     for s in g.get("alive_subjects_static", []):
-        va = s.get("visual_attributes", {}) or {}
+        va = dict(s.get("visual_attributes", {}) or {})
+        sdesc = sq(s.get("description"), 90)
+        so = _ov(SUBJECT_OVERRIDE, src_key, s.get("subject_id"))
+        if so:
+            has_proj_subject = True
+            va.update({k: v for k, v in so.items() if k != "description"})
+            sdesc = so.get("description", sdesc)
         bits = []
         for k, label in (("gender", "gender"), ("age_group", "age"), ("ethnicity", "ethnicity"),
                          ("facial_features", "face"), ("clothing", "clothing"),
@@ -171,7 +265,7 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
             if va.get(k) and str(va.get(k)).lower() not in ("n/a", "none"):
                 bits.append(f"{label}={sq(va.get(k), 120)}")
         subj_lines.append(
-            f" - {s.get('subject_id')} | {sq(s.get('description'), 90)} :: " + "; ".join(bits)
+            f" - {s.get('subject_id')} | {sdesc} :: " + "; ".join(bits)
         )
 
     obj_lines = []
@@ -196,16 +290,23 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
     # 正文
     body = f"{desc} A single continuous {BLOCK:g}-second take, one unbroken shot."
     if ANTI_GHOST:
-        body += (" One body per person, one pair of hands, one clear silhouette at any moment; "
-                 "every limb belongs to exactly one body.")
+        _allsub = " ".join(str(x.get("description", "")) for x in g.get("alive_subjects_static", []))
+        if "woman" in _allsub:
+            body += (" The woman appears exactly once in the frame at every moment: one head, one "
+                     "pair of arms, one pair of legs, one white dress, one continuous crisp outline.")
+        elif "dog" in _allsub.lower():
+            body += (" The dog appears exactly once in the frame at every moment: one head, four "
+                     "legs, one tail, one red collar with a small brass bell, one continuous crisp "
+                     "outline.")
         if first_cam:
-            body += (f" Camera: one slow continuous {first_cam}; the camera keeps travelling "
-                     f"for the whole ten seconds without stopping and never switches to a "
-                     f"second angle, so there is only ever one viewpoint.")
+            # 大幅运镜会在 40 步采样里留下主体拖影(实测 ST03_A 3.2s 处多出第二个白裙人形),
+            # 改成"整段只走一步"的缓移: 画面仍有生命感, 但不给模型留旧位置残影
+            body += (" Camera: one single slow drift forward across the whole ten seconds, no "
+                     "more than a single step, at the same eye height and the same focal length; "
+                     "one framing holds from the first frame to the last.")
     if block_idx > 1:
         body += (" This shot continues the previous frame directly: the room, the light, "
-                 "the subjects and the props are already in place, so no rebuilding, "
-                 "no re-introduction, no re-staging.")
+                 "the subjects and the props are already in place in the very first frame.")
     else:
         body += " The action is already underway in the very first frame, mid-motion."
 
@@ -231,17 +332,20 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
         else:
             lines.append(f" - {tc(lo)}-{tc(hi)} {text}")
 
-    forbidden = ("changing faces, changing hairstyles, changing clothing, changing body proportions, "
-                 "duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, "
-                 "double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, "
-                 "semi-transparent duplicate figures, motion trails, more than one pair of hands per person, "
-                 "time-remapped or blended multi-exposure frames, "
-                 "text, subtitles, watermarks, logos, UI overlays, "
-                 "scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, "
-                 "jump cuts, hard cuts to another location, camera teleporting or resetting, "
-                 "speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs")
-    lines += ["", f"forbidden: {forbidden}"]
-    return "\n".join(lines).strip()
+    # 正向连续性声明：模型只吃正向描述，负向词表反而会把缺陷概念写进条件里
+    continuity = (
+        "continuity: every person in the room is solid and fully opaque — the white silk dress "
+        "reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each "
+        "keep one continuous crisp outline, and her body casts one soft shadow on the floor; "
+        "the same face, the same hairstyle and the same clothing carry from the first frame to the "
+        "last; the room, the furniture and the light keep their exact positions; the take runs "
+        "straight through in real time at a natural pace")
+    if has_proj_subject or PROJECTION_MARK.search(body + "\n".join(subj_lines)):
+        continuity += ("; the older man appears only as a flat lit picture printed inside the "
+                       "bright rectangle of the panel, hard clean edges, as flat as a lit poster, "
+                       "and that rectangle stands completely separate from the woman")
+    lines += ["", continuity]
+    return purify("\n".join(lines).strip())
 
 
 def main():
@@ -257,9 +361,9 @@ def main():
         name_a = f"{key}_A"
         name_b = f"{key}_B"
 
-        blocks_out.append((name_a, compile_caption(data, 1, 2, 0.0, min(BLOCK, dur), None)))
+        blocks_out.append((name_a, compile_caption(data, 1, 2, 0.0, min(BLOCK, dur), None, f.name)))
         if dur > BLOCK:
-            blocks_out.append((name_b, compile_caption(data, 2, 2, BLOCK, dur, dur)))
+            blocks_out.append((name_b, compile_caption(data, 2, 2, BLOCK, dur, dur, f.name)))
 
     parts = []
     for i, (name, cap) in enumerate(blocks_out, 1):
@@ -275,3 +379,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
