@@ -32,7 +32,9 @@ def main():
         "auto_segment_seconds": False, "chain_segments": True,
         "dry_run": False, "allow_single_segment": True, "skip_existing": True,
         "only_segments": "ST02,ST03,ST04,ST05,ST06,ST07,ST08,ST09,ST10",
-        "profile": 4, "preview_resolution": "896x512", "refiner_steps": 5}}}
+        "profile": 4, "preview_resolution": "896x512", "refiner_steps": 5,
+        "guidance": 5.0, "audio_guidance": 7.0, "flow_shift": 5.0,
+        "refiner_flow_shift": 5.0}}}
     req = urllib.request.Request(BASE + "/prompt",
                                  data=json.dumps({"prompt": payload, "client_id": "rest"}).encode(),
                                  headers={"Content-Type": "application/json"})

@@ -1,7 +1,7 @@
 ### ST01_A
 context: A single continuous take inside a high-rise apartment living room at dusk, as the room lights come up against the fading city.
 
-A young woman in a white silk slip dress reads on the arm of a grey sofa while a small brown-and-white dog trots over with a suede slipper. Slow crane-in from the glass at dusk, warm 3000K lamp against cool blue twilight, restrained saturation, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A young woman in a white silk slip dress reads on the arm of a grey sofa while a small brown-and-white dog trots over with a suede slipper. Slow crane-in from the glass at dusk, warm 3000K lamp against cool blue twilight, restrained saturation, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera crane-in with tilt down, forward and downward along a shallow arc, slow and continuous — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=warm 3000K amber lamp pool against cool blue dusk through the glass; mood=quiet domestic warmth with a playful undertow
 
@@ -20,17 +20,25 @@ objects:
  - <object 2> | a hardcover book with a cream jacket :: shape=cream cover with a thick cream page block and a red ribbon marker; texture=matte paper with a lightly scuffed spine; size=two hand-widths across
 
 timeline:
- - 00:00.0-00:03.0 The camera cranes in and tilts down from the blue city dusk through the glass onto the living room floor, revealing <subject 1> reading on the sofa arm while <subject 2> trots in from frame left with <object 1> in his mouth; the beat settles with the slipper reaching her bare foot. (camera crane-in with tilt down, forward and downward along a shallow arc, slow and continuous; composition medium-wide, woman at frame right, dog entering from frame left) Background: city lights come up window by window behind the glass, with the lamp hum holding under the room tone.
- - 00:03.0-00:06.0 A dutch angle and a slow push-in tighten on <subject 2> as he sets <object 1> down, sits tall and nudges the slipper up onto <subject 1>'s knee to show off; she lowers <object 2> and looks down at him. (camera dolly-in, forward along a slightly canted axis, slow and even; composition medium shot, dog at frame center, her knee at frame right edge) Background: the city glow keeps rising behind the glass while the lamp pool stays fixed.
- - 00:06.0-00:09.0 <subject 1> lifts <object 1>, turns it once, sets it down and returns to <object 2>; <subject 2> pushes his nose across the pages, shoves the slipper back onto her knee and holds a wounded look. She speaks one line. (camera dolly-in, forward, very slow; composition close shot, her face at frame right, the dog's head entering from lower center) Background: dusk deepens behind the glass while the lamp pool holds steady.
- - 00:09.0-00:10.0 <subject 2> turns his back, drops his tail and buries his nose in his paws; <subject 1> laughs, leans down and rubs his crown, and speaks one line. He spins around at once and pushes his nose into her palm. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera handheld follow, left and slightly down, matching his motion, gentle, with visible hand-held sway; composition medium shot, dog at frame center, her hand entering from frame right) Background: the city glow settles into blue night, the lamp pool unchanged.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+revealing <subject 1> reading on the sofa arm while <subject 2> trots in from frame left with <object 1> in his mouth; the beat settles with the slipper reaching her bare foot. Background: city lights come up window by window behind the glass, with the lamp hum holding under the room tone.
+
+00:03.0-00:06.0
+A dutch angle and a slow push-in tighten on <subject 2> as he sets <object 1> down, sits tall and nudges the slipper up onto <subject 1>'s knee to show off; she lowers <object 2> and looks down at him. Background: the city glow keeps rising behind the glass while the lamp pool stays fixed.
+
+00:06.0-00:09.0
+<subject 1> lifts <object 1>, turns it once, sets it down and returns to <object 2>; <subject 2> pushes his nose across the pages, shoves the slipper back onto her knee and holds a wounded look. She speaks one line. Background: dusk deepens behind the glass while the lamp pool holds steady.
+
+00:09.0-00:10.0
+<subject 2> turns his back, drops his tail and buries his nose in his paws; <subject 1> laughs, leans down and rubs his crown, and speaks one line. He spins around at once and pushes his nose into her palm. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: the city glow settles into blue night, the lamp pool unchanged.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST01_B
 context: A single continuous take inside a high-rise apartment living room at dusk, as the room lights come up against the fading city.
 
-A young woman in a white silk slip dress reads on the arm of a grey sofa while a small brown-and-white dog trots over with a suede slipper. Slow crane-in from the glass at dusk, warm 3000K lamp against cool blue twilight, restrained saturation, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A young woman in a white silk slip dress reads on the arm of a grey sofa while a small brown-and-white dog trots over with a suede slipper. Slow crane-in from the glass at dusk, warm 3000K lamp against cool blue twilight, restrained saturation, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera handheld follow, left and slightly down, matching his motion, gentle, with visible hand-held sway — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=warm 3000K amber lamp pool against cool blue dusk through the glass; mood=quiet domestic warmth with a playful undertow
 
@@ -49,16 +57,22 @@ objects:
  - <object 2> | a hardcover book with a cream jacket :: shape=cream cover with a thick cream page block and a red ribbon marker; texture=matte paper with a lightly scuffed spine; size=two hand-widths across
 
 timeline:
- - 00:00.0-00:02.0 <subject 2> turns his back, drops his tail and buries his nose in his paws; <subject 1> laughs, leans down and rubs his crown, and speaks one line. He spins around at once and pushes his nose into her palm. (camera handheld follow, left and slightly down, matching his motion, gentle, with visible hand-held sway; composition medium shot, dog at frame center, her hand entering from frame right) Background: the city glow settles into blue night, the lamp pool unchanged.
- - 00:02.0-00:05.0 The camera eases into a medium-wide and holds as <subject 2> circles her feet once and sits on her instep with his tail up; <subject 1> looks down and they go still in the lamp light while the city glitters outside. (camera pull-back, backward and slightly up along the room axis, slow, easing to a full stop; composition medium-wide, woman at frame right, dog at her feet, glass wall filling the left) Background: window lights keep flickering on across the city, the lamp pool holds.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+<subject 2> turns his back, drops his tail and buries his nose in his paws; <subject 1> laughs, leans down and rubs his crown, and speaks one line. He spins around at once and pushes his nose into her palm. Background: the city glow settles into blue night, the lamp pool unchanged.
+
+00:02.0-00:05.0
+<subject 1> looks down and they go still in the lamp light while the city glitters outside. Background: window lights keep flickering on across the city, the lamp pool holds.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST02_A
 context: A single continuous take in the same high-rise living room later that evening, as dusk tips into night outside the glass.
 
-A small dog tips a biscuit tin off the coffee table and spills biscuits across the floor, then bolts around the sofa while a young woman in a white silk slip dress gives chase. Slow tilt-and-crane from the window into the room, warm 3000K lamp against cool blue night, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A small dog tips a biscuit tin off the coffee table and spills biscuits across the floor, then bolts around the sofa while a young woman in a white silk slip dress gives chase. Slow tilt-and-crane from the window into the room, warm 3000K lamp against cool blue night, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera tilt down with crane-in, downward and forward along a shallow arc, slow and continuous — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=amber lamp pool against deep blue night glass and pale grey oak; mood=domestic comedy played warm and light
 
@@ -77,17 +91,25 @@ objects:
  - <object 2> | round shortbread biscuits :: shape=pale golden discs with scalloped edges; texture=dry crumbly surface with sugar crystals; size=a little wider than a thumb
 
 timeline:
- - 00:00.0-00:03.0 The camera tilts down from the blue night glass and cranes into the room as <subject 2> seizes <object 1> by the rim, whips his head and tips it over, spilling <object 2> across the floorboards; <subject 1> lifts her eyes from the book as he trots to her hand with one biscuit in his mouth. (camera tilt down with crane-in, downward and forward along a shallow arc, slow and continuous; composition medium-wide, woman at frame right, tin and dog at frame center) Background: city lights hold steady behind the glass, the lamp pool unchanged.
- - 00:03.0-00:06.0 A slow push-in holds on <subject 1> as she sets the book down, plants both hands on her hips and speaks one line at <subject 2>, who dribbles crumbs, then licks the floorboards clean one crumb at a time. (camera dolly-in, forward, slow and even; composition close shot, woman at frame right, dog's head low at frame left) Background: night glass and lamp pool hold steady behind them.
- - 00:06.0-00:09.0 <subject 2> bolts with the last half biscuit; <subject 1> takes two barefoot steps after him, and he circles the sofa once before flopping onto his back with all four paws up and the biscuit still in his teeth. She stops in front of him and pokes his belly. (camera tracking, right then arcing left around the sofa, moderate, matching his speed; composition medium shot, dog at frame center, woman entering from frame right) Background: the lamp pool slides across the floorboards as the chase crosses it.
- - 00:09.0-00:10.0 Handheld at eye level: <subject 1> bends, takes the last half biscuit from his teeth, eats it and lifts one brow; <subject 2> stares at his empty mouth and lets out a wounded whine. She speaks one line. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera handheld follow, down and forward with her bend, gentle, with hand-held sway; composition medium shot, her head at frame right, his upturned face at lower center) Background: the city glitter holds behind the glass, the lamp pool steady.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+whips his head and tips it over, spilling <object 2> across the floorboards; <subject 1> lifts her eyes from the book as he trots to her hand with one biscuit in his mouth. Background: city lights hold steady behind the glass, the lamp pool unchanged.
+
+00:03.0-00:06.0
+A slow push-in holds on <subject 1> as she sets the book down, plants both hands on her hips and speaks one line at <subject 2>, who dribbles crumbs, then licks the floorboards clean one crumb at a time. Background: night glass and lamp pool hold steady behind them.
+
+00:06.0-00:09.0
+<subject 2> bolts with the last half biscuit; <subject 1> takes two barefoot steps after him, and he circles the sofa once before flopping onto his back with all four paws up and the biscuit still in his teeth. She stops in front of him and pokes his belly. Background: the lamp pool slides across the floorboards as the chase crosses it.
+
+00:09.0-00:10.0
+<subject 2> stares at his empty mouth and lets out a wounded whine. She speaks one line. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: the city glitter holds behind the glass, the lamp pool steady.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST02_B
 context: A single continuous take in the same high-rise living room later that evening, as dusk tips into night outside the glass.
 
-A small dog tips a biscuit tin off the coffee table and spills biscuits across the floor, then bolts around the sofa while a young woman in a white silk slip dress gives chase. Slow tilt-and-crane from the window into the room, warm 3000K lamp against cool blue night, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A small dog tips a biscuit tin off the coffee table and spills biscuits across the floor, then bolts around the sofa while a young woman in a white silk slip dress gives chase. Slow tilt-and-crane from the window into the room, warm 3000K lamp against cool blue night, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera handheld follow, down and forward with her bend, gentle, with hand-held sway — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=amber lamp pool against deep blue night glass and pale grey oak; mood=domestic comedy played warm and light
 
@@ -106,16 +128,22 @@ objects:
  - <object 2> | round shortbread biscuits :: shape=pale golden discs with scalloped edges; texture=dry crumbly surface with sugar crystals; size=a little wider than a thumb
 
 timeline:
- - 00:00.0-00:02.0 Handheld at eye level: <subject 1> bends, takes the last half biscuit from his teeth, eats it and lifts one brow; <subject 2> stares at his empty mouth and lets out a wounded whine. She speaks one line. (camera handheld follow, down and forward with her bend, gentle, with hand-held sway; composition medium shot, her head at frame right, his upturned face at lower center) Background: the city glitter holds behind the glass, the lamp pool steady.
- - 00:02.0-00:05.0 <subject 2> flips upright, launches into her arms and buries his muzzle under her chin with his tail whipping; <subject 1> rubs his crown and looks out at the city while the camera pulls back and settles on the glass wall with the night lights beyond. (camera pull-back, backward and slightly left along the room axis, slow, easing to a stop; composition medium-wide opening into a wide, the pair at frame right, the glass wall filling the left two thirds) Background: city lights hold as the frame widens to the full glass wall.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+<subject 2> stares at his empty mouth and lets out a wounded whine. She speaks one line. Background: the city glitter holds behind the glass, the lamp pool steady.
+
+00:02.0-00:05.0
+<subject 2> flips upright, launches into her arms and buries his muzzle under her chin with his tail whipping; Background: city lights hold as the frame widens to the full glass wall.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST03_A
 context: A single continuous take inside the high-rise apartment deep at midnight, as a holographic summons assembles in the living room.
 
-A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim holographic terminal wakes on the metal side table and projects a translucent bust that delivers an invitation. Slow crane-in from the city night, cold blue moonlight against one warm lamp, re A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim holographic terminal wakes on the metal side table and projects a translucent bust that delivers an invitation. Slow crane-in from the city night, cold blue moonlight against one warm lamp, re A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera crane-in, forward through the room axis, slow and continuous — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright holographic core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
 
@@ -135,17 +163,25 @@ objects:
  - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
 
 timeline:
- - 00:00.0-00:03.0 The camera cranes in from the city lights through the glass to the room floor, revealing <subject 1> standing at the window in moonlight with <subject 2> curled at her feet; the beat settles on her still silhouette and the sleeping dog. (camera crane-in, forward through the room axis, slow and continuous; composition medium-wide, woman at frame center left, glass wall behind her) Background: city lights hold steady and a low lamp glow sits in the far corner.
- - 00:03.0-00:06.0 The terminal on <object 2> wakes with a cold flare and throws a grid of light across the wall; <subject 1> turns her head at the sound and <subject 2> bolts upright with his ears up and his tail stiff. (camera dolly-in with dutch tilt, forward and slightly right, slow, tightening as the light rises; composition medium close, woman at frame left, terminal flaring at frame right) Background: the grid of projection light crawls across the pale wall behind the sofa.
- - 00:06.0-00:09.0 The invitation assembles and <subject 3> takes shape above the table; <subject 2> lunges at the projection, passes clean through the light column, strikes <object 2> with his head and yelps. <subject 1> turns to the bust and speaks first. (camera dolly-in, forward, very slight, slow and steady; composition medium close, over her shoulder from frame left onto the bust at frame right) Background: the wall grid stabilises into a slow crawl as particles settle.
- - 00:09.0-00:10.0 Reverse angle: <subject 3> turns to face her, scan lines crawling over his silver hair, and raises one hand to deliver the summons; <subject 2> pops his head around the table and barks;. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera dolly-in, forward, very slight, slow and steady; composition medium close, bust at frame right, woman at frame left in soft focus) Background: the grid on the wall slides slowly with the bust's turn.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+revealing <subject 1> standing at the window in moonlight with <subject 2> curled at her feet; the beat settles on her still silhouette and the sleeping dog. Background: city lights hold steady and a low lamp glow sits in the far corner.
+
+00:03.0-00:06.0
+The terminal on <object 2> wakes with a cold flare and throws a grid of light across the wall; <subject 1> turns her head at the sound and <subject 2> bolts upright with his ears up and his tail stiff. Background: the grid of projection light crawls across the pale wall behind the sofa.
+
+00:06.0-00:09.0
+The invitation assembles and <subject 3> takes shape above the table; <subject 2> lunges at the projection, passes clean through the light column, strikes <object 2> with his head and yelps. <subject 1> turns to the bust and speaks first. Background: the wall grid stabilises into a slow crawl as particles settle.
+
+00:09.0-00:10.0
+<subject 3> turns to face her, scan lines crawling over his silver hair, and raises one hand to deliver the summons; <subject 2> pops his head around the table and barks;. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: the grid on the wall slides slowly with the bust's turn.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST03_B
 context: A single continuous take inside the high-rise apartment deep at midnight, as a holographic summons assembles in the living room.
 
-A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim holographic terminal wakes on the metal side table and projects a translucent bust that delivers an invitation. Slow crane-in from the city night, cold blue moonlight against one warm lamp, re A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim holographic terminal wakes on the metal side table and projects a translucent bust that delivers an invitation. Slow crane-in from the city night, cold blue moonlight against one warm lamp, re A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera dolly-in, forward, very slight, slow and steady — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright holographic core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
 
@@ -165,16 +201,22 @@ objects:
  - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
 
 timeline:
- - 00:00.0-00:02.0 Reverse angle: <subject 3> turns to face her, scan lines crawling over his silver hair, and raises one hand to deliver the summons; <subject 2> pops his head around the table and barks; <subject 1> presses his crown with one hand while her pupils tighten and her fingertips hover at the invitation edge. (camera dolly-in, forward, very slight, slow and steady; composition medium close, bust at frame right, woman at frame left in soft focus) Background: the grid on the wall slides slowly with the bust's turn.
- - 00:02.0-00:05.0 <subject 1> sweeps her hand across the panel and the projection dissolves into settling particles; she turns and walks toward the hall with her hem swinging, <subject 2> trotting at her ankle. The camera holds on the empty glass wall with the city beyond. (camera static with a small pan left, pans a few degrees left, then locks, slow, then still; composition medium-wide on the glass wall, her exit tracked at the left edge) Background: the wall grid fades out and the city lights return to full presence.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+<subject 3> turns to face her, scan lines crawling over his silver hair, and raises one hand to deliver the summons; <subject 2> pops his head around the table and barks; <subject 1> presses his crown with one hand while her pupils tighten and her fingertips hover at the invitation edge. Background: the grid on the wall slides slowly with the bust's turn.
+
+00:02.0-00:05.0
+<subject 1> sweeps her hand across the panel and the projection dissolves into settling particles; she turns and walks toward the hall with her hem swinging, <subject 2> trotting at her ankle Background: the wall grid fades out and the city lights return to full presence.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST04_A
 context: A single continuous take inside a walk-in wardrobe late at night, as a woman changes and a small dog refuses to let her out of his sight.
 
-A young woman in a white silk slip dress crosses a warm-lit wardrobe while a small dog sticks to her ankle; she changes behind a mirror while he covers his eyes, then panics at the door. Warm 3000K downlights on pale oak, matte dark cabinetry, cold mirror sheen, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A young woman in a white silk slip dress crosses a warm-lit wardrobe while a small dog sticks to her ankle; she changes behind a mirror while he covers his eyes, then panics at the door. Warm 3000K downlights on pale oak, matte dark cabinetry, cold mirror sheen, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera crane-in with a slow pan right, forward and right along the rail, slow and continuous — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with soft shadow roll-off; saturation=restrained, warm wood against cool mirror; color=warm amber downlight on pale brown oak with a cold grey mirror sheen; mood=intimate late-night comedy, fond and a little chaotic
 
@@ -194,17 +236,25 @@ objects:
  - <object 3> | a low upholstered stool :: shape=pale linen cushion on dark wooden legs; texture=tightly woven linen with worn corners; size=knee height, wide enough for one person
 
 timeline:
- - 00:00.0-00:03.0 The camera cranes in from the dark cabinetry along the hung rail to reveal <subject 1> entering barefoot with her sheer hem drifting, <subject 2> pressed so close to her ankle that his nose nearly touches her heel; the beat settles at the mirror. (camera crane-in with a slow pan right, forward and right along the rail, slow and continuous; composition medium-wide along the wardrobe axis, woman entering at frame left) Background: hangers tick against the rail and the mirror holds a cold vertical sheen.
- - 00:03.0-00:06.0 <subject 1> stops at the mirror, turns, plants both hands on her hips and speaks one line down at <subject 2>; he tilts his head, hops onto <object 3>, turns his back and covers his eyes with both front paws while his ears stay straight up and one eye peeks between them. (camera dolly-in, forward toward the mirror, slow and even; composition medium close over her shoulder, both her face and his back reflected) Background: the mirror doubles the warm downlight and the dark cabinetry.
- - 00:06.0-00:09.0 Framed on the mirror from the shoulders down, <object 1> slides off and pools at her ankles as she stands in a black satin bandeau and shorts and bends to gather it; <subject 2> drops his paws, leaps off the stool and paws at the door whining, certain she is slipping away. She turns and speaks. (camera dolly-in, forward, drifting left toward the door, slow and even; composition medium close on her reflection from the shoulders down, the door at frame left) Background: the mirror holds her doubled shape and the cabinetry stays dark and still.
- - 00:09.0-00:10.0 Handheld at dog height: <subject 2> charges back, takes <object 2> in his teeth and drags it toward the door with all four paws digging in; <subject 1> catches him by the scruff, the skirt drops free and his paws pedal in mid-air while she speaks one line. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera handheld follow, left and slightly up with the lift, quick, with hand-held sway; composition medium shot, dog at frame center, her arm entering from frame right) Background: the hung rail rocks a few degrees from the tug and settles.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+<subject 2> pressed so close to her ankle that his nose nearly touches her heel; the beat settles at the mirror. Background: hangers tick against the rail and the mirror holds a cold vertical sheen.
+
+00:03.0-00:06.0
+<subject 1> stops at the mirror, turns, plants both hands on her hips and speaks one line down at <subject 2>; Background: the mirror doubles the warm downlight and the dark cabinetry.
+
+00:06.0-00:09.0
+Framed on the mirror from the shoulders down, <object 1> slides off and pools at her ankles as she stands in a black satin bandeau and shorts and bends to gather it; <subject 2> drops his paws, leaps off the stool and paws at the door whining, certain she is slipping away. She turns and speaks. Background: the mirror holds her doubled shape and the cabinetry stays dark and still.
+
+00:09.0-00:10.0
+<subject 1> catches him by the scruff, the skirt drops free and his paws pedal in mid-air while she speaks one line. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: the hung rail rocks a few degrees from the tug and settles.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST04_B
 context: A single continuous take inside a walk-in wardrobe late at night, as a woman changes and a small dog refuses to let her out of his sight.
 
-A young woman in a white silk slip dress crosses a warm-lit wardrobe while a small dog sticks to her ankle; she changes behind a mirror while he covers his eyes, then panics at the door. Warm 3000K downlights on pale oak, matte dark cabinetry, cold mirror sheen, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A young woman in a white silk slip dress crosses a warm-lit wardrobe while a small dog sticks to her ankle; she changes behind a mirror while he covers his eyes, then panics at the door. Warm 3000K downlights on pale oak, matte dark cabinetry, cold mirror sheen, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera handheld follow, left and slightly up with the lift, quick, with hand-held sway — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with soft shadow roll-off; saturation=restrained, warm wood against cool mirror; color=warm amber downlight on pale brown oak with a cold grey mirror sheen; mood=intimate late-night comedy, fond and a little chaotic
 
@@ -224,16 +274,22 @@ objects:
  - <object 3> | a low upholstered stool :: shape=pale linen cushion on dark wooden legs; texture=tightly woven linen with worn corners; size=knee height, wide enough for one person
 
 timeline:
- - 00:00.0-00:02.0 Handheld at dog height: <subject 2> charges back, takes <object 2> in his teeth and drags it toward the door with all four paws digging in; <subject 1> catches him by the scruff, the skirt drops free and his paws pedal in mid-air while she speaks one line. (camera handheld follow, left and slightly up with the lift, quick, with hand-held sway; composition medium shot, dog at frame center, her arm entering from frame right) Background: the hung rail rocks a few degrees from the tug and settles.
- - 00:02.0-00:05.0 <subject 1> sets him down, picks <object 2> off the floor and is fully dressed at the mirror: high ponytail, white cropped leather jacket, black satin bandeau, black mini skirt, white stockings, black heeled ankle boots and a silver waist chain. <subject 2> sits at her boots with his tail whipping and speaks are exchan (camera static with a slight pull-back, backward a few centimeters, very slow, easing to rest; composition medium-wide, her full figure in the mirror at frame center right, dog at her boots) Background: the mirror holds the warm downlight across the dark cabinetry.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+<subject 1> catches him by the scruff, the skirt drops free and his paws pedal in mid-air while she speaks one line. Background: the hung rail rocks a few degrees from the tug and settles.
+
+00:02.0-00:05.0
+<subject 1> sets him down, picks <object 2> off the floor and is fully dressed at the mirror: high ponytail, white cropped leather jacket, black satin bandeau, black mini skirt, white stockings, black heeled ankle boots and a silver waist chain. <subject 2> sits at her boots with his tail whipping and speaks are exchan Background: the mirror holds the warm downlight across the dark cabinetry.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST05_A
 context: A single continuous take at the apartment door in the grey light of early morning, as a woman tries to leave and a small dog refuses to be left.
 
-A woman in a white cropped leather jacket, black mini skirt, white stockings and black heeled boots stands at the front door while a small dog bites her cuff and hauls backward. Cold blue dawn through the corridor glass, warm spill from the apartment behind her, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A woman in a white cropped leather jacket, black mini skirt, white stockings and black heeled boots stands at the front door while a small dog bites her cuff and hauls backward. Cold blue dawn through the corridor glass, warm spill from the apartment behind her, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera crane-in, forward along the corridor axis, slow and continuous — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with clean shadow separation; saturation=restrained, cool greys against one warm doorway; color=cold blue dawn corridor against warm amber spill from the open door; mood=quiet early-morning standoff, tender and stubborn
 
@@ -252,17 +308,25 @@ objects:
  - <object 2> | a brushed steel lift with a lit call button :: shape=two brushed steel panels with a narrow dark seam and a small amber button; texture=fine vertical brushing with a cool sheen; size=two meters high, wider than a person
 
 timeline:
- - 00:00.0-00:03.0 The camera cranes in along the corridor to the doorway, revealing <subject 1> checking her jacket cuff while <subject 2> sits on the mat with his tail sweeping and his muzzle lifted at her; cold dawn sits on the tile, warm light spills from the door. (camera crane-in, forward along the corridor axis, slow and continuous; composition medium-wide, woman at frame center, door behind her, dog at her boots) Background: the corridor window glows pale blue and a distant lift chime carries down the hall.
- - 00:03.0-00:06.0 Over-the-shoulder and close: <subject 2> takes her trouser cuff in his teeth and hauls backward with all four paws braced, whining; <subject 1> looks down, stoops, takes him by the scruff and sets him back on the mat, speaking one line. (camera dolly-in, forward and slightly down, slow and even; composition medium close, her leg and his body at frame center, her face at frame right) Background: the door seal and the warm spill line stay fixed across the tile.
- - 00:06.0-00:09.0 <subject 2> scrambles to the door, jams his head into the gap and paws at the seal with his tail whipping; <subject 1> sighs, opens <object 1> a shoulder's width, tucks him back inside with her boot and closes it behind her. (camera dolly-in, forward and down, slow, tightening on the gap; composition medium close on the door base, dog at frame center, her boots entering from frame right) Background: the corridor strip light buzzes faintly and the warm spill narrows as the door closes.
- - 00:09.0-00:10.0 The camera lifts and follows <subject 1> down the corridor as muffled clawing and whining fade behind the door; she takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera tracking, forward along the corridor with a slight canted tilt, steady, matching her pace; composition medium shot from behind, her figure at frame center, lift at frame left) Background: the corridor stretches in cold dawn light, the lift light amber at the far end.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+revealing <subject 1> checking her jacket cuff while <subject 2> sits on the mat with his tail sweeping and his muzzle lifted at her; cold dawn sits on the tile, warm light spills from the door. Background: the corridor window glows pale blue and a distant lift chime carries down the hall.
+
+00:03.0-00:06.0
+<subject 2> takes her trouser cuff in his teeth and hauls backward with all four paws braced, whining; <subject 1> looks down, stoops, takes him by the scruff and sets him back on the mat, speaking one line. Background: the door seal and the warm spill line stay fixed across the tile.
+
+00:06.0-00:09.0
+<subject 2> scrambles to the door, jams his head into the gap and paws at the seal with his tail whipping; <subject 1> sighs, opens <object 1> a shoulder's width, tucks him back inside with her boot and closes it behind her. Background: the corridor strip light buzzes faintly and the warm spill narrows as the door closes.
+
+00:09.0-00:10.0
+she takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: the corridor stretches in cold dawn light, the lift light amber at the far end.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST05_B
 context: A single continuous take at the apartment door in the grey light of early morning, as a woman tries to leave and a small dog refuses to be left.
 
-A woman in a white cropped leather jacket, black mini skirt, white stockings and black heeled boots stands at the front door while a small dog bites her cuff and hauls backward. Cold blue dawn through the corridor glass, warm spill from the apartment behind her, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A woman in a white cropped leather jacket, black mini skirt, white stockings and black heeled boots stands at the front door while a small dog bites her cuff and hauls backward. Cold blue dawn through the corridor glass, warm spill from the apartment behind her, restrained saturation, moderate depth of field, 40mm feel A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera tracking, forward along the corridor with a slight canted tilt, steady, matching her pace — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate with clean shadow separation; saturation=restrained, cool greys against one warm doorway; color=cold blue dawn corridor against warm amber spill from the open door; mood=quiet early-morning standoff, tender and stubborn
 
@@ -281,16 +345,22 @@ objects:
  - <object 2> | a brushed steel lift with a lit call button :: shape=two brushed steel panels with a narrow dark seam and a small amber button; texture=fine vertical brushing with a cool sheen; size=two meters high, wider than a person
 
 timeline:
- - 00:00.0-00:02.0 The camera lifts and follows <subject 1> down the corridor as muffled clawing and whining fade behind the door; she takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call. (camera tracking, forward along the corridor with a slight canted tilt, steady, matching her pace; composition medium shot from behind, her figure at frame center, lift at frame left) Background: the corridor stretches in cold dawn light, the lift light amber at the far end.
- - 00:02.0-00:05.0 <object 2> slides open and <subject 1> steps in and turns; the panels close across her body and cut her in half, then the camera settles on the closed door behind her where a round black nose pushes out under the seal, sniffs twice and withdraws with claws scratching behind the wood. (camera pan right with a slow pull-back, right, then a few centimeters backward, slow, then locked; composition medium-wide on the lift, easing into a static medium on the apartment door) Background: the corridor holds empty in cold dawn light, the lift seam reflected in the polish.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+she takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call. Background: the corridor stretches in cold dawn light, the lift light amber at the far end.
+
+00:02.0-00:05.0
+<object 2> slides open and <subject 1> steps in and turns; Background: the corridor holds empty in cold dawn light, the lift seam reflected in the polish.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST06_A
 context: A single continuous take inside the apartment just after the front door closes, as a small dog tries to get onto the balcony.
 
-A small brown-and-white dog runs from the front door to a floor-to-ceiling sliding glass window, shoves at the glass, jumps for the handle and finally works the latch loose. Cold blue dawn outside, warm interior spill, high contrast on the wet glass, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A small brown-and-white dog runs from the front door to a floor-to-ceiling sliding glass window, shoves at the glass, jumps for the handle and finally works the latch loose. Cold blue dawn outside, warm interior spill, high contrast on the wet glass, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera pan right with a low tracking follow, right across the room, quick, matching his sprint — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=high, with deep interior shadow and a bright cold window; saturation=restrained, cool exterior against warm interior; color=cold blue dawn beyond the glass against warm amber interior light; mood=small-scale determination played with comic precision
 
@@ -309,17 +379,25 @@ objects:
  - <object 3> | a slim steel window handle :: shape=a low brushed steel bar set into the stile; texture=cool brushed metal with a fine machined edge; size=a finger-length bar
 
 timeline:
- - 00:00.0-00:03.0 The camera holds low at the front door as the lift chime fades; <subject 1> listens, paws the door once, then turns and sprints across the room toward <object 1>, his paws skidding on the oak as he brakes at the glass. (camera pan right with a low tracking follow, right across the room, quick, matching his sprint; composition medium-wide, door at frame left, glass wall at frame right) Background: the corridor light fades under the door and the room sits in cool dawn.
- - 00:03.0-00:06.0 Canted close on the glass: <subject 1> presses his forehead to the pane, then plants both front paws on the stile and shoves outward; <object 1> shifts a hair's width and stops dead, and his breath fogs a small circle on the glass. (camera dolly-in with dutch tilt, forward and slightly down, slow and even; composition medium close, his head and forepaws at frame center, the skyline beyond) Background: dawn haze sits over the balcony rail and the city beyond.
- - 00:06.0-00:09.0 <subject 1> backs up three steps, charges and leaps for <object 3>, misses it and lands flat on his back with the bell ringing; he rolls up, charges again, hooks the handle with one paw and hangs there pedalling while <object 2> stays shut, then drops. (camera dolly-in, forward and down, slow, tightening as he hangs; composition medium shot, the glass wall at frame center, his arcs framed inside it) Background: the balcony rail and dawn sky sit still beyond the glass.
- - 00:09.0-00:10.0 Handheld close: <subject 1> sits in front of <object 2>, tilts his head, then reaches up and flicks the lever; it pops open half an inch and snaps back. He flicks again and again, then grips the lever with both paws and hauls down with his whole body, tail rigid and a long effortful growl in his throat. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera handheld follow, holding on the latch with a slight sway, gentle, human hand-held; composition close shot, latch at frame center, his head and paws filling the lower half) Background: dawn light sits flat on the balcony rail beyond the glass.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+<subject 1> listens, paws the door once, then turns and sprints across the room toward <object 1>, his paws skidding on the oak as he brakes at the glass. Background: the corridor light fades under the door and the room sits in cool dawn.
+
+00:03.0-00:06.0
+Canted close on the glass: <subject 1> presses his forehead to the pane, then plants both front paws on the stile and shoves outward; <object 1> shifts a hair's width and stops dead, and his breath fogs a small circle on the glass. Background: dawn haze sits over the balcony rail and the city beyond.
+
+00:06.0-00:09.0
+<subject 1> backs up three steps, charges and leaps for <object 3>, misses it and lands flat on his back with the bell ringing; he rolls up, charges again, hooks the handle with one paw and hangs there pedalling while <object 2> stays shut, then drops. Background: the balcony rail and dawn sky sit still beyond the glass.
+
+00:09.0-00:10.0
+it pops open half an inch and snaps back. He flicks again and again, then grips the lever with both paws and hauls down with his whole body, tail rigid and a long effortful growl in his throat. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: dawn light sits flat on the balcony rail beyond the glass.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST06_B
 context: A single continuous take inside the apartment just after the front door closes, as a small dog tries to get onto the balcony.
 
-A small brown-and-white dog runs from the front door to a floor-to-ceiling sliding glass window, shoves at the glass, jumps for the handle and finally works the latch loose. Cold blue dawn outside, warm interior spill, high contrast on the wet glass, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A small brown-and-white dog runs from the front door to a floor-to-ceiling sliding glass window, shoves at the glass, jumps for the handle and finally works the latch loose. Cold blue dawn outside, warm interior spill, high contrast on the wet glass, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera handheld follow, holding on the latch with a slight sway, gentle, human hand-held — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=high, with deep interior shadow and a bright cold window; saturation=restrained, cool exterior against warm interior; color=cold blue dawn beyond the glass against warm amber interior light; mood=small-scale determination played with comic precision
 
@@ -338,16 +416,22 @@ objects:
  - <object 3> | a slim steel window handle :: shape=a low brushed steel bar set into the stile; texture=cool brushed metal with a fine machined edge; size=a finger-length bar
 
 timeline:
- - 00:00.0-00:02.0 Handheld close: <subject 1> sits in front of <object 2>, tilts his head, then reaches up and flicks the lever; it pops open half an inch and snaps back. He flicks again and again, then grips the lever with both paws and hauls down with his whole body, tail rigid and a long effortful growl in his throat. (camera handheld follow, holding on the latch with a slight sway, gentle, human hand-held; composition close shot, latch at frame center, his head and paws filling the lower half) Background: dawn light sits flat on the balcony rail beyond the glass.
- - 00:02.0-00:05.0 Both paws clamp the lever and his whole body drops; <object 2> gives with a loud click and the panel loosens half an inch. <subject 1> freezes, tilts his head, then his tail whips up into a blur of triumph before he turns, plants his paws in the gap and starts pushing the panel aside. (camera dolly-in with a slow pan right, forward and right along the opening gap, slow and steady; composition medium shot framed on the stile and the growing gap at frame right) Background: dawn light widens through the opening gap as the panel moves.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+it pops open half an inch and snaps back. He flicks again and again, then grips the lever with both paws and hauls down with his whole body, tail rigid and a long effortful growl in his throat. Background: dawn light sits flat on the balcony rail beyond the glass.
+
+00:02.0-00:05.0
+Both paws clamp the lever and his whole body drops; <object 2> gives with a loud click and the panel loosens half an inch. Background: dawn light widens through the opening gap as the panel moves.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST07_A
 context: A single continuous take that begins inside the apartment and moves out onto the balcony, as a small dog squeezes through a half-open glass panel.
 
-A small brown-and-white dog wedges himself through the gap in the sliding glass panel, tumbles onto the balcony tile, looks down at the street far below and then edges toward a steel fire-escape ladder. Cold blue dawn, warm interior spill behind him, high contrast on wet tile, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A small brown-and-white dog wedges himself through the gap in the sliding glass panel, tumbles onto the balcony tile, looks down at the street far below and then edges toward a steel fire-escape ladder. Cold blue dawn, warm interior spill behind him, high contrast on wet tile, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera static with a slight dutch tilt, held, still — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=high, with a bright overcast sky and deep shadow in the room behind; saturation=restrained, cold blues and wet greys; color=cold dawn sky and wet grey tile against warm interior amber; mood=comic vertigo, courage built one rung at a time
 
@@ -366,17 +450,25 @@ objects:
  - <object 3> | a steel fire-escape ladder fixed to the outer wall :: shape=cold grey steel rungs and stringers with rust freckles; texture=pitted galvanised steel and worn tread; size=half a meter wide, rungs a hand apart
 
 timeline:
- - 00:00.0-00:03.0 Canted close at the gap: <subject 1> shoves his head and shoulders through, but his round belly jams against the frame and he is squeezed flat, hind paws paddling at the oak behind him while the bell jingles. (camera static with a slight dutch tilt, held, still; composition medium close, his head and shoulders through the gap at frame center, belly compressed at the frame edge) Background: the balcony tile and railing sit bright beyond the glass, the room dark behind.
- - 00:03.0-00:06.0 Handheld follows him as he sucks in his gut, pops through with a rubbery squeak and tumbles half a roll onto the tile; he lies still for two seconds, then scrambles up, shakes out his coat and glances back at the gap with a flat look. (camera handheld follow, forward with a small arc right, loose, with hand-held sway; composition medium shot, dog at frame center, the glass behind him) Background: dawn wind moves a loose corner of the balcony shade.
- - 00:06.0-00:09.0 A slow push-in holds on <subject 1> as he trots to <object 2>, plants both front paws on the top rail and leans his head over the edge; the street far below shrinks to toy size, his tail drops flat and he pulls back to sit at the base of the railing. (camera dolly-in, forward and down over the rail, slow and even; composition medium-wide, dog small against the rail at frame center, city filling the upper half) Background: the city drops away in layers of grey blocks, traffic reduced to slow specks.
- - 00:09.0-00:10.0 Handheld close: <subject 1> finds <object 3> at the balcony corner, reaches one front paw onto the first rung and the steel creaks; he snaps the paw back at once, tail clamped, looks over his shoulder at the empty room, then down at the street, and reaches out again. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera handheld follow, slight left drift with his reach, gentle, with hand-held sway; composition close shot, paw and rung at frame center, his head at frame left) Background: the ladder stringer casts a thin shadow down the wall.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+Canted close at the gap: <subject 1> shoves his head and shoulders through, but his round belly jams against the frame and he is squeezed flat, hind paws paddling at the oak behind him while the bell jingles. Background: the balcony tile and railing sit bright beyond the glass, the room dark behind.
+
+00:03.0-00:06.0
+he lies still for two seconds, then scrambles up, shakes out his coat and glances back at the gap with a flat look. Background: dawn wind moves a loose corner of the balcony shade.
+
+00:06.0-00:09.0
+A slow push-in holds on <subject 1> as he trots to <object 2>, plants both front paws on the top rail and leans his head over the edge; the street far below shrinks to toy size, his tail drops flat and he pulls back to sit at the base of the railing. Background: the city drops away in layers of grey blocks, traffic reduced to slow specks.
+
+00:09.0-00:10.0
+he snaps the paw back at once, tail clamped, looks over his shoulder at the empty room, then down at the street, and reaches out again. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: the ladder stringer casts a thin shadow down the wall.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST07_B
 context: A single continuous take that begins inside the apartment and moves out onto the balcony, as a small dog squeezes through a half-open glass panel.
 
-A small brown-and-white dog wedges himself through the gap in the sliding glass panel, tumbles onto the balcony tile, looks down at the street far below and then edges toward a steel fire-escape ladder. Cold blue dawn, warm interior spill behind him, high contrast on wet tile, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A small brown-and-white dog wedges himself through the gap in the sliding glass panel, tumbles onto the balcony tile, looks down at the street far below and then edges toward a steel fire-escape ladder. Cold blue dawn, warm interior spill behind him, high contrast on wet tile, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera handheld follow, slight left drift with his reach, gentle, with hand-held sway — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=high, with a bright overcast sky and deep shadow in the room behind; saturation=restrained, cold blues and wet greys; color=cold dawn sky and wet grey tile against warm interior amber; mood=comic vertigo, courage built one rung at a time
 
@@ -395,16 +487,22 @@ objects:
  - <object 3> | a steel fire-escape ladder fixed to the outer wall :: shape=cold grey steel rungs and stringers with rust freckles; texture=pitted galvanised steel and worn tread; size=half a meter wide, rungs a hand apart
 
 timeline:
- - 00:00.0-00:02.0 Handheld close: <subject 1> finds <object 3> at the balcony corner, reaches one front paw onto the first rung and the steel creaks; he snaps the paw back at once, tail clamped, looks over his shoulder at the empty room, then down at the street, and reaches out again. (camera handheld follow, slight left drift with his reach, gentle, with hand-held sway; composition close shot, paw and rung at frame center, his head at frame left) Background: the ladder stringer casts a thin shadow down the wall.
- - 00:02.0-00:05.0 <subject 1> plants both front paws on a rung, pushes his hind legs off <object 2> and hangs in the air over the drop, four paws hunting for a foothold until one rear pad finds the rung below; he glances back once at the balcony and starts down, his brown-and-white coat catching the dawn. (camera slow pull-back and a slight tilt down, backward and downward along the ladder, slow and steady; composition medium-wide, the ladder at frame center right, the balcony edge at frame left) Background: the wall drops past the frame and the street stays far below.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+he snaps the paw back at once, tail clamped, looks over his shoulder at the empty room, then down at the street, and reaches out again. Background: the ladder stringer casts a thin shadow down the wall.
+
+00:02.0-00:05.0
+<subject 1> plants both front paws on a rung, pushes his hind legs off <object 2> and hangs in the air over the drop, four paws hunting for a foothold until one rear pad finds the rung below; he glances back once at the balcony and starts down, his brown-and-white coat catching the dawn. Background: the wall drops past the frame and the street stays far below.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST08_A
 context: A single continuous take on the steel fire escape of a high-rise at dawn, as a small dog works his way down.
 
-A small brown-and-white dog hangs on a steel fire-escape ladder high above the street, slips on a dew-wet rung, then backs down rung by rung into a gust of wind. Flat overcast dawn, cold galvanised steel, deep depth of field to keep the whole ladder and the drop readable, restrained saturation, 40mm feel. A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A small brown-and-white dog hangs on a steel fire-escape ladder high above the street, slips on a dew-wet rung, then backs down rung by rung into a gust of wind. Flat overcast dawn, cold galvanised steel, deep depth of field to keep the whole ladder and the drop readable, restrained saturation, 40mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera static with a slight dutch tilt, held, still — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate to high, grey steel against a pale sky and a dark street far below; saturation=restrained, nearly monochrome greys with the red collar as the only warm note; color=cold galvanised grey, pale dawn sky and a deep shadowed street; mood=vertigo held in check by stubbornness
 
@@ -422,17 +520,25 @@ objects:
  - <object 2> | the balcony railing at the top of the ladder :: shape=brushed steel top rail on thin vertical bars; texture=cold brushed metal with fine weld marks; size=waist height for a person
 
 timeline:
- - 00:00.0-00:03.0 Canted medium on the ladder: <subject 1> has both front paws hooked on one rung while his rear paws hunt below for the next, meet open air and paddle; he whines, hangs by the front paws, then one rear pad catches the rung below and he settles. (camera static with a slight dutch tilt, held, still; composition medium, ladder at frame center, his body filling the lower half) Background: the wall runs flat past the frame and the street stays far below.
- - 00:03.0-00:06.0 Handheld close: his front pad slides on a dew-beaded rung and he drops, catches himself by one paw and swings across the ladder like a pendulum with the bell ringing hard; he cuts off a half-yelp, claws the air, then hooks the rung again with both paws. (camera handheld follow, arcing right with his swing, loose, with hand-held sway; composition medium close, ladder at frame center, his body arcing across it) Background: the wall slides past as he swings across the frame.
- - 00:06.0-00:09.0 A slow push-in holds as <subject 1> gets both paws back, heaves two hard breaths, shakes out his coat, looks straight down at the drop, then turns himself around and starts backing down: hindquarters first, one rung at a time, pausing to breathe on every rung. (camera dolly-in, forward, slow and even; composition medium close, his head at frame center, the drop behind him) Background: the wall runs flat and the street stays a grey wash far below.
- - 00:09.0-00:10.0 A measured orbit around him: <subject 1> backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he clamps all four paws on the rungs, shuts his eyes and flattens his ears while his coat lifts, then the gust passes, one eye opens and he resumes. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera orbit, arc from left to front around him, slow and even; composition medium, ladder at frame center, the swing framed against open sky) Background: the street below stays a grey wash, a loose cable ticks against the wall.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+Canted medium on the ladder: <subject 1> has both front paws hooked on one rung while his rear paws hunt below for the next, meet open air and paddle; he whines, hangs by the front paws, then one rear pad catches the rung below and he settles. Background: the wall runs flat past the frame and the street stays far below.
+
+00:03.0-00:06.0
+he cuts off a half-yelp, claws the air, then hooks the rung again with both paws. Background: the wall slides past as he swings across the frame.
+
+00:06.0-00:09.0
+A slow push-in holds as <subject 1> gets both paws back, heaves two hard breaths, shakes out his coat, looks straight down at the drop, then turns himself around and starts backing down: hindquarters first, one rung at a time, pausing to breathe on every rung. Background: the wall runs flat and the street stays a grey wash far below.
+
+00:09.0-00:10.0
+A measured orbit around him: <subject 1> backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he clamps all four paws on the rungs, shuts his eyes and flattens his ears while his coat lifts, then the gust passes, one eye opens and he resumes. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: the street below stays a grey wash, a loose cable ticks against the wall.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST08_B
 context: A single continuous take on the steel fire escape of a high-rise at dawn, as a small dog works his way down.
 
-A small brown-and-white dog hangs on a steel fire-escape ladder high above the street, slips on a dew-wet rung, then backs down rung by rung into a gust of wind. Flat overcast dawn, cold galvanised steel, deep depth of field to keep the whole ladder and the drop readable, restrained saturation, 40mm feel. A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A small brown-and-white dog hangs on a steel fire-escape ladder high above the street, slips on a dew-wet rung, then backs down rung by rung into a gust of wind. Flat overcast dawn, cold galvanised steel, deep depth of field to keep the whole ladder and the drop readable, restrained saturation, 40mm feel. A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera orbit, arc from left to front around him, slow and even — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate to high, grey steel against a pale sky and a dark street far below; saturation=restrained, nearly monochrome greys with the red collar as the only warm note; color=cold galvanised grey, pale dawn sky and a deep shadowed street; mood=vertigo held in check by stubbornness
 
@@ -450,16 +556,22 @@ objects:
  - <object 2> | the balcony railing at the top of the ladder :: shape=brushed steel top rail on thin vertical bars; texture=cold brushed metal with fine weld marks; size=waist height for a person
 
 timeline:
- - 00:00.0-00:02.0 A measured orbit around him: <subject 1> backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he clamps all four paws on the rungs, shuts his eyes and flattens his ears while his coat lifts, then the gust passes, one eye opens and he resumes. (camera orbit, arc from left to front around him, slow and even; composition medium, ladder at frame center, the swing framed against open sky) Background: the street below stays a grey wash, a loose cable ticks against the wall.
- - 00:02.0-00:05.0 The camera settles wide as <subject 1> reaches the second-floor height, glances down, sees the ground close now, and his tail snaps up; he speeds up, taking the last rungs almost in a tumble, his brown-and-white coat flicking through the dawn light. (camera pull-back with a tilt down, backward and downward along the ladder, steady, matching his speed; composition medium-wide, ladder at frame center, the ground entering at the bottom) Background: the ladder runs down past the frame with the street resolving into curb and bins below.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+A measured orbit around him: <subject 1> backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he clamps all four paws on the rungs, shuts his eyes and flattens his ears while his coat lifts, then the gust passes, one eye opens and he resumes. Background: the street below stays a grey wash, a loose cable ticks against the wall.
+
+00:02.0-00:05.0
+glances down, sees the ground close now, and his tail snaps up; he speeds up, taking the last rungs almost in a tumble, his brown-and-white coat flicking through the dawn light. Background: the ladder runs down past the frame with the street resolving into curb and bins below.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST09_A
 context: A single continuous take at the bottom of a steel fire escape in a service alley at dawn, as a small dog lands and starts to stalk.
 
-A small brown-and-white dog tumbles off the last rungs into a rubbish bin, shakes himself off, catches a familiar scent and creeps to the alley mouth to watch a woman walk away down the street. Cold blue dawn in the alley against warm early sun on the street, wet asphalt, restrained saturation, moderate depth of field, A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A small brown-and-white dog tumbles off the last rungs into a rubbish bin, shakes himself off, catches a familiar scent and creeps to the alley mouth to watch a woman walk away down the street. Cold blue dawn in the alley against warm early sun on the street, wet asphalt, restrained saturation, moderate depth of field, A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera static with a slight dutch tilt, held, still — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=high, deep alley shadow against a bright street mouth; saturation=restrained, cool alley greys with one warm sunlit street; color=cold blue-grey alley against warm amber early sun beyond the corner; mood=sneaky, tender, quietly determined
 
@@ -477,17 +589,25 @@ objects:
  - <object 2> | the bottom section of the steel fire-escape ladder :: shape=cold grey steel stringers and rungs with rust freckles; texture=pitted galvanised steel with worn tread; size=half a meter wide, ending a meter above the ground
 
 timeline:
- - 00:00.0-00:03.0 Canted medium at the ladder foot: <subject 1> misplaces a paw on the last two rungs, slips and rolls down the stringer, his head knocking <object 1> on the way past; he ends flat on his back on the wet concrete with the bell ringing out once. (camera static with a slight dutch tilt, held, still; composition medium, ladder at frame left, bin at frame center right, his body between them) Background: a downpipe drips into a puddle beside the bin.
- - 00:03.0-00:06.0 Handheld close: <subject 1> rolls up, shakes himself out, tests each paw in turn, licks the sore spot on his crown, then lifts his nose and sniffs the morning air with his tail rising into a confident curl. (camera handheld follow, slight drift around him, gentle, with hand-held sway; composition medium close, dog at frame center, bin at frame right edge) Background: the puddle beside the bin settles and the downpipe keeps dripping.
- - 00:06.0-00:09.0 A slow push-in holds as <subject 1> freezes with his nose up: a familiar boot tread and leather reach him from the street mouth; his ears snap up, his eyes brighten, and he creeps to the alley corner on soft paws, easing half his head past the brick to look out. (camera dolly-in with a slow pan right, forward and right, slow and quiet; composition medium close over his shoulder toward the alley mouth at frame right) Background: the sunlit street wedge brightens at the alley mouth.
- - 00:09.0-00:10.0 Canted medium out past the corner: <subject 1> holds half his head into the light and sees her, ponytail swinging, jacket hem lifting, walking away down the sunlit pavement; he pulls his head back into the shade at once, crouches along the wall and locks his eyes on her back, tail sweeping. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera slow pan right with a slight dolly-in, right along the street, slow and steady; composition medium, his head at frame left edge, her figure small at frame right) Background: traffic lights shift far down the street and a shop shutter rolls up.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+Canted medium at the ladder foot: <subject 1> misplaces a paw on the last two rungs, slips and rolls down the stringer, his head knocking <object 1> on the way past; he ends flat on his back on the wet concrete with the bell ringing out once. Background: a downpipe drips into a puddle beside the bin.
+
+00:03.0-00:06.0
+Handheld close: <subject 1> rolls up, shakes himself out, tests each paw in turn, licks the sore spot on his crown, then lifts his nose and sniffs the morning air with his tail rising into a confident curl. Background: the puddle beside the bin settles and the downpipe keeps dripping.
+
+00:06.0-00:09.0
+A slow push-in holds as <subject 1> freezes with his nose up: a familiar boot tread and leather reach him from the street mouth; his ears snap up, his eyes brighten, and he creeps to the alley corner on soft paws, easing half his head past the brick to look out. Background: the sunlit street wedge brightens at the alley mouth.
+
+00:09.0-00:10.0
+Canted medium out past the corner: <subject 1> holds half his head into the light and sees her, ponytail swinging, jacket hem lifting, walking away down the sunlit pavement; he pulls his head back into the shade at once, crouches along the wall and locks his eyes on her back, tail sweeping. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: traffic lights shift far down the street and a shop shutter rolls up.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST09_B
 context: A single continuous take at the bottom of a steel fire escape in a service alley at dawn, as a small dog lands and starts to stalk.
 
-A small brown-and-white dog tumbles off the last rungs into a rubbish bin, shakes himself off, catches a familiar scent and creeps to the alley mouth to watch a woman walk away down the street. Cold blue dawn in the alley against warm early sun on the street, wet asphalt, restrained saturation, moderate depth of field, A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A small brown-and-white dog tumbles off the last rungs into a rubbish bin, shakes himself off, catches a familiar scent and creeps to the alley mouth to watch a woman walk away down the street. Cold blue dawn in the alley against warm early sun on the street, wet asphalt, restrained saturation, moderate depth of field, A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera slow pan right with a slight dolly-in, right along the street, slow and steady — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=high, deep alley shadow against a bright street mouth; saturation=restrained, cool alley greys with one warm sunlit street; color=cold blue-grey alley against warm amber early sun beyond the corner; mood=sneaky, tender, quietly determined
 
@@ -505,16 +625,22 @@ objects:
  - <object 2> | the bottom section of the steel fire-escape ladder :: shape=cold grey steel stringers and rungs with rust freckles; texture=pitted galvanised steel with worn tread; size=half a meter wide, ending a meter above the ground
 
 timeline:
- - 00:00.0-00:02.0 Canted medium out past the corner: <subject 1> holds half his head into the light and sees her, ponytail swinging, jacket hem lifting, walking away down the sunlit pavement; he pulls his head back into the shade at once, crouches along the wall and locks his eyes on her back, tail sweeping. (camera slow pan right with a slight dolly-in, right along the street, slow and steady; composition medium, his head at frame left edge, her figure small at frame right) Background: traffic lights shift far down the street and a shop shutter rolls up.
- - 00:02.0-00:05.0 <subject 1> lifts one paw and presses it over the bell on his collar to silence it, then drops low along the wall with his eyes fixed on her back as she recedes; the camera settles wide on the alley corner, the bin and the ladder, with the sunlit street and her small figure beyond. (camera pull-back, backward along the alley, slow, easing to a stop; composition medium-wide, the alley frame at left, the bright street and her figure at right) Background: the sunlit street holds steady and her figure shrinks with distance.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+Canted medium out past the corner: <subject 1> holds half his head into the light and sees her, ponytail swinging, jacket hem lifting, walking away down the sunlit pavement; he pulls his head back into the shade at once, crouches along the wall and locks his eyes on her back, tail sweeping. Background: traffic lights shift far down the street and a shop shutter rolls up.
+
+00:02.0-00:05.0
+<subject 1> lifts one paw and presses it over the bell on his collar to silence it, then drops low along the wall with his eyes fixed on her back as she recedes the bin and the ladder, with the sunlit street and her small figure beyond. Background: the sunlit street holds steady and her figure shrinks with distance.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST10_A
 context: A single continuous take along a city pavement in early morning, as a small dog tails a woman who already knows he is there.
 
-A woman in a white cropped leather jacket, black mini skirt and heeled boots walks a sunlit pavement while a small brown-and-white dog follows twenty paces behind, ducking behind bins and a lamp post. Warm early sun rakes down the arcade, cool shade under the awnings, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. The action is already underway in the very first frame, mid-motion.
+A woman in a white cropped leather jacket, black mini skirt and heeled boots walks a sunlit pavement while a small brown-and-white dog follows twenty paces behind, ducking behind bins and a lamp post. Warm early sun rakes down the arcade, cool shade under the awnings, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera crane down with a pan right, downward and right along the pavement, slow and continuous — this single move holds to the end; the framing never switches to a second angle and never re-frames. The action is already underway in the very first frame, mid-motion.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate to high, warm sun against cool arcade shade; saturation=restrained, warm amber light with muted shopfront colour; color=warm amber morning sun on pale pavement against cool blue shade under the arcade; mood=light-hearted pursuit played completely straight
 
@@ -533,17 +659,25 @@ objects:
  - <object 2> | a pair of wheeled rubbish bins :: shape=dark grey plastic bodies with blue lids; texture=scuffed matte plastic with faded labels; size=waist height
 
 timeline:
- - 00:00.0-00:03.0 The camera cranes down from the arcade roofline along the sunlit street to reveal <subject 1> walking away at frame right, then finds <subject 2> easing his head around the shop corner at frame left; he checks the street, slips out, shakes once and sets off after her. (camera crane down with a pan right, downward and right along the pavement, slow and continuous; composition medium-wide, woman small at frame right, dog at frame left) Background: shutters roll up along the arcade and traffic crosses the far intersection.
- - 00:03.0-00:06.0 Canted medium behind <subject 2>: he tucks in behind <object 2>, then dashes to <object 1> and presses himself flat against it; <subject 1> stops mid-stride and turns her head, and he snaps back behind the post leaving one curled tail in view. (camera tracking with a dutch tilt, right along the pavement, steady, matching his dash; composition medium, dog at frame left, woman small at frame right, post at frame center) Background: a delivery scooter crosses the far kerb and the arcade shade stays cool.
- - 00:06.0-00:09.0 A slow push-in: <subject 1> walks on, then swings round at the corner; <subject 2> is caught half out from behind <object 1>, and they lock eyes. He freezes, then lowers his nose to the base of the post and sniffs it as if that had been the plan all along. She speaks one line. (camera dolly-in, forward, slow and even; composition medium, dog at frame center left, her turned figure at frame right) Background: the arcade shopfronts slide past and traffic idles at the light.
- - 00:09.0-00:10.0 Handheld at dog height: <subject 2> gives up, bursts out from behind the post, circles her ankles twice and rubs his nose against her white stocking, tail whipping; he trots two steps ahead and looks back at her, plainly asking her to follow. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. (camera handheld follow, circling right with him, loose, with hand-held sway; composition medium, her boots and his circling body at frame center) Background: a street cleaner passes at the far kerb and the arcade shade holds.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:03.0
+then finds <subject 2> easing his head around the shop corner at frame left; he checks the street, slips out, shakes once and sets off after her. Background: shutters roll up along the arcade and traffic crosses the far intersection.
+
+00:03.0-00:06.0
+Canted medium behind <subject 2>: he tucks in behind <object 2>, then dashes to <object 1> and presses himself flat against it; <subject 1> stops mid-stride and turns her head, and he snaps back behind the post leaving one curled tail in view. Background: a delivery scooter crosses the far kerb and the arcade shade stays cool.
+
+00:06.0-00:09.0
+A slow push-in: <subject 1> walks on, then swings round at the corner; <subject 2> is caught half out from behind <object 1>, and they lock eyes. He freezes, then lowers his nose to the base of the post and sniffs it as if that had been the plan all along. She speaks one line. Background: the arcade shopfronts slide past and traffic idles at the light.
+
+00:09.0-00:10.0
+he trots two steps ahead and looks back at her, plainly asking her to follow. The take ends right here, still inside this same beat: no fade to black, no white flash, no bloom, no cut, no camera reset. Background: a street cleaner passes at the far kerb and the arcade shade holds.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
 
 ### ST10_B
 context: A single continuous take along a city pavement in early morning, as a small dog tails a woman who already knows he is there.
 
-A woman in a white cropped leather jacket, black mini skirt and heeled boots walks a sunlit pavement while a small brown-and-white dog follows twenty paces behind, ducking behind bins and a lamp post. Warm early sun rakes down the arcade, cool shade under the awnings, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
+A woman in a white cropped leather jacket, black mini skirt and heeled boots walks a sunlit pavement while a small brown-and-white dog follows twenty paces behind, ducking behind bins and a lamp post. Warm early sun rakes down the arcade, cool shade under the awnings, restrained saturation, moderate depth of field, 35m A single continuous 10-second take, one unbroken shot. One body per person, one pair of hands, one clear silhouette at any moment; every limb belongs to exactly one body. Camera: one continuous camera handheld follow, circling right with him, loose, with hand-held sway — this single move holds to the end; the framing never switches to a second angle and never re-frames. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place, so no rebuilding, no re-introduction, no re-staging.
 
 aesthetics: style=natural cinematic photograph; contrast=moderate to high, warm sun against cool arcade shade; saturation=restrained, warm amber light with muted shopfront colour; color=warm amber morning sun on pale pavement against cool blue shade under the arcade; mood=light-hearted pursuit played completely straight
 
@@ -562,8 +696,14 @@ objects:
  - <object 2> | a pair of wheeled rubbish bins :: shape=dark grey plastic bodies with blue lids; texture=scuffed matte plastic with faded labels; size=waist height
 
 timeline:
- - 00:00.0-00:02.0 Handheld at dog height: <subject 2> gives up, bursts out from behind the post, circles her ankles twice and rubs his nose against her white stocking, tail whipping; he trots two steps ahead and looks back at her, plainly asking her to follow. (camera handheld follow, circling right with him, loose, with hand-held sway; composition medium, her boots and his circling body at frame center) Background: a street cleaner passes at the far kerb and the arcade shade holds.
- - 00:02.0-00:05.0 <subject 1> shakes her head and walks on with <subject 2> leading two steps ahead, checking back over his shoulder every few paces; the camera pulls back down the street to reveal a glass office tower with cold blue panels at the far end, and the two of them walk into the bright mouth of the street. (camera pull-back and slight pan right, backward and right along the street axis, slow, easing to a stop; composition medium-wide opening into a wide, the pair at frame center, the tower at frame right) Background: traffic moves across the far intersection and the tower glass catches the morning.
- - 00:05.0-00:10.0 the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
 
-forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs
+00:00.0-00:02.0
+he trots two steps ahead and looks back at her, plainly asking her to follow. Background: a street cleaner passes at the far kerb and the arcade shade holds.
+
+00:02.0-00:05.0
+<subject 1> shakes her head and walks on with <subject 2> leading two steps ahead, checking back over his shoulder every few paces and the two of them walk into the bright mouth of the street. Background: traffic moves across the far intersection and the tower glass catches the morning.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; nothing new enters, nobody moves to a new room, no cuts, no speed change, no fade, no flash, no freeze.
+
+forbidden: changing faces, changing hairstyles, changing clothing, changing body proportions, duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, semi-transparent duplicate figures, motion trails, more than one pair of hands per person, time-remapped or blended multi-exposure frames, text, subtitles, watermarks, logos, UI overlays, scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, jump cuts, hard cuts to another location, camera teleporting or resetting, speed ramps, slow motion, freeze frame, style shift, resolution drop, morphing limbs

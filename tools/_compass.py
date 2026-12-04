@@ -144,12 +144,13 @@ def main():
 
     n_done = len(done)
     # 当前块: 本轮从 START_IDX 起逐块跑, 已产出 n_prev 个 preview, 正在跑的那个是下一个
-    start_idx = int(os.environ.get("COMPASS_START", "2"))
+    start_idx = int(os.environ.get("COMPASS_START", "0"))
     alive = False
     if lg:
         ago = (datetime.now() - datetime.fromtimestamp(lg.stat().st_mtime)).total_seconds()
         alive = (qrun == 1) or ago < 240
-    idx = start_idx + len(prev) + (0 if not alive else 0) - (0 if alive else 1)
+    # 逐块 preview→精修→落盘, 已落盘 n_done 块, 正在做的是第 n_done 块
+    idx = max(start_idx, n_done)
     idx = max(0, min(idx, 19))
 
     # 补精修阶段(后台 _refine_backlog.py 在跑): 进度看它自己的日志, 当前 = 第一个没落盘的块

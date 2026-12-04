@@ -28,12 +28,39 @@ PREVIEW_FRAMES = 125
 # 官方 prompt skill 要求: 时间码独占一行, 动作写下一行。
 # 设 False 可退回旧的单行写法 "- 00:00.0-00:03.0 动作"。
 TL_SPLIT = True
+# 抗叠影模式: 一块 10 秒里只留一个主动作 + 一个连续运镜, 不给模型"多机位/多相位"可叠的材料
+ANTI_GHOST = True
 
 
 def tc(sec):
     sec = max(0.0, float(sec))
     m = int(sec // 60)
     return f"{m:02d}:{sec - m * 60:04.1f}"
+
+
+_SHOT_LABEL = re.compile(
+    r"^\s*(?:(?:an?|the)\s+)?[A-Za-z\-' ]{0,60}"
+    r"(?:shot|angle|view|close[\- ]?up|framing|over[\- ]the[\- ]shoulder|establishing)"
+    r"[A-Za-z\-' ]{0,30}\s*:\s*", re.I)
+_CUT_LABEL = re.compile(r"^\s*(?:cut(?:\s+to|\s+back\s+to)?|match\s+cut)\s+", re.I)
+_CAM_WORD = re.compile(r"\b(camera|lens|zoom(?:ing)?|pans?|tilts?|dolly|crane(?:s|d)?|"
+                       r"tracking shot|handheld|focus pull|re-?fram(?:e|ing)|push(?:es)? in)\b", re.I)
+
+
+def deghost_text(text):
+    """剥掉段描写里的机位/景别语言。
+
+    叠影的主要来源之一: 每个 3 秒节拍各带一句"换个机位/推近/过肩", 但 10 秒是一镜到底,
+    模型没法切, 只能把两个机位的画面叠在一起。整块只保留 body 里那一条连续机位。
+    """
+    text = _SHOT_LABEL.sub("", text)
+    text = _CUT_LABEL.sub("", text)
+    # "The camera cranes in along the corridor, revealing X" -> "revealing X" (只砍机位短语, 保住动作)
+    text = re.sub(r"(?:^|[;.]\s+)(?:the\s+)?camera[^,;.]*[,.](?![0-9])", "", text, flags=re.I)
+    text = re.sub(r"(?:^|[;.]\s+)(?:the\s+)?camera[^;.]*[;.]", "", text, flags=re.I)
+    parts = [p.strip() for p in re.split(r"(?<=[;.])\s+", text) if p.strip()]
+    keep = [p for p in parts if not _CAM_WORD.search(p)]
+    return " ".join(keep).strip() if keep else text.strip()
 
 
 def parse_range(s):
@@ -79,6 +106,7 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
 
     # 本块覆盖的段（跨块的段截断到块边界）
     lines_tl = []
+    first_cam = ""
     tail_clipped = False
     for s in segs:
         b = s.get("segment_basic_info", {})
@@ -89,6 +117,8 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
         hi = min(s1, block_end)
         clipped_tail = hi < s1 - 0.05
         text = sq(b.get("segment_description"), 320)
+        if ANTI_GHOST:
+            text = deghost_text(text)
         if clipped_tail:
             # 只保留这个节拍最前面的动作，然后明确收尾，避免 1 秒里塞 3 秒的动作
             clauses = [c.strip() for c in re.split(r"(?<=;)\s+", text) if c.strip()]
@@ -104,11 +134,14 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
         if mv:
             cam_txt = (f"camera {sq(mv.get('type'))}, {sq(mv.get('direction'))}, "
                        f"{sq(mv.get('intensity'))}")
-        if cam.get("composition"):
+        if cam.get("composition") and not ANTI_GHOST:
             cam_txt += f"; composition {sq(cam.get('composition'), 120)}"
+        if ANTI_GHOST and cam_txt and not first_cam:
+            # 整块只认第一条运镜, 作为唯一一条连续机位
+            first_cam = cam_txt
         bg = sq(b.get("active_background"), 120)
         one = text
-        if cam_txt:
+        if cam_txt and not ANTI_GHOST:
             one += f" ({cam_txt})"
         if bg:
             one += f" Background: {bg}."
@@ -162,6 +195,12 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
 
     # 正文
     body = f"{desc} A single continuous {BLOCK:g}-second take, one unbroken shot."
+    if ANTI_GHOST:
+        body += (" One body per person, one pair of hands, one clear silhouette at any moment; "
+                 "every limb belongs to exactly one body.")
+        if first_cam:
+            body += (f" Camera: one continuous {first_cam} — this single move holds to the end; "
+                     f"the framing never switches to a second angle and never re-frames.")
     if block_idx > 1:
         body += (" This shot continues the previous frame directly: the room, the light, "
                  "the subjects and the props are already in place, so no rebuilding, "
@@ -193,6 +232,9 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
 
     forbidden = ("changing faces, changing hairstyles, changing clothing, changing body proportions, "
                  "duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, "
+                 "double exposure, ghosted or doubled silhouettes, overlapping duplicate bodies or limbs, "
+                 "semi-transparent duplicate figures, motion trails, more than one pair of hands per person, "
+                 "time-remapped or blended multi-exposure frames, "
                  "text, subtitles, watermarks, logos, UI overlays, "
                  "scene rebuilt from black, fade to black, fade in, white flash, overexposure, bloom, "
                  "jump cuts, hard cuts to another location, camera teleporting or resetting, "
