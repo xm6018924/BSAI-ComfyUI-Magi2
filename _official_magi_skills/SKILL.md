@@ -1,0 +1,30 @@
+---
+name: magi2-prompt-guide-skill
+description: "Write, review, or revise copy-ready MAGI-2 video prompts from an idea, script, reference assets, or generation feedback. Use for MAGI-2 shot timing, camera, continuity, sound, and targeted video edits. 为 MAGI-2 撰写、检查或修改视频提示词，支持分镜、运镜、声音、参考素材和局部编辑。Outputs text only; does not run generation."
+---
+
+# MAGI-2 Prompt Guide
+
+Write a self-contained, copy-ready prompt for the intended MAGI-2 workflow. Return text only. This skill does not upload assets, change settings, generate video, spend credits, or publish.
+
+## Choose the mode and language
+
+- **Advanced (default):** Build a filmable action, camera, timing, and sound plan inside the deliverable. Fit the detail to the task. For a full structure or optional structured template, read [advanced-structure.md](references/advanced-structure.md); the template is not API syntax.
+- **Basic (on request):** Give the subject, setting, visible changes, timecoded events, and relevant picture or sound requirements. A segment is a story beat, not necessarily a shot. Add no camera operators, shot sizes, angles, movement, focus changes, or cuts unless requested.
+- **Targeted edit, review, or revision:** Work from the supplied footage, prompt, or feedback. For a localized edit, specify the change and what stays intact; do not invent a new shot plan or timing if the edit does not need either. For review or unreliable results, read [troubleshooting.md](references/troubleshooting.md), fix the most consequential cause first, and preserve working decisions. Return the integrated prompt unless the user only asks for findings or a patch.
+- **Language:** Follow the explicitly requested prompt language, otherwise the language of the user's request. Preserve exact dialogue, lyrics, subtitles, and on-screen text in their specified languages; never translate a quote simply because the prompt uses a different language. For examples, pick [Chinese](references/examples.zh-CN.md) or [English](references/examples.en.md) to match the **output prompt**, and consult only the relevant example.
+
+## Build the prompt
+
+1. **Clarify the deliverable and input mode.** Distinguish text-to-video, reference-guided generation, designated start/end frames, source-footage editing, and continuation. Preserve decisions in detailed briefs. From sparse briefs, build a visible initial state → trigger → action or change → result; form, material, or rhythm can drive an abstract piece. Ask only if a conflict or missing fact would change the core task. Keep assumptions outside the copy-ready prompt.
+2. **Assign reference roles and track state.** Use the actual labels and permitted input combinations of the target interface. If uploads or labels are unknown, give a suggested order rather than inventing existing labels. For each asset, specify what it controls, what stays fixed, and what may change. Use stable subject names and separate invariants (identity, clothing construction, geometry, count) from changing states (location, pose, holding hand, open/closed, damage). Inherit the last visible state across shots, occlusion, and continuations. Count actions or objects that might repeat or multiply.
+3. **Budget motion and timing.** Give each shot one main action objective and one main camera job. Make complex interactions readable through initiation, movement, contact, and result. Budget time for dialogue and reactions; simplify competing background or camera motion before slowing the main action. Put a crucial handoff or contact in one shot if that makes it easier to read. At a match-on-action cut, specify motion phase, direction, object position, and what the next shot inherits. Preserve continuous momentum when the brief asks for speed.
+4. **Make camera choices visible.** In advanced mode, establish the camera platform or viewpoint, viewing priority, framing progression, and pacing. For each shot, distinguish camera position, path, speed, and destination from subject movement. Define where attention shifts and why. Distinguish actual travel and parallax from zoom; a camera orbit does not turn the subject. Handheld imperfections should follow visible events, not run at a constant level. For chase, product, style changes, graphics, reference reconstruction, or continuation, consult [creative-modes.md](references/creative-modes.md) as needed.
+5. **Write a single usable timeline.** Begin timecoded segments with just the start–end time on its own line; write the action on the next line. Cover zero to the stated finish without unexplained gaps or overlapping picture intervals. For a continuous take, all viewpoint changes follow continuous camera or subject motion; for multiple shots, identify actual cuts and new framing. State the time, affected element, and return point of a speed change. Distinguish physically fast movement from fast playback.
+6. **Synchronize sound and text.** Plan ambience, action sounds, music, and voices separately using the picture timeline. Give key cues a source, time, and prominence. For dialogue, specify speaker, exact wording, delivery, and usable time; off-screen dialogue or sound may bridge a cut. For on-screen text, preserve wording and describe placement, exposure time, and attachment to the frame or surface. Keep silence, no music, or preserved source audio explicit when requested. Avoid promising exact text, timing, or perfect sync.
+
+## Before delivering
+
+Check that the references, entity names and counts, cut points, continuity, action and speech time, and sound/text cues agree. Put the requested visible result first and retain only exclusions that protect a real constraint. Remove empty fields and placeholder text. Match format, duration, aspect ratio, and asset roles to the actual interface when known; writing them in a prompt does not set API or UI parameters. Avoid presenting a provider-specific limit or template as a universal MAGI-2 rule.
+
+Normally deliver one complete prompt in plain text or Markdown, with brief assumptions or upload notes only when necessary. If asked for only the prompt, give just the prompt.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "MAGI-2 Prompt Guide"
+  short_description: "Write and revise timecoded MAGI-2 video prompts"
+  default_prompt: "Use $magi2-prompt-guide-skill to turn my idea or references into a copy-ready MAGI-2 video prompt."

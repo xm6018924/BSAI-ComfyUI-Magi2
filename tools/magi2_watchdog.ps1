@@ -1,0 +1,148 @@
+﻿# Magi-2 分镜渲染守护
+# ================
+#
+# 开机/登录后自动跑, 每 3 分钟看一次现场, 负责四件事:
+# 1. 8181 没起来 -> 用正确工作目录拉起 ComfyUI (bat 里是相对路径, 不设工作目录会秒退)
+# 2. 8181 起来了但队列空、成品没出齐 -> 重新排队(skip_existing 自动跳过已完成块)
+# 3. 有任务在跑但 WanGP 日志 30 分钟没动 -> 判定卡死, 杀掉 wgp 让当前块失败, 下一轮重排
+# 4. 某分镜 A/B 两块都在 -> 自动拼 15 秒; 20 块全齐 -> 自动拼 150 秒成片
+#
+# 日志: C:\BSAI\_upgrade_tmp\magi2_watchdog.log
+
+$ErrorActionPreference = "Continue"
+
+$Root      = "C:\BSAI\ComfyUI-BSAI_pro_v36_lig"
+$Bat       = Join-Path $Root "BSAI-Python3.13.12+pytorch2.11+Cu130-8181.bat"
+$Py        = Join-Path $Root "python\python.exe"
+$Plugin    = Join-Path $Root "ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2"
+$OutDir    = Join-Path $Root "ComfyUI\output\magi2"
+$WanOut    = Join-Path $Root "WanGP\outputs"
+$QueuePy   = Join-Path $Plugin "_queue_remaining.py"
+$AssemblePy= Join-Path $Plugin "_assemble_storyboards.py"
+$LogFile   = "C:\BSAI\_upgrade_tmp\magi2_watchdog.log"
+$Base      = "http://127.0.0.1:8181"
+
+function Log($msg) {
+    $line = "[{0}] {1}" -f (Get-Date -Format "MM-dd HH:mm:ss"), $msg
+    $line | Out-File -FilePath $LogFile -Append -Encoding utf8
+}
+
+function ComfyUp {
+    try {
+        $r = Invoke-WebRequest -Uri "$Base/system_stats" -TimeoutSec 6 -UseBasicParsing
+        return ($r.StatusCode -eq 200)
+    } catch { return $false }
+}
+
+function QueueCount {
+    try {
+        $q = (Invoke-WebRequest -Uri "$Base/queue" -TimeoutSec 8 -UseBasicParsing).Content | ConvertFrom-Json
+        return @($q.queue_running).Count + @($q.queue_pending).Count
+    } catch { return -1 }
+}
+
+function StartComfy {
+    if (-not (Test-Path $Bat)) { Log "找不到启动脚本 $Bat"; return }
+    Start-Process -FilePath "cmd.exe" -ArgumentList "/c", "`"$Bat`"" -WorkingDirectory $Root -WindowStyle Minimized
+    Log "已拉起 ComfyUI(工作目录=$Root)"
+}
+
+function StopWgp {
+    $killed = 0
+    Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+        Where-Object { $_.CommandLine -match "wgp\.py" } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue; $killed++ }
+    Log "杀掉 $killed 个 wgp 进程"
+}
+
+function FinalsCount {
+    if (-not (Test-Path $OutDir)) { return 0 }
+    return @(Get-ChildItem $OutDir -Filter "batch_ST*.mp4" -ErrorAction SilentlyContinue).Count
+}
+
+function NewestWanLogAge {
+    try {
+        $f = Get-ChildItem $WanOut -Filter "comfy_magi2_*.log" -ErrorAction SilentlyContinue |
+             Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        if (-not $f) { return -1 }
+        return ((Get-Date) - $f.LastWriteTime).TotalMinutes
+    } catch { return -1 }
+}
+
+function AssembleReady {
+    if (-not (Test-Path $OutDir)) { return }
+    for ($i = 1; $i -le 10; $i++) {
+        $nn = "ST{0:D2}" -f $i
+        $sb = Join-Path $OutDir ("storyboard{0:D2}_15s.mp4" -f $i)
+        if (Test-Path $sb) { continue }
+        $a = @(Get-ChildItem $OutDir -Filter "batch_${nn}_A_*.mp4" -ErrorAction SilentlyContinue)
+        $b = @(Get-ChildItem $OutDir -Filter "batch_${nn}_B_*.mp4" -ErrorAction SilentlyContinue)
+        if ($a.Count -gt 0 -and $b.Count -gt 0) {
+            & $Py $AssemblePy $nn *>> $LogFile
+            Log ("拼片 {0} -> {1}" -f $nn, (Split-Path $sb -Leaf))
+        }
+    }
+    $final = Join-Path $OutDir "storyboard10_full_150s.mp4"
+    if (-not (Test-Path $final) -and (FinalsCount) -ge 20) {
+        & $Py $AssemblePy *>> $LogFile
+        Log "20 块全齐, 已拼 150 秒成片"
+    }
+}
+
+# ---- 单实例 ----
+$me = $MyInvocation.MyCommand.Path
+$others = Get-CimInstance Win32_Process -Filter "Name='pwsh.exe' OR Name='powershell.exe'" |
+          Where-Object { $_.CommandLine -match [regex]::Escape($me) -and $_.ProcessId -ne $PID }
+if ($others) { Log "已有守护在跑, 退出"; exit }
+
+Log "守护启动 pid=$PID"
+
+$StallMinutes = 30
+$BootWaitLoop = 0
+
+while ($true) {
+    try {
+        $finals = FinalsCount
+        AssembleReady   # 先把已经齐的拼掉
+
+        if ($finals -ge 20) {
+            Log "20 个块全部完成, 守护退出"
+            break
+        }
+
+        if (-not (ComfyUp)) {
+            $BootWaitLoop++
+            if ($BootWaitLoop -eq 1) {
+                Log "8181 不通, 拉起 ComfyUI (成品 $finals/20)"
+                StartComfy
+            } elseif ($BootWaitLoop -ge 12) {
+                # 12 轮(~36 分钟)还没起来, 再拉一次
+                Log "等了 ~36 分钟仍不通, 再拉一次"
+                StartComfy
+                $BootWaitLoop = 0
+            }
+            Start-Sleep -Seconds 180
+            continue
+        }
+        $BootWaitLoop = 0
+
+        $qc = QueueCount
+        if ($qc -lt 0) {
+            Log "队列读取失败, 下一轮再试"
+        } elseif ($qc -eq 0) {
+            Log "队列空, 重新排队 (成品 $finals/20)"
+            & $Py $QueuePy *>> $LogFile
+        } else {
+            $age = NewestWanLogAge
+            if ($age -ge $StallMinutes) {
+                Log ("WanGP 日志 {0:N0} 分钟没动, 判定卡死 -> 杀 wgp" -f $age)
+                StopWgp
+            } elseif ($age -ge 0) {
+                # 正常推进, 不刷屏
+            }
+        }
+    } catch {
+        Log ("异常: " + $_.Exception.Message)
+    }
+    Start-Sleep -Seconds 180
+}
