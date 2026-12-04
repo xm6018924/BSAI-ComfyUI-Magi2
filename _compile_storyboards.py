@@ -25,6 +25,9 @@ OUT_SCRIPT = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\ComfyUI\custom_nodes\BSAI-C
 
 BLOCK = 10.0          # 每块 10 秒（模型硬限制）
 PREVIEW_FRAMES = 125
+# 官方 prompt skill 要求: 时间码独占一行, 动作写下一行。
+# 设 False 可退回旧的单行写法 "- 00:00.0-00:03.0 动作"。
+TL_SPLIT = True
 
 
 def tc(sec):
@@ -180,7 +183,13 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
     for lo, hi, text in lines_tl:
         if hi <= lo:
             continue
-        lines.append(f" - {tc(lo)}-{tc(hi)} {text}")
+        # 官方 SKILL.md 第 5 条: 时间码独占一行, 动作写下一行
+        if TL_SPLIT:
+            lines.append("")
+            lines.append(f"{tc(lo)}-{tc(hi)}")
+            lines.append(text)
+        else:
+            lines.append(f" - {tc(lo)}-{tc(hi)} {text}")
 
     forbidden = ("changing faces, changing hairstyles, changing clothing, changing body proportions, "
                  "duplicating or swapping subjects, extra people or animals entering, objects changing shape or colour, "
