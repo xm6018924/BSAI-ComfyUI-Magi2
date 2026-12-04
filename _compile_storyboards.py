@@ -137,8 +137,8 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
         if cam.get("composition") and not ANTI_GHOST:
             cam_txt += f"; composition {sq(cam.get('composition'), 120)}"
         if ANTI_GHOST and cam_txt and not first_cam:
-            # 整块只认第一条运镜, 作为唯一一条连续机位
-            first_cam = cam_txt
+            # 整块只认第一条运镜, 作为唯一一条连续机位; 去掉开头的 "camera" 避免正文重复
+            first_cam = re.sub(r"^\s*camera\s+", "", cam_txt).strip()
         bg = sq(b.get("active_background"), 120)
         one = text
         if cam_txt and not ANTI_GHOST:
@@ -199,8 +199,9 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
         body += (" One body per person, one pair of hands, one clear silhouette at any moment; "
                  "every limb belongs to exactly one body.")
         if first_cam:
-            body += (f" Camera: one continuous {first_cam} — this single move holds to the end; "
-                     f"the framing never switches to a second angle and never re-frames.")
+            body += (f" Camera: one slow continuous {first_cam}; the camera keeps travelling "
+                     f"for the whole ten seconds without stopping and never switches to a "
+                     f"second angle, so there is only ever one viewpoint.")
     if block_idx > 1:
         body += (" This shot continues the previous frame directly: the room, the light, "
                  "the subjects and the props are already in place, so no rebuilding, "

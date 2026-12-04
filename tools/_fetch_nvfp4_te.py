@@ -97,12 +97,18 @@ def merge():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--parts", type=int, default=4)
+    ap.add_argument("--only", default="", help="只补某几个段, 逗号分隔, 如 1")
     a = ap.parse_args()
     DIR.mkdir(parents=True, exist_ok=True)
+    rng = ranges(a.parts)
+    if a.only:
+        keep = {int(x) for x in a.only.split(",") if x.strip() != ""}
+        rng = [r for r in rng if r[0] in keep]
+        log(f"resume only parts {sorted(keep)}")
     log(f"start {a.parts} parts, size={SIZE}")
     stop = threading.Event()
     ths = [threading.Thread(target=fetch_part, args=(i, s, e, stop), daemon=True)
-           for i, s, e in ranges(a.parts)]
+           for i, s, e in rng]
     for t in ths:
         t.start()
     try:
@@ -111,11 +117,14 @@ def main():
             got = sum(p.stat().st_size for p in DIR.glob("part[0-9][0-9]"))
             log(f"progress {got/SIZE:6.1%}  {got/1e9:.2f}/{SIZE/1e9:.2f}GB")
             if all((DIR / f"part{i:02d}").stat().st_size == e - s + 1
-                   for i, s, e in ranges(a.parts)):
+                   for i, s, e in rng):
                 break
     except KeyboardInterrupt:
         stop.set()
         log("interrupted")
+        return
+    if a.only:
+        log("requested part(s) done")
         return
     got = sum(p.stat().st_size for p in DIR.glob("part[0-9][0-9]"))
     if got != SIZE:

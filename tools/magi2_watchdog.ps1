@@ -131,8 +131,12 @@ while ($true) {
         if ($qc -lt 0) {
             Log "队列读取失败, 下一轮再试"
         } elseif ($qc -eq 0) {
-            Log "队列空, 重新排队 (成品 $finals/20)"
-            & $Py $QueuePy *>> $LogFile
+            if (Test-Path "C:\BSAI\_upgrade_tmp\magi2_pause_queue.flag") {
+                # 人工暂停(改稿/验证渲染期间不自动排队)
+            } else {
+                Log "队列空, 重新排队 (成品 $finals/20)"
+                & $Py $QueuePy *>> $LogFile
+            }
         } else {
             $age = NewestWanLogAge
             if ($age -ge $StallMinutes) {

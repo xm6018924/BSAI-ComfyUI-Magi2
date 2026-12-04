@@ -29,10 +29,14 @@ def dtype_stats(t):
 
 
 def strip_prefix(k):
-    for p in ("model.", "transformer.", "text_encoder.", "model.language_model.",
-              "language_model.", "model.model."):
-        if k.startswith(p):
-            return k[len(p):]
+    # 前缀按长度从长到短剥, 循环两遍, 避免 "model." 先吃掉 "model.language_model." 只剩半截
+    prefixes = ("model.language_model.", "model.model.", "language_model.",
+                "text_encoder.", "transformer.", "model.")
+    for _ in range(2):
+        for p in prefixes:
+            if k.startswith(p):
+                k = k[len(p):]
+                break
     return k
 
 
