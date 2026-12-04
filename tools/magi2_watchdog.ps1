@@ -19,6 +19,7 @@ $OutDir    = Join-Path $Root "ComfyUI\output\magi2"
 $WanOut    = Join-Path $Root "WanGP\outputs"
 $QueuePy   = Join-Path $Plugin "_queue_remaining.py"
 $AssemblePy= Join-Path $Plugin "_assemble_storyboards.py"
+$CompassPy = Join-Path $Plugin "tools\_compass.py"
 $LogFile   = "C:\BSAI\_upgrade_tmp\magi2_watchdog.log"
 $Base      = "http://127.0.0.1:8181"
 
@@ -144,5 +145,6 @@ while ($true) {
     } catch {
         Log ("异常: " + $_.Exception.Message)
     }
+    try { & $Py $CompassPy *>> $LogFile } catch { }
     Start-Sleep -Seconds 180
 }

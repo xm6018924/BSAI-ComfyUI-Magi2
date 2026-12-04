@@ -411,6 +411,40 @@ class Magi2Batch:
             return ok
 
         finals = {}
+        saved = {}
+
+        def _move_out(name, fin):
+            dst = out_root / f"batch_{name}_00001_.mp4"
+            try:
+                if dst.exists():
+                    dst.unlink()
+                shutil.move(str(fin), str(dst))
+            except Exception as e:
+                lines.append(f"    移动文件失败({e}), 保留在 {fin}")
+                dst = Path(fin)
+            return dst
+
+        def _refine_and_save(name, prompt):
+            """preview 一出来就精修落盘: 每块约 55 分钟就有成品, 中途崩了不丢前面的块。"""
+            cfg = build_refiner_config(
+                preview_video=str(previews[name]), prompt=prompt, steps=refiner_steps,
+                seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+            ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
+                                  interrupt_cb=lambda: mm.processing_interrupted())
+            if not ok:
+                failed.append(name)
+                lines.append(f"    {name} refiner 失败(保留 preview 待补):\n{lg[-600:]}")
+                return None
+            dst = _move_out(name, Path(fin))
+            finals[name] = dst
+            saved[name] = dst
+            done.append(name)
+            paths.append(str(dst))
+            size_mb = dst.stat().st_size / 2**20 if dst.exists() else 0
+            lines.append(f"    {name} 完成 -> {dst.name} ({size_mb:.1f} MB)")
+            print(f"[Batch] {name} 完成 -> {dst}")
+            return dst
+
         # 续接判定: 同一个分镜的 _A/_B 归一组, 只有组内第二段起才需要上一段的末帧
         use_chain = False
         if chain_segments and len(work) > 1:
@@ -418,8 +452,8 @@ class Magi2Batch:
             use_chain = any(keys[i] == keys[i - 1] for i in range(1, len(keys)))
 
         if work and use_chain:
-            lines.append("\n自动续接: 逐段顺序渲, 上一段 preview 的末帧会喂给下一段当起始图")
-            print("[Batch] 自动续接模式: 逐段顺序渲染")
+            lines.append("\n自动续接: 逐段顺序渲, 上一段末帧喂下一段当起始图, 每块渲完立刻精修落盘")
+            print("[Batch] 自动续接模式: 逐段顺序渲染 + 逐块落盘")
             prev_name, prev_prev = None, None
             for i, name, prompt in work:
                 if mm.processing_interrupted():
@@ -440,13 +474,20 @@ class Magi2Batch:
                     image_start=start_img)
                 ok, prev, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
                                        interrupt_cb=lambda: mm.processing_interrupted())
+                prev_name, prev_prev = name, None
                 if ok:
                     previews[name] = Path(prev)
                     lines.append(f"    {name} preview 完成: {Path(prev).name}")
                 else:
                     failed.append(name)
                     lines.append(f"    {name} preview 失败:\n{lg[-600:]}")
-                prev_name, prev_prev = name, previews.get(name)
+                if pbar:
+                    pbar.update(1)
+                if not ok:
+                    continue
+                # 立刻精修 + 落盘, 成品就是下一块续接的起点
+                fin = _refine_and_save(name, prompt)
+                prev_prev = fin or previews.get(name)
                 if pbar:
                     pbar.update(1)
 
@@ -480,7 +521,7 @@ class Magi2Batch:
                         _one_preview(i, name, prompt)
 
         # refiner 与落盘对两种 preview 路径(合并提交 / 逐段续接)都要跑
-        ref_work = [(i, n, p) for (i, n, p) in work if n in previews]
+        ref_work = [(i, n, p) for (i, n, p) in work if n in previews and n not in saved]
         if ref_work:
             cfgs_r = [build_refiner_config(
                 preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
@@ -517,6 +558,8 @@ class Magi2Batch:
 
         if work:
             for i, name, prompt in work:
+                if name in saved:
+                    continue          # 续接模式下已经边渲边落了
                 fin = finals.get(name)
                 if fin is None:
                     if name not in failed:
