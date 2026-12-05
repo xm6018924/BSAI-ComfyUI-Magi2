@@ -1,0 +1,769 @@
+### ST01_A
+context: A single continuous take inside a high-rise apartment living room at dusk, as the room lights come up against the fading city.
+
+A young woman in a white silk slip dress reads on the arm of a grey sofa while a small brown-and-white dog trots over with a suede slipper. Slow crane-in from the glass at dusk, warm 3000K lamp against cool blue twilight, restrained saturation, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=warm 3000K amber lamp pool against cool blue dusk through the glass; mood=quiet domestic warmth with a playful undertow
+
+lighting: warm 3000K floor lamp at camera left plus cool blue dusk through the floor-to-ceiling window at camera right; direction=lamp as low key from camera left, cool window fill from behind right; shadows=soft edged, with visible lamp falloff across the pale floorboards; consistency=lamp and dusk hold the same intensity and color for the full clip
+
+setting: a high-rise living room with pale grey oak floorboards, a deep grey fabric sofa, a slim metal side table, and a glass wall showing the city lighting up
+
+audio: language=Chinese (Mandarin); ambience=faint city traffic far below, a low hum from the floor lamp, soft paws on wooden floorboards; no music; sfx=a small brass bell ringing once at 00:02.4; a soft suede slap as the slipper lands at 00:03.9; a soft suede thud at 00:06.0
+
+subjects:
+ - <subject 1> | a young woman seated on the arm of the sofa :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair falling loose to the waist, calm brows; clothing=a white silk slip dress with a thin strap and a soft drape, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a plumed tail that curls up
+
+objects:
+ - <object 1> | a single suede house slipper :: shape=oatmeal beige suede with a soft creased vamp; texture=brushed suede with a matted nap; size=about the length of the dog's body
+ - <object 2> | a hardcover book with a cream jacket :: shape=cream cover with a thick cream page block and a red ribbon marker; texture=matte paper with a lightly scuffed spine; size=two hand-widths across
+
+timeline:
+
+00:00.0-00:03.0
+revealing <subject 1> reading on the sofa arm while <subject 2> trots in from frame left with <object 1> in his mouth; the beat settles with the slipper reaching her bare foot. Background: city lights come up window by window behind the glass, with the lamp hum holding under the room tone.
+
+00:03.0-00:06.0
+A dutch angle and a slow push-in tighten on <subject 2> as he sets <object 1> down, sits tall and nudges the slipper up onto <subject 1>'s knee to show off; she lowers <object 2> and looks down at him. Background: the city glow keeps rising behind the glass while the lamp pool stays fixed.
+
+00:06.0-00:09.0
+<subject 1> lifts <object 1>, turns it once, sets it down and returns to <object 2>; <subject 2> pushes his nose across the pages, shoves the slipper back onto her knee and holds a wounded look. She speaks one line. Background: dusk deepens behind the glass while the lamp pool holds steady.
+
+00:09.0-00:10.0
+<subject 2> turns his back, drops his tail and buries his nose in his paws; <subject 1> laughs, leans down and rubs his crown, and speaks one line. He spins around at once and pushes his nose into her palm. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the city glow settles into blue night, the lamp pool unchanged.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman seated on the arm of the sofa, a small brown-and-white dog. The beat settles with the slipper reaching her bare foot; a dutch angle and a slow push-in tighten on the dog as he sets the single suede down; the woman lifts the single suede, turns it once. A high-rise living room with pale grey oak floorboards, a deep grey fabric sofa. Warm 3000K floor lamp at camera left plus cool blue dusk. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet domestic warmth with a playful undertow.
+
+### ST01_B
+context: A single continuous take inside a high-rise apartment living room at dusk, as the room lights come up against the fading city.
+
+A young woman in a white silk slip dress reads on the arm of a grey sofa while a small brown-and-white dog trots over with a suede slipper. Slow crane-in from the glass at dusk, warm 3000K lamp against cool blue twilight, restrained saturation, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=warm 3000K amber lamp pool against cool blue dusk through the glass; mood=quiet domestic warmth with a playful undertow
+
+lighting: warm 3000K floor lamp at camera left plus cool blue dusk through the floor-to-ceiling window at camera right; direction=lamp as low key from camera left, cool window fill from behind right; shadows=soft edged, with visible lamp falloff across the pale floorboards; consistency=lamp and dusk hold the same intensity and color for the full clip
+
+setting: a high-rise living room with pale grey oak floorboards, a deep grey fabric sofa, a slim metal side table, and a glass wall showing the city lighting up
+
+audio: language=Chinese (Mandarin); ambience=faint city traffic far below, a low hum from the floor lamp, soft paws on wooden floorboards; no music; sfx=a single soft bell tick at 00:03.6
+
+subjects:
+ - <subject 1> | a young woman seated on the arm of the sofa :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair falling loose to the waist, calm brows; clothing=a white silk slip dress with a thin strap and a soft drape, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a plumed tail that curls up
+
+objects:
+ - <object 1> | a single suede house slipper :: shape=oatmeal beige suede with a soft creased vamp; texture=brushed suede with a matted nap; size=about the length of the dog's body
+ - <object 2> | a hardcover book with a cream jacket :: shape=cream cover with a thick cream page block and a red ribbon marker; texture=matte paper with a lightly scuffed spine; size=two hand-widths across
+
+timeline:
+
+00:00.0-00:02.0
+<subject 2> turns his back, drops his tail and buries his nose in his paws; <subject 1> laughs, leans down and rubs his crown, and speaks one line. He spins around at once and pushes his nose into her palm. Background: the city glow settles into blue night, the lamp pool unchanged.
+
+00:02.0-00:05.0
+<subject 1> looks down and they go still in the lamp light while the city glitters outside. Background: window lights keep flickering on across the city, the lamp pool holds.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman seated on the arm of the sofa, a small brown-and-white dog. The dog turns his back, drops his tail and buries his nose in his paws; the woman laughs, leans down and rubs his crown, and speaks one line. A high-rise living room with pale grey oak floorboards, a deep grey fabric sofa. Warm 3000K floor lamp at camera left plus cool blue dusk. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet domestic warmth with a playful undertow.
+
+### ST02_A
+context: A single continuous take in the same high-rise living room later that evening, as dusk tips into night outside the glass.
+
+A small dog tips a biscuit tin off the coffee table and spills biscuits across the floor, then bolts around the sofa while a young woman in a white silk slip dress gives chase. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=amber lamp pool against deep blue night glass and pale grey oak; mood=domestic comedy played warm and light
+
+lighting: warm 3000K floor lamp at camera left plus cool blue night through the glass at camera right; direction=lamp key low from camera left, cold window fill from behind right; shadows=soft edged, lamp falloff visible across the floorboards; consistency=lamp and night glass hold the same intensity and color for the full clip
+
+setting: a high-rise living room with pale grey oak floorboards, a low glass coffee table, a deep grey fabric sofa and a full glass wall onto the lit city
+
+audio: language=Chinese (Mandarin); ambience=faint traffic far below, lamp hum, biscuits ticking onto wood; no music; sfx=a hollow tin clang with a loose lid rattle at 00:01.4; six light dry ticks at 00:02.0; a scatter of dry crumbs at 00:03.8; a soft body thump on wood at 00:07.8; a small dry crunch at 00:09.6
+
+subjects:
+ - <subject 1> | a young woman seated on the sofa with a book :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, calm brows; clothing=a white silk slip dress with a thin strap, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, plumed tail curled up
+
+objects:
+ - <object 1> | a round metal biscuit tin :: shape=brushed tin with a faded red lid and a dented rim; texture=matte tin with fine scratches and a rolled edge; size=two hand-widths across
+ - <object 2> | round shortbread biscuits :: shape=pale golden discs with scalloped edges; texture=dry crumbly surface with sugar crystals; size=a little wider than a thumb
+
+timeline:
+
+00:00.0-00:03.0
+whips his head and tips it over, spilling <object 2> across the floorboards; <subject 1> lifts her eyes from the book as he trots to her hand with one biscuit in his mouth. Background: city lights hold steady behind the glass, the lamp pool unchanged.
+
+00:03.0-00:06.0
+A slow push-in holds on <subject 1> as she sets the book down, plants both hands on her hips and speaks one line at <subject 2>, who dribbles crumbs, then licks the floorboards clean one crumb at a time. Background: night glass and lamp pool hold steady behind them.
+
+00:06.0-00:09.0
+<subject 2> bolts with the last half biscuit; <subject 1> takes two barefoot steps after him, and he circles the sofa once before flopping onto his back with all four paws up and the biscuit still in his teeth. She stops in front of him and pokes his belly. Background: the lamp pool slides across the floorboards as the chase crosses it.
+
+00:09.0-00:10.0
+<subject 2> stares at his empty mouth and lets out a wounded whine. She speaks one line. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the city glitter holds behind the glass, the lamp pool steady.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman seated on the sofa with a book, a small brown-and-white dog. The woman lifts her eyes from the book as he trots to her hand with one biscuit in his mouth; a slow push-in holds on the woman as she sets the book down. A high-rise living room with pale grey oak floorboards, a low glass coffee table. Warm 3000K floor lamp at camera left plus cool blue night. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. domestic comedy played warm and light.
+
+### ST02_B
+context: A single continuous take in the same high-rise living room later that evening, as dusk tips into night outside the glass.
+
+A small dog tips a biscuit tin off the coffee table and spills biscuits across the floor, then bolts around the sofa while a young woman in a white silk slip dress gives chase. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with open shadow detail; saturation=restrained true-to-life saturation; color=amber lamp pool against deep blue night glass and pale grey oak; mood=domestic comedy played warm and light
+
+lighting: warm 3000K floor lamp at camera left plus cool blue night through the glass at camera right; direction=lamp key low from camera left, cold window fill from behind right; shadows=soft edged, lamp falloff visible across the floorboards; consistency=lamp and night glass hold the same intensity and color for the full clip
+
+setting: a high-rise living room with pale grey oak floorboards, a low glass coffee table, a deep grey fabric sofa and a full glass wall onto the lit city
+
+audio: language=Chinese (Mandarin); ambience=faint traffic far below, lamp hum, biscuits ticking onto wood; no music; sfx=a small dry crunch at 00:00.0; a quick bell jangle from the leap at 00:02.6
+
+subjects:
+ - <subject 1> | a young woman seated on the sofa with a book :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, calm brows; clothing=a white silk slip dress with a thin strap, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, plumed tail curled up
+
+objects:
+ - <object 1> | a round metal biscuit tin :: shape=brushed tin with a faded red lid and a dented rim; texture=matte tin with fine scratches and a rolled edge; size=two hand-widths across
+ - <object 2> | round shortbread biscuits :: shape=pale golden discs with scalloped edges; texture=dry crumbly surface with sugar crystals; size=a little wider than a thumb
+
+timeline:
+
+00:00.0-00:02.0
+<subject 2> stares at his empty mouth and lets out a wounded whine. She speaks one line. Background: the city glitter holds behind the glass, the lamp pool steady.
+
+00:02.0-00:05.0
+<subject 2> flips upright, launches into her arms and buries his muzzle under her chin with his tail whipping; Background: city lights hold as the frame widens to the full glass wall.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman seated on the sofa with a book, a small brown-and-white dog. Handheld at eye level: the woman bends, takes the last half biscuit from his teeth, eats it and lifts one brow; the dog flips upright. A high-rise living room with pale grey oak floorboards, a low glass coffee table. Warm 3000K floor lamp at camera left plus cool blue night. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. domestic comedy played warm and light.
+
+### ST03_A
+context: A single continuous take inside the high-rise apartment deep at midnight, as a projected summons assembles in the living room.
+
+A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim projector terminal wakes on the metal side table and lights a tall blue-white panel above the table that carries the invitation. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright projected core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
+
+lighting: cold blue moonlight raking through the glass at camera right, one warm 3000K lamp at camera left, plus the ice-blue projection as a practical source; direction=moonlight side key from right, warm lamp fill from left, projection uplight from the table; shadows=hard moonlit edges on the floorboards, soft lamp fill on her back; consistency=moonlight and lamp hold constant; the projection rises once and holds its intensity
+
+setting: a high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa, a metal side table and a full glass wall onto a field of city lights
+
+audio: language=Chinese (Mandarin); ambience=distant traffic far below, lamp current, a soft electrical hum from the standby terminal; no music; sfx=a sharp electrical chime as the terminal wakes at 00:03.2; a low canine warning growl at 00:04.6; a hollow metal knock and a short canine yelp at 00:07.8
+
+subjects:
+ - <subject 1> | a young woman standing at the glass wall with her back to the room :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, a calm profile; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog lying at her feet :: gender=male; age=young adult; face=round black nose, half-lidded round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled against his flank
+ - <subject 3> | a projected bust of an employer, projected above the table :: gender=male; age=fifties; ethnicity=East Asian; face=silver swept-back hair, a broad calm brow, a strong jaw; clothing=a dark high-collared jacket, rendered as light; detail=cut from crisp blue-white light, built from blue-white particles with fine scan lines and a crisp bright edge at the silhouette
+
+objects:
+ - <object 1> | a slim projector terminal with a floating invitation panel above it :: shape=a matte graphite puck with an ice-blue light seam and a panel of blue-white light hovering above; texture=frosted metal base and a panel of fine parallel scan lines; size=the base spans a hand, the panel two hands
+ - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
+
+timeline:
+
+00:00.0-00:03.0
+revealing <subject 1> standing at the window in moonlight with <subject 2> curled at her feet; the beat settles on her still silhouette and the sleeping dog. Background: city lights hold steady and a low lamp glow sits in the far corner.
+
+00:03.0-00:06.0
+The terminal on <object 2> wakes with a cold flare and throws a grid of light across the wall; <subject 1> turns her head at the sound and <subject 2> bolts upright with his ears up and his tail stiff. Background: the grid of projection light crawls across the pale wall behind the sofa.
+
+00:06.0-00:09.0
+The invitation assembles and <subject 3> takes shape above the table; <subject 2> lunges at the projection, passes clean through the light column, strikes <object 2> with his head and yelps. <subject 1> turns to the panel portrait and speaks first. Background: the wall grid stabilises into a slow crawl as particles settle.
+
+00:09.0-00:10.0
+<subject 3> turns to face her, scan lines crawling over his silver hair, and raises one hand to deliver the summons; <subject 2> pops his head around the table and barks. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the grid on the wall slides slowly with the panel's turn.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace; the older man appears only as a flat lit picture printed inside the bright rectangle of the panel, hard clean edges, as flat as a lit poster, and that rectangle stands completely separate from the woman
+
+>>>REFINE
+a young woman standing at the glass wall with her back to the room, a small brown-and-white dog lying at her feet, a projected bust of an employer, projected above the table. The beat settles on her still silhouette and the sleeping dog; the terminal on the side table wakes with a cold flare and throws a grid of light across the wall. A high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa. Cold blue moonlight raking through the glass. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph with a cool science-fiction accent. hushed midnight hush broken by a formal summons.
+
+### ST03_B
+context: A single continuous take inside the high-rise apartment deep at midnight, as a projected summons assembles in the living room.
+
+A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim projector terminal wakes on the metal side table and lights a tall blue-white panel above the table that carries the invitation. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright projected core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
+
+lighting: cold blue moonlight raking through the glass at camera right, one warm 3000K lamp at camera left, plus the ice-blue projection as a practical source; direction=moonlight side key from right, warm lamp fill from left, projection uplight from the table; shadows=hard moonlit edges on the floorboards, soft lamp fill on her back; consistency=moonlight and lamp hold constant; the projection rises once and holds its intensity
+
+setting: a high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa, a metal side table and a full glass wall onto a field of city lights
+
+audio: language=Chinese (Mandarin); ambience=distant traffic far below, lamp current, a soft electrical hum from the standby terminal; no music; sfx=a soft dissolve hiss at 00:02.6
+
+subjects:
+ - <subject 1> | a young woman standing at the glass wall with her back to the room :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, a calm profile; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog lying at her feet :: gender=male; age=young adult; face=round black nose, half-lidded round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled against his flank
+ - <subject 3> | a projected bust of an employer, projected above the table :: gender=male; age=fifties; ethnicity=East Asian; face=silver swept-back hair, a broad calm brow, a strong jaw; clothing=a dark high-collared jacket, rendered as light; detail=cut from crisp blue-white light, built from blue-white particles with fine scan lines and a crisp bright edge at the silhouette
+
+objects:
+ - <object 1> | a slim projector terminal with a floating invitation panel above it :: shape=a matte graphite puck with an ice-blue light seam and a panel of blue-white light hovering above; texture=frosted metal base and a panel of fine parallel scan lines; size=the base spans a hand, the panel two hands
+ - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
+
+timeline:
+
+00:00.0-00:02.0
+<subject 3> turns to face her, scan lines crawling over his silver hair, and raises one hand to deliver the summons; <subject 2> pops his head around the table and barks; <subject 1> presses his crown with one hand while her pupils tighten and her fingertips hover at the invitation edge. Background: the grid on the wall slides slowly with the panel's turn.
+
+00:02.0-00:05.0
+<subject 1> sweeps her hand across the panel and the projection dissolves into settling particles; she turns and walks toward the hall with her hem swinging, <subject 2> trotting at her ankle Background: the wall grid fades out and the city lights return to full presence.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace; the older man appears only as a flat lit picture printed inside the bright rectangle of the panel, hard clean edges, as flat as a lit poster, and that rectangle stands completely separate from the woman
+
+>>>REFINE
+a young woman standing at the glass wall with her back to the room, a small brown-and-white dog lying at her feet, a projected bust of an employer, projected above the table. Reverse angle: the side table turns to face her, scan lines crawling over his silver hair, and raises one hand to deliver the summons. A high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa. Cold blue moonlight raking through the glass. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph with a cool science-fiction accent. hushed midnight hush broken by a formal summons.
+
+### ST04_A
+context: A single continuous take inside a walk-in wardrobe late at night, as a woman changes and a small dog refuses to let her out of his sight.
+
+A young woman in a white silk slip dress crosses a warm-lit wardrobe while a small dog sticks to her ankle; she changes behind a mirror while he covers his eyes, then panics at the door. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with soft shadow roll-off; saturation=restrained, warm wood against cool mirror; color=warm amber downlight on pale brown oak with a cold grey mirror sheen; mood=intimate late-night comedy, fond and a little chaotic
+
+lighting: three warm 3000K downlights in the ceiling plus a cold spill from the full-length mirror; direction=downlights from above and slightly front, mirror bounce from frame center; shadows=short soft shadows under the chin and the stool, clear falloff on the oak; consistency=downlights and mirror bounce hold constant for the full clip
+
+setting: a walk-in wardrobe with pale brown oak flooring, matte dark cabinetry on both sides, a hung rail of clothes and a full-length mirror at the far end
+
+audio: language=Chinese (Mandarin); ambience=a low HVAC hum, hangers ticking on a rail, soft bare feet on wood; no music; sfx=a light wooden tick at 00:04.6; a soft silk collapse on wood at 00:07.6; a soft satin slap on the floor at 00:11.0
+
+subjects:
+ - <subject 1> | a young woman walking barefoot into the wardrobe :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, clean jawline; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog glued to her ankle :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled up
+
+objects:
+ - <object 1> | a white silk slip dress with a thin strap :: shape=ivory white with a plain hem and slim straps; texture=fluid silk crepe that holds a soft fold; size=hangs to mid-calf
+ - <object 2> | a black satin mini skirt :: shape=deep black with a subtle sheen and a short hem; texture=smooth satin with a cool highlight; size=a hand-span in length
+ - <object 3> | a low upholstered stool :: shape=pale linen cushion on dark wooden legs; texture=tightly woven linen with worn corners; size=knee height, wide enough for one person
+
+timeline:
+
+00:00.0-00:03.0
+<subject 2> pressed so close to her ankle that his nose nearly touches her heel; the beat settles at the mirror. Background: hangers tick against the rail and the mirror holds a cold vertical sheen.
+
+00:03.0-00:06.0
+<subject 1> stops at the mirror, turns, plants both hands on her hips and speaks one line down at <subject 2>; Background: the mirror doubles the warm downlight and the dark cabinetry.
+
+00:06.0-00:09.0
+Framed on the mirror from the shoulders down, <object 1> slides off and pools at her ankles as she stands in a black satin bandeau and shorts and bends to gather it; <subject 2> drops his paws, leaps off the stool and paws at the door whining, certain she is slipping away. She turns and speaks. Background: the mirror holds her doubled shape and the cabinetry stays dark and still.
+
+00:09.0-00:10.0
+<subject 1> catches him by the scruff, the skirt drops free and his paws pedal in mid-air while she speaks one line. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the hung rail rocks a few degrees from the tug and settles.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman walking barefoot into the wardrobe, a small brown-and-white dog glued to her ankle. The beat settles at the mirror; the woman stops at the mirror, turns, plants both hands on her hips and speaks one line down at the dog; he tilts his head; framed on the mirror from the shoulders down. A walk-in wardrobe with pale brown oak flooring, matte dark cabinetry on both sides. Three warm 3000K downlights in the ceiling plus a cold. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. intimate late-night comedy, fond and a little chaotic.
+
+### ST04_B
+context: A single continuous take inside a walk-in wardrobe late at night, as a woman changes and a small dog refuses to let her out of his sight.
+
+A young woman in a white silk slip dress crosses a warm-lit wardrobe while a small dog sticks to her ankle; she changes behind a mirror while he covers his eyes, then panics at the door. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with soft shadow roll-off; saturation=restrained, warm wood against cool mirror; color=warm amber downlight on pale brown oak with a cold grey mirror sheen; mood=intimate late-night comedy, fond and a little chaotic
+
+lighting: three warm 3000K downlights in the ceiling plus a cold spill from the full-length mirror; direction=downlights from above and slightly front, mirror bounce from frame center; shadows=short soft shadows under the chin and the stool, clear falloff on the oak; consistency=downlights and mirror bounce hold constant for the full clip
+
+setting: a walk-in wardrobe with pale brown oak flooring, matte dark cabinetry on both sides, a hung rail of clothes and a full-length mirror at the far end
+
+audio: language=Chinese (Mandarin); ambience=a low HVAC hum, hangers ticking on a rail, soft bare feet on wood; no music; sfx=a soft satin slap on the floor at 00:01.0; a short leather zip at 00:03.0
+
+subjects:
+ - <subject 1> | a young woman walking barefoot into the wardrobe :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, clean jawline; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog glued to her ankle :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled up
+
+objects:
+ - <object 1> | a white silk slip dress with a thin strap :: shape=ivory white with a plain hem and slim straps; texture=fluid silk crepe that holds a soft fold; size=hangs to mid-calf
+ - <object 2> | a black satin mini skirt :: shape=deep black with a subtle sheen and a short hem; texture=smooth satin with a cool highlight; size=a hand-span in length
+ - <object 3> | a low upholstered stool :: shape=pale linen cushion on dark wooden legs; texture=tightly woven linen with worn corners; size=knee height, wide enough for one person
+
+timeline:
+
+00:00.0-00:02.0
+<subject 1> catches him by the scruff, the skirt drops free and his paws pedal in mid-air while she speaks one line. Background: the hung rail rocks a few degrees from the tug and settles.
+
+00:02.0-00:05.0
+<subject 1> sets him down, picks <object 2> off the floor and is fully dressed at the mirror: high ponytail, white cropped leather jacket, black satin bandeau, black mini skirt, white stockings, black heeled ankle boots and a silver waist chain. Background: the mirror holds the warm downlight across the dark cabinetry.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman walking barefoot into the wardrobe, a small brown-and-white dog glued to her ankle. Handheld at dog height: the dog charges back, takes the black satin in his teeth and drags it toward the door with all four paws digging; the woman sets him down. A walk-in wardrobe with pale brown oak flooring, matte dark cabinetry on both sides. Three warm 3000K downlights in the ceiling plus a cold. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. intimate late-night comedy, fond and a little chaotic.
+
+### ST05_A
+context: A single continuous take at the apartment door in the grey light of early morning, as a woman tries to leave and a small dog refuses to be left.
+
+A woman in a white cropped leather jacket, black mini skirt, white stockings and black heeled boots stands at the front door while a small dog bites her cuff and hauls backward. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with clean shadow separation; saturation=restrained, cool greys against one warm doorway; color=cold blue dawn corridor against warm amber spill from the open door; mood=quiet early-morning standoff, tender and stubborn
+
+lighting: cold blue dawn through the corridor window at camera left, warm 3000K spill from the apartment doorway at camera right, plus a flat ceiling strip in the corridor; direction=dawn side key from left, warm doorway fill from right, strip light from above; shadows=short and soft, with a warm rectangle of spill across the tile; consistency=dawn and doorway spill hold constant; the lift light stays the same amber
+
+setting: an apartment corridor with pale grey stone tile, matte walls, a narrow window at one end and the lift lobby beyond
+
+audio: language=Chinese (Mandarin); ambience=a low building hum, a distant lift chime, claws on stone tile; no music; sfx=a short leather creak at 00:04.6; a soft rubber seal thud with one latch click at 00:08.6; a soft lift chime at 00:11.6
+
+subjects:
+ - <subject 1> | a young woman dressed to leave, standing at the door :: gender=female; age=late twenties; ethnicity=East Asian; face=black hair pulled into a high tight ponytail, a clean jawline; clothing=a white cropped leather jacket over a black satin bandeau, a black mini skirt, white stockings and black heeled ankle.; detail=a fine silver waist chain at her hip
+ - <subject 2> | a small brown-and-white dog sitting on the door mat :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail sweeping low
+
+objects:
+ - <object 1> | the apartment front door :: shape=a tall pale grey painted door with a slim steel handle and a dark rubber seal; texture=matte paint with a scuffed lower panel and a soft rubber edge; size=full height, one person wide
+ - <object 2> | a brushed steel lift with a lit call button :: shape=two brushed steel panels with a narrow dark seam and a small amber button; texture=fine vertical brushing with a cool sheen; size=two meters high, wider than a person
+
+timeline:
+
+00:00.0-00:03.0
+revealing <subject 1> checking her jacket cuff while <subject 2> sits on the mat with his tail sweeping and his muzzle lifted at her; cold dawn sits on the tile, warm light spills from the door. Background: the corridor window glows pale blue and a distant lift chime carries down the hall.
+
+00:03.0-00:06.0
+<subject 2> takes her trouser cuff in his teeth and hauls backward with all four paws braced, whining; <subject 1> looks down, stoops, takes him by the scruff and sets him back on the mat, speaking one line. Background: the door seal and the warm spill line stay fixed across the tile.
+
+00:06.0-00:09.0
+<subject 2> scrambles to the door, jams his head into the gap and paws at the seal with his tail whipping; <subject 1> sighs, opens <object 1> a shoulder's width, tucks him back inside with her boot and closes it behind her. Background: the corridor strip light buzzes faintly and the warm spill narrows as the door closes.
+
+00:09.0-00:10.0
+she takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the corridor stretches in cold dawn light, the lift light amber at the far end.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman dressed to leave, standing at the door, a small brown-and-white dog sitting on the door mat. Cold dawn sits on the tile, warm light spills from the door; over-the-shoulder and close: the dog takes her trouser cuff in his teeth and hauls backward with all four paws braced, whining. An apartment corridor with pale grey stone tile, matte walls. Cold blue dawn through the corridor window. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet early-morning standoff, tender and stubborn.
+
+### ST05_B
+context: A single continuous take at the apartment door in the grey light of early morning, as a woman tries to leave and a small dog refuses to be left.
+
+A woman in a white cropped leather jacket, black mini skirt, white stockings and black heeled boots stands at the front door while a small dog bites her cuff and hauls backward. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate with clean shadow separation; saturation=restrained, cool greys against one warm doorway; color=cold blue dawn corridor against warm amber spill from the open door; mood=quiet early-morning standoff, tender and stubborn
+
+lighting: cold blue dawn through the corridor window at camera left, warm 3000K spill from the apartment doorway at camera right, plus a flat ceiling strip in the corridor; direction=dawn side key from left, warm doorway fill from right, strip light from above; shadows=short and soft, with a warm rectangle of spill across the tile; consistency=dawn and doorway spill hold constant; the lift light stays the same amber
+
+setting: an apartment corridor with pale grey stone tile, matte walls, a narrow window at one end and the lift lobby beyond
+
+audio: language=Chinese (Mandarin); ambience=a low building hum, a distant lift chime, claws on stone tile; no music; sfx=a soft lift chime at 00:01.6; a soft two-panel thud as the lift closes at 00:03.2; two quick wet sniffs and claws on wood at 00:04.4
+
+subjects:
+ - <subject 1> | a young woman dressed to leave, standing at the door :: gender=female; age=late twenties; ethnicity=East Asian; face=black hair pulled into a high tight ponytail, a clean jawline; clothing=a white cropped leather jacket over a black satin bandeau, a black mini skirt, white stockings and black heeled ankle.; detail=a fine silver waist chain at her hip
+ - <subject 2> | a small brown-and-white dog sitting on the door mat :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail sweeping low
+
+objects:
+ - <object 1> | the apartment front door :: shape=a tall pale grey painted door with a slim steel handle and a dark rubber seal; texture=matte paint with a scuffed lower panel and a soft rubber edge; size=full height, one person wide
+ - <object 2> | a brushed steel lift with a lit call button :: shape=two brushed steel panels with a narrow dark seam and a small amber button; texture=fine vertical brushing with a cool sheen; size=two meters high, wider than a person
+
+timeline:
+
+00:00.0-00:02.0
+she takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call. Background: the corridor stretches in cold dawn light, the lift light amber at the far end.
+
+00:02.0-00:05.0
+<object 2> slides open and <subject 1> steps in and turns; Background: the corridor holds empty in cold dawn light, the lift seam reflected in the polish.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman dressed to leave, standing at the door, a small brown-and-white dog sitting on the door mat. She takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call; the brushed steel slides open and the woman steps in and turns. An apartment corridor with pale grey stone tile, matte walls. Cold blue dawn through the corridor window. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet early-morning standoff, tender and stubborn.
+
+### ST06_A
+context: A single continuous take inside the apartment just after the front door closes, as a small dog tries to get onto the balcony.
+
+A small brown-and-white dog runs from the front door to a floor-to-ceiling sliding glass window, shoves at the glass, jumps for the handle and finally works the latch loose. Cold blue dawn outside, warm interior spill, high contrast on the wet glass, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=high, with deep interior shadow and a bright cold window; saturation=restrained, cool exterior against warm interior; color=cold blue dawn beyond the glass against warm amber interior light; mood=small-scale determination played with comic precision
+
+lighting: cold blue dawn flooding in through the glass plus a warm interior lamp behind camera; direction=dawn backlight through the glass, warm interior fill from behind camera; shadows=the dog thrown into silhouette against the bright glass with a warm rim on his coat; consistency=dawn holds constant, the interior lamp stays at the same warmth
+
+setting: a high-rise living room at dawn with pale grey oak floorboards, a low sofa behind camera and a wide balcony beyond the glass
+
+audio: language=Chinese (Mandarin); ambience=a fading lift chime through the walls, a low refrigeration hum, claws ticking on wood; no music; sfx=a short glass shudder at 00:02.8; a dry metallic clack at 00:04.8; a flat body thump on wood at 00:07.0; a metallic creak under load at 00:08.2; a crisp latch click and spring snap at 00:09.8; a low strained growl at 00:11.2
+
+subjects:
+ - <subject 1> | a small brown-and-white dog :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a round belly, tail curled up
+
+objects:
+ - <object 1> | a floor-to-ceiling sliding glass window onto the balcony :: shape=two tall glass panels in slim dark frames with a brushed steel track; texture=clean glass with faint dawn condensation at the edges and cold metal; size=full height, two panels wide
+ - <object 2> | a small brass-toned latch on the window stile :: shape=a compact rounded latch in worn brass with a short lever; texture=smooth brass with a scuffed thumb pad; size=half a palm
+ - <object 3> | a slim steel window handle :: shape=a low brushed steel bar set into the stile; texture=cool brushed metal with a fine machined edge; size=a finger-length bar
+
+timeline:
+
+00:00.0-00:03.0
+<subject 1> listens, paws the door once, then turns and sprints across the room toward <object 1>, his paws skidding on the oak as he brakes at the glass. Background: the corridor light fades under the door and the room sits in cool dawn.
+
+00:03.0-00:06.0
+Canted close on the glass: <subject 1> presses his forehead to the pane, then plants both front paws on the stile and shoves outward; <object 1> shifts a hair's width and stops dead, and his breath fogs a small circle on the glass. Background: dawn haze sits over the balcony rail and the city beyond.
+
+00:06.0-00:09.0
+<subject 1> backs up three steps, charges and leaps for <object 3>, misses it and lands flat on his back with the bell ringing; he rolls up, charges again, hooks the handle with one paw and hangs there pedalling while <object 2> stays shut, then drops. Background: the balcony rail and dawn sky sit still beyond the glass.
+
+00:09.0-00:10.0
+it pops open half an inch and snaps back. He flicks again and again, then grips the lever with both paws and hauls down with his whole body, tail rigid and a long effortful growl in his throat. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: dawn light sits flat on the balcony rail beyond the glass.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog. The dog listens, paws the door once, then turns and sprints across the room toward the floor-to-ceiling sliding; canted close on the glass: the dog presses his forehead to the pane. A high-rise living room at dawn with pale grey oak floorboards. Cold blue dawn flooding in through the glass plus a warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. small-scale determination played with comic precision.
+
+### ST06_B
+context: A single continuous take inside the apartment just after the front door closes, as a small dog tries to get onto the balcony.
+
+A small brown-and-white dog runs from the front door to a floor-to-ceiling sliding glass window, shoves at the glass, jumps for the handle and finally works the latch loose. Cold blue dawn outside, warm interior spill, high contrast on the wet glass, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=high, with deep interior shadow and a bright cold window; saturation=restrained, cool exterior against warm interior; color=cold blue dawn beyond the glass against warm amber interior light; mood=small-scale determination played with comic precision
+
+lighting: cold blue dawn flooding in through the glass plus a warm interior lamp behind camera; direction=dawn backlight through the glass, warm interior fill from behind camera; shadows=the dog thrown into silhouette against the bright glass with a warm rim on his coat; consistency=dawn holds constant, the interior lamp stays at the same warmth
+
+setting: a high-rise living room at dawn with pale grey oak floorboards, a low sofa behind camera and a wide balcony beyond the glass
+
+audio: language=Chinese (Mandarin); ambience=a fading lift chime through the walls, a low refrigeration hum, claws ticking on wood; no music; sfx=a crisp latch click and spring snap at 00:00.0; a low strained growl at 00:01.2; a loud crisp latch click at 00:02.6
+
+subjects:
+ - <subject 1> | a small brown-and-white dog :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a round belly, tail curled up
+
+objects:
+ - <object 1> | a floor-to-ceiling sliding glass window onto the balcony :: shape=two tall glass panels in slim dark frames with a brushed steel track; texture=clean glass with faint dawn condensation at the edges and cold metal; size=full height, two panels wide
+ - <object 2> | a small brass-toned latch on the window stile :: shape=a compact rounded latch in worn brass with a short lever; texture=smooth brass with a scuffed thumb pad; size=half a palm
+ - <object 3> | a slim steel window handle :: shape=a low brushed steel bar set into the stile; texture=cool brushed metal with a fine machined edge; size=a finger-length bar
+
+timeline:
+
+00:00.0-00:02.0
+it pops open half an inch and snaps back. He flicks again and again, then grips the lever with both paws and hauls down with his whole body, tail rigid and a long effortful growl in his throat. Background: dawn light sits flat on the balcony rail beyond the glass.
+
+00:02.0-00:05.0
+Both paws clamp the lever and his whole body drops; <object 2> gives with a loud click and the panel loosens half an inch. Background: dawn light widens through the opening gap as the panel moves.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog. Handheld close: the dog sits in front of the brass-toned latch, tilts his head, then reaches up and flicks the lever; both paws clamp the lever and his whole body drops. A high-rise living room at dawn with pale grey oak floorboards. Cold blue dawn flooding in through the glass plus a warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. small-scale determination played with comic precision.
+
+### ST07_A
+context: A single continuous take that begins inside the apartment and moves out onto the balcony, as a small dog squeezes through a half-open glass panel.
+
+A small brown-and-white dog wedges himself through the gap in the sliding glass panel, tumbles onto the balcony tile, looks down at the street far below and then edges toward a steel fire-escape ladder. Cold blue dawn, warm interior spill behind him, high contrast on wet tile, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=high, with a bright overcast sky and deep shadow in the room behind; saturation=restrained, cold blues and wet greys; color=cold dawn sky and wet grey tile against warm interior amber; mood=comic vertigo, courage built one rung at a time
+
+lighting: flat overcast dawn sky as the dominant source plus warm interior spill through the glass; direction=sky light from above and behind the balcony, warm interior light from frame left; shadows=soft and short on the tile, with a warm rim on his coat from the interior; consistency=the overcast sky holds constant, the interior spill stays warm and steady
+
+setting: a high-rise balcony with grey tile, a steel railing, a drain grate and the city dropping away beyond
+
+audio: language=Chinese (Mandarin); ambience=high-altitude wind, distant street traffic far below, a thin metal tick from the railing; no music; sfx=a rubbery squeak against glass at 00:01.6; a rubbery pop at 00:03.4; a fast coat-shake flutter at 00:04.8; a thin steel ring from the top rail at 00:07.0; a rising metallic creak at 00:10.0
+
+subjects:
+ - <subject 1> | a small brown-and-white dog caught in the window gap :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a round belly, tail curled up
+
+objects:
+ - <object 1> | the half-open sliding glass panel :: shape=tall glass in a slim dark frame with a brushed steel track; texture=clean glass with dawn condensation at the edges, cold metal; size=full height, the gap a hand and a half wide
+ - <object 2> | a slim steel balcony railing :: shape=brushed steel top rail on thin vertical bars; texture=cold brushed metal with fine weld marks; size=waist height for a person
+ - <object 3> | a steel fire-escape ladder fixed to the outer wall :: shape=cold grey steel rungs and stringers with rust freckles; texture=pitted galvanised steel and worn tread; size=half a meter wide, rungs a hand apart
+
+timeline:
+
+00:00.0-00:03.0
+Canted close at the gap: <subject 1> shoves his head and shoulders through, but his round belly jams against the frame and he is squeezed flat, hind paws paddling at the oak behind him while the bell jingles. Background: the balcony tile and railing sit bright beyond the glass, the room dark behind.
+
+00:03.0-00:06.0
+he lies still for two seconds, then scrambles up, shakes out his coat and glances back at the gap with a flat look. Background: dawn wind moves a loose corner of the balcony shade.
+
+00:06.0-00:09.0
+A slow push-in holds on <subject 1> as he trots to <object 2>, plants both front paws on the top rail and leans his head over the edge; the street far below shrinks to toy size, his tail drops flat and he pulls back to sit at the base of the railing. Background: the city drops away in layers of grey blocks, traffic reduced to slow specks.
+
+00:09.0-00:10.0
+he snaps the paw back at once, tail clamped, looks over his shoulder at the empty room, then down at the street, and reaches out again. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the ladder stringer casts a thin shadow down the wall.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog caught in the window gap. Canted close at the gap: the dog shoves his head and shoulders through, but his round belly jams against the frame and he is squeezed flat; handheld follows him as he sucks in his gut. A high-rise balcony with grey tile, a steel railing. Flat overcast dawn sky as the dominant source plus warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. comic vertigo, courage built one rung at a time.
+
+### ST07_B
+context: A single continuous take that begins inside the apartment and moves out onto the balcony, as a small dog squeezes through a half-open glass panel.
+
+A small brown-and-white dog wedges himself through the gap in the sliding glass panel, tumbles onto the balcony tile, looks down at the street far below and then edges toward a steel fire-escape ladder. Cold blue dawn, warm interior spill behind him, high contrast on wet tile, moderate depth of field, 35mm feel. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=high, with a bright overcast sky and deep shadow in the room behind; saturation=restrained, cold blues and wet greys; color=cold dawn sky and wet grey tile against warm interior amber; mood=comic vertigo, courage built one rung at a time
+
+lighting: flat overcast dawn sky as the dominant source plus warm interior spill through the glass; direction=sky light from above and behind the balcony, warm interior light from frame left; shadows=soft and short on the tile, with a warm rim on his coat from the interior; consistency=the overcast sky holds constant, the interior spill stays warm and steady
+
+setting: a high-rise balcony with grey tile, a steel railing, a drain grate and the city dropping away beyond
+
+audio: language=Chinese (Mandarin); ambience=high-altitude wind, distant street traffic far below, a thin metal tick from the railing; no music; sfx=a rising metallic creak at 00:00.0; a low steel ring at 00:02.8
+
+subjects:
+ - <subject 1> | a small brown-and-white dog caught in the window gap :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a round belly, tail curled up
+
+objects:
+ - <object 1> | the half-open sliding glass panel :: shape=tall glass in a slim dark frame with a brushed steel track; texture=clean glass with dawn condensation at the edges, cold metal; size=full height, the gap a hand and a half wide
+ - <object 2> | a slim steel balcony railing :: shape=brushed steel top rail on thin vertical bars; texture=cold brushed metal with fine weld marks; size=waist height for a person
+ - <object 3> | a steel fire-escape ladder fixed to the outer wall :: shape=cold grey steel rungs and stringers with rust freckles; texture=pitted galvanised steel and worn tread; size=half a meter wide, rungs a hand apart
+
+timeline:
+
+00:00.0-00:02.0
+he snaps the paw back at once, tail clamped, looks over his shoulder at the empty room, then down at the street, and reaches out again. Background: the ladder stringer casts a thin shadow down the wall.
+
+00:02.0-00:05.0
+<subject 1> plants both front paws on a rung, pushes his hind legs off <object 2> and hangs in the air over the drop, four paws hunting for a foothold until one rear pad finds the rung below; he glances back once at the balcony and starts down, his brown-and-white coat catching the dawn. Background: the wall drops past the frame and the street stays far below.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog caught in the window gap. Handheld close: the dog finds the steel fire-escape at the balcony corner, reaches one front paw onto the first rung and the steel creaks; the dog plants both front paws on a rung. A high-rise balcony with grey tile, a steel railing. Flat overcast dawn sky as the dominant source plus warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. comic vertigo, courage built one rung at a time.
+
+### ST08_A
+context: A single continuous take on the steel fire escape of a high-rise at dawn, as a small dog works his way down.
+
+A small brown-and-white dog hangs on a steel fire-escape ladder high above the street, slips on a dew-wet rung, then backs down rung by rung into a gust of wind. Flat overcast dawn, cold galvanised steel, deep depth of field to keep the whole ladder and the drop readable, restrained saturation, 40mm feel. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate to high, grey steel against a pale sky and a dark street far below; saturation=restrained, nearly monochrome greys with the red collar as the only warm note; color=cold galvanised grey, pale dawn sky and a deep shadowed street; mood=vertigo held in check by stubbornness
+
+lighting: flat overcast dawn sky as the only broad source, with faint bounce off the pale wall; direction=soft top light from the open sky, even bounce from the wall behind; shadows=very soft, almost shadowless, with a thin dark line under each rung; consistency=the overcast sky holds constant for the full clip
+
+setting: the outer wall of a high-rise with a steel fire escape, the street dropping away below and a pale overcast sky above
+
+audio: language=Chinese (Mandarin); ambience=wind crossing the wall, distant traffic far below, a faint hum from the building; no music; sfx=a soft steel tick at 00:02.4; a sharp steel scrape and a bell jangle at 00:03.4; a fast coat-shake flutter at 00:06.6; a gust whistle across the ladder at 00:10.2
+
+subjects:
+ - <subject 1> | a small brown-and-white dog on the ladder :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, damp at the shoulders, a round belly
+
+objects:
+ - <object 1> | a steel fire-escape ladder fixed to the outer wall :: shape=cold grey steel rungs and stringers with rust freckles at the welds; texture=pitted galvanised steel, worn tread and beaded dew; size=half a meter wide, rungs a hand apart
+ - <object 2> | the balcony railing at the top of the ladder :: shape=brushed steel top rail on thin vertical bars; texture=cold brushed metal with fine weld marks; size=waist height for a person
+
+timeline:
+
+00:00.0-00:03.0
+Canted medium on the ladder: <subject 1> has both front paws hooked on one rung while his rear paws hunt below for the next, meet open air and paddle; he whines, hangs by the front paws, then one rear pad catches the rung below and he settles. Background: the wall runs flat past the frame and the street stays far below.
+
+00:03.0-00:06.0
+he cuts off a half-yelp, claws the air, then hooks the rung again with both paws. Background: the wall slides past as he swings across the frame.
+
+00:06.0-00:09.0
+A slow push-in holds as <subject 1> gets both paws back, heaves two hard breaths, shakes out his coat, looks straight down at the drop, then turns himself around and starts backing down: hindquarters first, one rung at a time, pausing to breathe on every rung. Background: the wall runs flat and the street stays a grey wash far below.
+
+00:09.0-00:10.0
+A measured orbit around him: <subject 1> backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he clamps all four paws on the rungs, shuts his eyes and flattens his ears while his coat lifts, then the gust passes, one eye opens and he resumes. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the street below stays a grey wash, a loose cable ticks against the wall.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog on the ladder. Canted medium on the ladder: the dog has both front paws hooked on one rung while his rear paws hunt below for the next, meet open air and paddle. The outer wall of a high-rise with a steel fire escape. Flat overcast dawn sky as the only broad source. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. vertigo held in check by stubbornness.
+
+### ST08_B
+context: A single continuous take on the steel fire escape of a high-rise at dawn, as a small dog works his way down.
+
+A small brown-and-white dog hangs on a steel fire-escape ladder high above the street, slips on a dew-wet rung, then backs down rung by rung into a gust of wind. Flat overcast dawn, cold galvanised steel, deep depth of field to keep the whole ladder and the drop readable, restrained saturation, 40mm feel. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate to high, grey steel against a pale sky and a dark street far below; saturation=restrained, nearly monochrome greys with the red collar as the only warm note; color=cold galvanised grey, pale dawn sky and a deep shadowed street; mood=vertigo held in check by stubbornness
+
+lighting: flat overcast dawn sky as the only broad source, with faint bounce off the pale wall; direction=soft top light from the open sky, even bounce from the wall behind; shadows=very soft, almost shadowless, with a thin dark line under each rung; consistency=the overcast sky holds constant for the full clip
+
+setting: the outer wall of a high-rise with a steel fire escape, the street dropping away below and a pale overcast sky above
+
+audio: language=Chinese (Mandarin); ambience=wind crossing the wall, distant traffic far below, a faint hum from the building; no music; sfx=a gust whistle across the ladder at 00:00.2; a fast run of steel ticks at 00:03.4
+
+subjects:
+ - <subject 1> | a small brown-and-white dog on the ladder :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, damp at the shoulders, a round belly
+
+objects:
+ - <object 1> | a steel fire-escape ladder fixed to the outer wall :: shape=cold grey steel rungs and stringers with rust freckles at the welds; texture=pitted galvanised steel, worn tread and beaded dew; size=half a meter wide, rungs a hand apart
+ - <object 2> | the balcony railing at the top of the ladder :: shape=brushed steel top rail on thin vertical bars; texture=cold brushed metal with fine weld marks; size=waist height for a person
+
+timeline:
+
+00:00.0-00:02.0
+A measured orbit around him: <subject 1> backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he clamps all four paws on the rungs, shuts his eyes and flattens his ears while his coat lifts, then the gust passes, one eye opens and he resumes. Background: the street below stays a grey wash, a loose cable ticks against the wall.
+
+00:02.0-00:05.0
+glances down, sees the ground close now, and his tail snaps up; he speeds up, taking the last rungs almost in a tumble, his brown-and-white coat flicking through the dawn light. Background: the ladder runs down past the frame with the street resolving into curb and bins below.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog on the ladder. A measured orbit around him: the dog backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he speeds up, taking the last rungs almost in a tumble. The outer wall of a high-rise with a steel fire escape. Flat overcast dawn sky as the only broad source. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. vertigo held in check by stubbornness.
+
+### ST09_A
+context: A single continuous take at the bottom of a steel fire escape in a service alley at dawn, as a small dog lands and starts to stalk.
+
+A small brown-and-white dog tumbles off the last rungs into a rubbish bin, shakes himself off, catches a familiar scent and creeps to the alley mouth to watch a woman walk away down the street. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=high, deep alley shadow against a bright street mouth; saturation=restrained, cool alley greys with one warm sunlit street; color=cold blue-grey alley against warm amber early sun beyond the corner; mood=sneaky, tender, quietly determined
+
+lighting: cold open sky light falling into the alley plus warm early sun raking across the street mouth at frame right; direction=sky light from above, warm sun from the street mouth at a low angle; shadows=a hard bright wedge of sun on the street beyond a soft alley shadow; consistency=the alley shadow and the sunlit street wedge hold constant
+
+setting: a narrow service alley with wet concrete, a dripping downpipe, a steel fire escape and a bright street mouth at the far end
+
+audio: language=Chinese (Mandarin); ambience=a dripping downpipe, an idling engine two streets over, wind in the alley mouth; no music; sfx=a hollow steel boom at 00:01.2; a fast coat-shake flutter at 00:03.4; two quick sniffing pulls at 00:06.6; a shop shutter rolling up at 00:10.4
+
+subjects:
+ - <subject 1> | a small brown-and-white dog falling from the ladder :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, damp shoulders, a round belly
+
+objects:
+ - <object 1> | a dented steel rubbish bin :: shape=dull green-grey steel with a battered lid and a bent handle; texture=scratched painted steel with rust at the rim; size=waist height
+ - <object 2> | the bottom section of the steel fire-escape ladder :: shape=cold grey steel stringers and rungs with rust freckles; texture=pitted galvanised steel with worn tread; size=half a meter wide, ending a meter above the ground
+
+timeline:
+
+00:00.0-00:03.0
+Canted medium at the ladder foot: <subject 1> misplaces a paw on the last two rungs, slips and rolls down the stringer, his head knocking <object 1> on the way past; he ends flat on his back on the wet concrete with the bell ringing out once. Background: a downpipe drips into a puddle beside the bin.
+
+00:03.0-00:06.0
+Handheld close: <subject 1> rolls up, shakes himself out, tests each paw in turn, licks the sore spot on his crown, then lifts his nose and sniffs the morning air with his tail rising into a confident curl. Background: the puddle beside the bin settles and the downpipe keeps dripping.
+
+00:06.0-00:09.0
+A slow push-in holds as <subject 1> freezes with his nose up: a familiar boot tread and leather reach him from the street mouth; his ears snap up, his eyes brighten, and he creeps to the alley corner on soft paws, easing half his head past the brick to look out. Background: the sunlit street wedge brightens at the alley mouth.
+
+00:09.0-00:10.0
+Canted medium out past the corner: <subject 1> holds half his head into the light and sees her, ponytail swinging, jacket hem lifting, walking away down the sunlit pavement; he pulls his head back into the shade at once, crouches along the wall and locks his eyes on her back, tail sweeping. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: traffic lights shift far down the street and a shop shutter rolls up.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog falling from the ladder. Canted medium at the ladder foot: the dog misplaces a paw on the last two rungs, slips and rolls down the stringer; handheld close: the dog rolls up, shakes himself out, tests each paw in turn. A narrow service alley with wet concrete, a dripping downpipe. Cold open sky light falling into the alley plus warm early. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. sneaky, tender, quietly determined.
+
+### ST09_B
+context: A single continuous take at the bottom of a steel fire escape in a service alley at dawn, as a small dog lands and starts to stalk.
+
+A small brown-and-white dog tumbles off the last rungs into a rubbish bin, shakes himself off, catches a familiar scent and creeps to the alley mouth to watch a woman walk away down the street. A single continuous 10-second take, one unbroken shot. The dog appears exactly once in the frame at every moment: one head, four legs, one tail, one red collar with a small brass bell, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=high, deep alley shadow against a bright street mouth; saturation=restrained, cool alley greys with one warm sunlit street; color=cold blue-grey alley against warm amber early sun beyond the corner; mood=sneaky, tender, quietly determined
+
+lighting: cold open sky light falling into the alley plus warm early sun raking across the street mouth at frame right; direction=sky light from above, warm sun from the street mouth at a low angle; shadows=a hard bright wedge of sun on the street beyond a soft alley shadow; consistency=the alley shadow and the sunlit street wedge hold constant
+
+setting: a narrow service alley with wet concrete, a dripping downpipe, a steel fire escape and a bright street mouth at the far end
+
+audio: language=Chinese (Mandarin); ambience=a dripping downpipe, an idling engine two streets over, wind in the alley mouth; no music; sfx=a shop shutter rolling up at 00:00.4; a muffled bell tick, then silence at 00:02.2
+
+subjects:
+ - <subject 1> | a small brown-and-white dog falling from the ladder :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, damp shoulders, a round belly
+
+objects:
+ - <object 1> | a dented steel rubbish bin :: shape=dull green-grey steel with a battered lid and a bent handle; texture=scratched painted steel with rust at the rim; size=waist height
+ - <object 2> | the bottom section of the steel fire-escape ladder :: shape=cold grey steel stringers and rungs with rust freckles; texture=pitted galvanised steel with worn tread; size=half a meter wide, ending a meter above the ground
+
+timeline:
+
+00:00.0-00:02.0
+Canted medium out past the corner: <subject 1> holds half his head into the light and sees her, ponytail swinging, jacket hem lifting, walking away down the sunlit pavement; he pulls his head back into the shade at once, crouches along the wall and locks his eyes on her back, tail sweeping. Background: traffic lights shift far down the street and a shop shutter rolls up.
+
+00:02.0-00:05.0
+<subject 1> lifts one paw and presses it over the bell on his collar to silence it, then drops low along the wall with his eyes fixed on her back as she recedes the bin and the ladder, with the sunlit street and her small figure beyond. Background: the sunlit street holds steady and her figure shrinks with distance.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog falling from the ladder. Canted medium out past the corner: the dog holds half his head into the light and sees her, ponytail swinging, jacket hem lifting; the dog lifts one paw and presses it over the bell on his collar to silence it. A narrow service alley with wet concrete, a dripping downpipe. Cold open sky light falling into the alley plus warm early. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. sneaky, tender, quietly determined.
+
+### ST10_A
+context: A single continuous take along a city pavement in early morning, as a small dog tails a woman who already knows he is there.
+
+A woman in a white cropped leather jacket, black mini skirt and heeled boots walks a sunlit pavement while a small brown-and-white dog follows twenty paces behind, ducking behind bins and a lamp post. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate to high, warm sun against cool arcade shade; saturation=restrained, warm amber light with muted shopfront colour; color=warm amber morning sun on pale pavement against cool blue shade under the arcade; mood=light-hearted pursuit played completely straight
+
+lighting: low warm morning sun raking along the street plus cool skylight under the arcade; direction=sun from frame right at a low angle, cool arcade shade from the left; shadows=long crisp shadows across the paving, soft shade under the awnings; consistency=sun angle and arcade shade hold constant for the full clip
+
+setting: a city pavement with pale paving slabs, an arcade of shopfronts, street trees in planters and traffic moving beyond the kerb
+
+audio: language=Chinese (Mandarin); ambience=shop shutters rolling up, distant traffic, heels on paving, sparrows in the trees; no music; sfx=a plastic bin lid ticking at 00:03.2; fast paw patter in a circle at 00:09.4
+
+subjects:
+ - <subject 1> | a young woman walking away down the pavement :: gender=female; age=late twenties; ethnicity=East Asian; face=black hair in a high tight ponytail, a clean jawline; clothing=a white cropped leather jacket over a black satin bandeau, a black mini skirt, white stockings and black heeled ankle.; detail=a fine silver waist chain at her hip
+ - <subject 2> | a small brown-and-white dog peering from a street corner :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a smudge of dust on one shoulder
+
+objects:
+ - <object 1> | a green painted lamp post :: shape=fluted dark green cast iron with a pale band at knee height; texture=chipped enamel over rough cast iron; size=three meters tall, a hand wide
+ - <object 2> | a pair of wheeled rubbish bins :: shape=dark grey plastic bodies with blue lids; texture=scuffed matte plastic with faded labels; size=waist height
+
+timeline:
+
+00:00.0-00:03.0
+then finds <subject 2> easing his head around the shop corner at frame left; he checks the street, slips out, shakes once and sets off after her. Background: shutters roll up along the arcade and traffic crosses the far intersection.
+
+00:03.0-00:06.0
+Canted medium behind <subject 2>: he tucks in behind <object 2>, then dashes to <object 1> and presses himself flat against it; <subject 1> stops mid-stride and turns her head, and he snaps back behind the post leaving one curled tail in view. Background: a delivery scooter crosses the far kerb and the arcade shade stays cool.
+
+00:06.0-00:09.0
+A slow push-in: <subject 1> walks on, then swings round at the corner; <subject 2> is caught half out from behind <object 1>, and they lock eyes. He freezes, then lowers his nose to the base of the post and sniffs it as if that had been the plan all along. She speaks one line. Background: the arcade shopfronts slide past and traffic idles at the light.
+
+00:09.0-00:10.0
+he trots two steps ahead and looks back at her, plainly asking her to follow. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: a street cleaner passes at the far kerb and the arcade shade holds.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman walking away down the pavement, a small brown-and-white dog peering from a street corner. He checks the street, slips out, shakes once and sets off after; canted medium behind the dog: he tucks in behind the pair of, then dashes to the lamp and presses himself flat against it. A city pavement with pale paving slabs, an arcade of shopfronts. Low warm morning sun raking along the street plus cool. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. light-hearted pursuit played completely straight.
+
+### ST10_B
+context: A single continuous take along a city pavement in early morning, as a small dog tails a woman who already knows he is there.
+
+A woman in a white cropped leather jacket, black mini skirt and heeled boots walks a sunlit pavement while a small brown-and-white dog follows twenty paces behind, ducking behind bins and a lamp post. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph; contrast=moderate to high, warm sun against cool arcade shade; saturation=restrained, warm amber light with muted shopfront colour; color=warm amber morning sun on pale pavement against cool blue shade under the arcade; mood=light-hearted pursuit played completely straight
+
+lighting: low warm morning sun raking along the street plus cool skylight under the arcade; direction=sun from frame right at a low angle, cool arcade shade from the left; shadows=long crisp shadows across the paving, soft shade under the awnings; consistency=sun angle and arcade shade hold constant for the full clip
+
+setting: a city pavement with pale paving slabs, an arcade of shopfronts, street trees in planters and traffic moving beyond the kerb
+
+audio: language=Chinese (Mandarin); ambience=shop shutters rolling up, distant traffic, heels on paving, sparrows in the trees; no music; sfx=fast paw patter in a circle at 00:00.0
+
+subjects:
+ - <subject 1> | a young woman walking away down the pavement :: gender=female; age=late twenties; ethnicity=East Asian; face=black hair in a high tight ponytail, a clean jawline; clothing=a white cropped leather jacket over a black satin bandeau, a black mini skirt, white stockings and black heeled ankle.; detail=a fine silver waist chain at her hip
+ - <subject 2> | a small brown-and-white dog peering from a street corner :: gender=male; age=young adult; face=round black nose, bright round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, a smudge of dust on one shoulder
+
+objects:
+ - <object 1> | a green painted lamp post :: shape=fluted dark green cast iron with a pale band at knee height; texture=chipped enamel over rough cast iron; size=three meters tall, a hand wide
+ - <object 2> | a pair of wheeled rubbish bins :: shape=dark grey plastic bodies with blue lids; texture=scuffed matte plastic with faded labels; size=waist height
+
+timeline:
+
+00:00.0-00:02.0
+he trots two steps ahead and looks back at her, plainly asking her to follow. Background: a street cleaner passes at the far kerb and the arcade shade holds.
+
+00:02.0-00:05.0
+<subject 1> shakes her head and walks on with <subject 2> leading two steps ahead, checking back over his shoulder every few paces and the two of them walk into the bright mouth of the street. Background: traffic moves across the far intersection and the tower glass catches the morning.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman walking away down the pavement, a small brown-and-white dog peering from a street corner. Handheld at dog height: the dog gives up, bursts out from behind the post, circles her ankles twice and rubs his nose against her white stocking. A city pavement with pale paving slabs, an arcade of shopfronts. Low warm morning sun raking along the street plus cool. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. light-hearted pursuit played completely straight.

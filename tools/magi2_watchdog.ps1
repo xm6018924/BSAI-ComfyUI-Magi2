@@ -1,4 +1,4 @@
-﻿# Magi-2 分镜渲染守护
+# Magi-2 分镜渲染守护
 # ================
 #
 # 开机/登录后自动跑, 每 3 分钟看一次现场, 负责四件事:
@@ -22,6 +22,10 @@ $AssemblePy= Join-Path $Plugin "_assemble_storyboards.py"
 $CompassPy = Join-Path $Plugin "tools\_compass.py"
 $LogFile   = "C:\BSAI\_upgrade_tmp\magi2_watchdog.log"
 $Base      = "http://127.0.0.1:8181"
+$FinalMp4  = Join-Path $OutDir "storyboard10_full_150s.mp4"
+$ArmFile   = "C:\BSAI\_upgrade_tmp\shutdown_armed.txt"
+$NoShutFlag= "C:\BSAI\_upgrade_tmp\no_auto_shutdown.flag"
+$ShutdownDelaySec = 1200   # 全部渲染+拼片完成后 20 分钟关机(要求: 半小时内)
 
 function Log($msg) {
     $line = "[{0}] {1}" -f (Get-Date -Format "MM-dd HH:mm:ss"), $msg
@@ -107,8 +111,30 @@ while ($true) {
         AssembleReady   # 先把已经齐的拼掉
 
         if ($finals -ge 20) {
-            Log "20 个块全部完成, 守护退出"
-            break
+            $storyDone = 0
+            for ($i = 1; $i -le 10; $i++) {
+                if (Test-Path (Join-Path $OutDir ("storyboard{0:D2}_15s.mp4" -f $i))) { $storyDone++ }
+            }
+            $hasFinal = Test-Path $FinalMp4
+            $busy = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyContinue |
+                      Where-Object { $_.CommandLine -match "wgp\.py|_quicktest|_refine_one" }).Count
+            if ($storyDone -ge 10 -and $hasFinal -and $busy -eq 0) {
+                if (Test-Path $NoShutFlag) {
+                    Log "20 块+10 片段+总片齐全, 但存在免关机标志 -> 不关机"
+                    break
+                }
+                if (-not (Test-Path $ArmFile)) {
+                    & shutdown.exe /s /t $ShutdownDelaySec /c "Magi-2 全部渲染完成, $([int]($ShutdownDelaySec/60)) 分钟后关机"
+                    Set-Content -Path $ArmFile -Value (Get-Date -Format "yyyy-MM-dd HH:mm:ss") -Encoding utf8
+                    Log "全部渲染完成(20 块 + 10 片段 + 150 秒总片) -> 已排定 $([int]($ShutdownDelaySec/60)) 分钟后关机; 需要取消就 shutdown /a"
+                } else {
+                    Log "关机此前已排定, 保持"
+                }
+                break
+            }
+            Log ("20 块齐, 但收尾未完成(15秒片段 {0}/10, 总片 {1}, 渲染进程 {2}), 等待拼片" -f $storyDone, $hasFinal, $busy)
+            Start-Sleep -Seconds 180
+            continue
         }
 
         if (-not (ComfyUp)) {
@@ -152,3 +178,4 @@ while ($true) {
     try { & $Py $CompassPy *>> $LogFile } catch { }
     Start-Sleep -Seconds 180
 }
+

@@ -1,3 +1,82 @@
+### ST03_A
+context: A single continuous take inside the high-rise apartment deep at midnight, as a projected summons assembles in the living room.
+
+A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim projector terminal wakes on the metal side table and lights a tall blue-white panel above the table that carries the invitation. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
+
+aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright projected core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
+
+lighting: cold blue moonlight raking through the glass at camera right, one warm 3000K lamp at camera left, plus the ice-blue projection as a practical source; direction=moonlight side key from right, warm lamp fill from left, projection uplight from the table; shadows=hard moonlit edges on the floorboards, soft lamp fill on her back; consistency=moonlight and lamp hold constant; the projection rises once and holds its intensity
+
+setting: a high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa, a metal side table and a full glass wall onto a field of city lights
+
+audio: language=Chinese (Mandarin); ambience=distant traffic far below, lamp current, a soft electrical hum from the standby terminal; no music; sfx=a sharp electrical chime as the terminal wakes at 00:03.2; a low canine warning growl at 00:04.6; a hollow metal knock and a short canine yelp at 00:07.8
+
+subjects:
+ - <subject 1> | a young woman standing at the glass wall with her back to the room :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, a calm profile; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog lying at her feet :: gender=male; age=young adult; face=round black nose, half-lidded round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled against his flank
+ - <subject 3> | a projected bust of an older man standing inside the tall blue-white panel :: gender=male; age=fifties; ethnicity=East Asian; face=silver swept-back hair, a broad calm brow, a strong jaw; clothing=a dark high-collared jacket drawn in crisp blue-white light; detail=drawn in solid sharp blue-white light with clean crisp edges: one head, one chest, two arms and two open hands, all of.
+
+objects:
+ - <object 1> | a slim projector terminal with a floating invitation panel above it :: shape=a matte graphite puck with an ice-blue light seam and a panel of blue-white light hovering above; texture=frosted metal base and a panel of fine parallel scan lines; size=the base spans a hand, the panel two hands
+ - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
+
+timeline:
+
+00:00.0-00:03.0
+revealing <subject 1> standing at the window in moonlight with <subject 2> curled at her feet; the beat settles on her still silhouette and the sleeping dog. Background: city lights hold steady and a low lamp glow sits in the far corner.
+
+00:03.0-00:06.0
+The terminal on <object 2> wakes with a cold flare and throws a grid of light across the wall; <subject 1> turns her head at the sound and <subject 2> bolts upright with his ears up and his tail stiff. Background: the grid of projection light crawls across the pale wall behind the sofa.
+
+00:06.0-00:09.0
+The panel fills out into a tall rectangle of blue-white light and a solid projected bust of an older man settles inside it, crisp-edged and fully lit; <subject 2> lunges at the bright panel, passes through the open light beside it, clips <object 2> with his head and yelps; <subject 1> turns toward the panel and speaks first. Background: the wall grid stabilises into a slow crawl as particles settle.
+
+00:09.0-00:10.0
+Inside the panel the projected man turns his head and raises one open hand while the summons plays out through the terminal speaker; <subject 2> pops his head around the table and barks three times. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the grid on the wall slides slowly with the panel's turn.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace; the older man appears only as a flat lit picture printed inside the bright rectangle of the panel, hard clean edges, as flat as a lit poster, and that rectangle stands completely separate from the woman
+
+>>>REFINE
+a young woman standing at the glass wall with her back to the room, a small brown-and-white dog lying at her feet, a projected bust of an older man standing inside the tall blue-white. The beat settles on her still silhouette and the sleeping dog; the terminal on the side table wakes with a cold flare and throws a grid of light across the wall. A high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa. Cold blue moonlight raking through the glass. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph with a cool science-fiction accent. hushed midnight hush broken by a formal summons.
+
+### ST03_B
+context: A single continuous take inside the high-rise apartment deep at midnight, as a projected summons assembles in the living room.
+
+A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim projector terminal wakes on the metal side table and lights a tall blue-white panel above the table that carries the invitation. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
+
+aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright projected core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
+
+lighting: cold blue moonlight raking through the glass at camera right, one warm 3000K lamp at camera left, plus the ice-blue projection as a practical source; direction=moonlight side key from right, warm lamp fill from left, projection uplight from the table; shadows=hard moonlit edges on the floorboards, soft lamp fill on her back; consistency=moonlight and lamp hold constant; the projection rises once and holds its intensity
+
+setting: a high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa, a metal side table and a full glass wall onto a field of city lights
+
+audio: language=Chinese (Mandarin); ambience=distant traffic far below, lamp current, a soft electrical hum from the standby terminal; no music; sfx=a soft dissolve hiss at 00:02.6
+
+subjects:
+ - <subject 1> | a young woman standing at the glass wall with her back to the room :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, a calm profile; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
+ - <subject 2> | a small brown-and-white dog lying at her feet :: gender=male; age=young adult; face=round black nose, half-lidded round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled against his flank
+ - <subject 3> | a projected bust of an older man standing inside the tall blue-white panel :: gender=male; age=fifties; ethnicity=East Asian; face=silver swept-back hair, a broad calm brow, a strong jaw; clothing=a dark high-collared jacket drawn in crisp blue-white light; detail=drawn in solid sharp blue-white light with clean crisp edges: one head, one chest, two arms and two open hands, all of.
+
+objects:
+ - <object 1> | a slim projector terminal with a floating invitation panel above it :: shape=a matte graphite puck with an ice-blue light seam and a panel of blue-white light hovering above; texture=frosted metal base and a panel of fine parallel scan lines; size=the base spans a hand, the panel two hands
+ - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
+
+timeline:
+
+00:00.0-00:02.0
+Inside the panel the projected man turns his head and raises one open hand while the summons plays out through the terminal speaker; <subject 2> pops his head around the table and barks three times; <subject 1> presses his crown with one hand while her pupils tighten and her fingertips hover at the panel edge. Background: the grid on the wall slides slowly with the panel's turn.
+
+00:02.0-00:05.0
+<subject 1> sweeps her hand across the panel and its light breaks into settling specks; she turns and walks toward the hall with her hem swinging, <subject 2> trotting at her ankle. Background: the wall grid fades out and the city lights return to full presence.
+
+00:05.0-00:10.0
+the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
+
+continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace; the older man appears only as a flat lit picture printed inside the bright rectangle of the panel, hard clean edges, as flat as a lit poster, and that rectangle stands completely separate from the woman
+
+>>>REFINE
+a young woman standing at the glass wall with her back to the room, a small brown-and-white dog lying at her feet, a projected bust of an older man standing inside the tall blue-white. Inside the panel the projected man turns his head and raises one open hand while the summons plays out through the terminal speaker. A high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa. Cold blue moonlight raking through the glass. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph with a cool science-fiction accent. hushed midnight hush broken by a formal summons.
+
 ### ST01_A
 context: A single continuous take inside a high-rise apartment living room at dusk, as the room lights come up against the fading city.
 
@@ -35,6 +114,9 @@ A dutch angle and a slow push-in tighten on <subject 2> as he sets <object 1> do
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a young woman seated on the arm of the sofa, a small brown-and-white dog. The beat settles with the slipper reaching her bare foot; a dutch angle and a slow push-in tighten on the dog as he sets the single suede down; the woman lifts the single suede, turns it once. A high-rise living room with pale grey oak floorboards, a deep grey fabric sofa. Warm 3000K floor lamp at camera left plus cool blue dusk. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet domestic warmth with a playful undertow.
+
 ### ST01_B
 context: A single continuous take inside a high-rise apartment living room at dusk, as the room lights come up against the fading city.
 
@@ -68,6 +150,9 @@ timeline:
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman seated on the arm of the sofa, a small brown-and-white dog. The dog turns his back, drops his tail and buries his nose in his paws; the woman laughs, leans down and rubs his crown, and speaks one line. A high-rise living room with pale grey oak floorboards, a deep grey fabric sofa. Warm 3000K floor lamp at camera left plus cool blue dusk. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet domestic warmth with a playful undertow.
 
 ### ST02_A
 context: A single continuous take in the same high-rise living room later that evening, as dusk tips into night outside the glass.
@@ -106,6 +191,9 @@ A slow push-in holds on <subject 1> as she sets the book down, plants both hands
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a young woman seated on the sofa with a book, a small brown-and-white dog. The woman lifts her eyes from the book as he trots to her hand with one biscuit in his mouth; a slow push-in holds on the woman as she sets the book down. A high-rise living room with pale grey oak floorboards, a low glass coffee table. Warm 3000K floor lamp at camera left plus cool blue night. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. domestic comedy played warm and light.
+
 ### ST02_B
 context: A single continuous take in the same high-rise living room later that evening, as dusk tips into night outside the glass.
 
@@ -140,78 +228,8 @@ the motion simply continues along the same trajectory at the same pace; the same
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
-### ST03_A
-context: A single continuous take inside the high-rise apartment deep at midnight, as a projected summons assembles in the living room.
-
-A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim projector terminal wakes on the metal side table and lights a tall blue-white panel above the table that carries the invitation. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. The action is already underway in the very first frame, mid-motion.
-
-aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright projected core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
-
-lighting: cold blue moonlight raking through the glass at camera right, one warm 3000K lamp at camera left, plus the ice-blue projection as a practical source; direction=moonlight side key from right, warm lamp fill from left, projection uplight from the table; shadows=hard moonlit edges on the floorboards, soft lamp fill on her back; consistency=moonlight and lamp hold constant; the projection rises once and holds its intensity
-
-setting: a high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa, a metal side table and a full glass wall onto a field of city lights
-
-audio: language=Chinese (Mandarin); ambience=distant traffic far below, lamp current, a soft electrical hum from the standby terminal; no music; sfx=a sharp electrical chime as the terminal wakes at 00:03.2; a low canine warning growl at 00:04.6; a hollow metal knock and a short canine yelp at 00:07.8
-
-subjects:
- - <subject 1> | a young woman standing at the glass wall with her back to the room :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, a calm profile; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
- - <subject 2> | a small brown-and-white dog lying at her feet :: gender=male; age=young adult; face=round black nose, half-lidded round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled against his flank
- - <subject 3> | a still portrait of an older man shown flat inside the glowing panel :: gender=male; age=fifties; ethnicity=East Asian; face=silver swept-back hair, a broad calm brow, a strong jaw; clothing=a dark high-collared jacket drawn in flat blue-white pixels; detail=a flat two-dimensional picture inside the glowing rectangle, hard bright pixel edges along the collar, contained in the.
-
-objects:
- - <object 1> | a slim projector terminal with a floating invitation panel above it :: shape=a matte graphite puck with an ice-blue light seam and a panel of blue-white light hovering above; texture=frosted metal base and a panel of fine parallel scan lines; size=the base spans a hand, the panel two hands
- - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
-
-timeline:
-
-00:00.0-00:03.0
-revealing <subject 1> standing at the window in moonlight with <subject 2> curled at her feet; the beat settles on her still silhouette and the sleeping dog. Background: city lights hold steady and a low lamp glow sits in the far corner.
-
-00:03.0-00:06.0
-The terminal on <object 2> wakes with a cold flare and throws a grid of light across the wall; <subject 1> turns her head at the sound and <subject 2> bolts upright with his ears up and his tail stiff. Background: the grid of projection light crawls across the pale wall behind the sofa.
-
-00:06.0-00:09.0
-The panel fills out into a tall rectangle of blue-white light and a still portrait of an older man settles inside it, flat and sharp-edged; <subject 2> lunges at the bright panel, passes through the open light beside it, clips <object 2> with his head and yelps; <subject 1> turns toward the panel and speaks first. Background: the wall grid stabilises into a slow crawl as particles settle.
-
-00:09.0-00:10.0
-Inside the panel the portrait switches to a second still frame and holds, its lips moving once while the summons plays out through the terminal speaker; <subject 2> pops his head around the table and barks three times. The take ends right here, still inside this same beat: the same framing and the same motion carry straight on to the last frame. Background: the grid on the wall slides slowly with the panel's turn.
-
-continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace; the older man appears only as a flat lit picture printed inside the bright rectangle of the panel, hard clean edges, as flat as a lit poster, and that rectangle stands completely separate from the woman
-
-### ST03_B
-context: A single continuous take inside the high-rise apartment deep at midnight, as a projected summons assembles in the living room.
-
-A young woman in a white silk slip dress stands at the glass wall in cold moonlight while a small dog dozes at her feet; a slim projector terminal wakes on the metal side table and lights a tall blue-white panel above the table that carries the invitation. A single continuous 10-second take, one unbroken shot. The woman appears exactly once in the frame at every moment: one head, one pair of arms, one pair of legs, one white dress, one continuous crisp outline. Camera: one single slow drift forward across the whole ten seconds, no more than a single step, at the same eye height and the same focal length; one framing holds from the first frame to the last. This shot continues the previous frame directly: the room, the light, the subjects and the props are already in place in the very first frame.
-
-aesthetics: style=natural cinematic photograph with a cool science-fiction accent; contrast=high, with open shadow detail and a bright projected core; saturation=restrained, colour concentrated in the ice-blue projection; color=cold blue moonlight and ice-blue projection against one warm lamp accent; mood=hushed midnight hush broken by a formal summons
-
-lighting: cold blue moonlight raking through the glass at camera right, one warm 3000K lamp at camera left, plus the ice-blue projection as a practical source; direction=moonlight side key from right, warm lamp fill from left, projection uplight from the table; shadows=hard moonlit edges on the floorboards, soft lamp fill on her back; consistency=moonlight and lamp hold constant; the projection rises once and holds its intensity
-
-setting: a high-rise living room at midnight with pale grey oak floorboards, a deep grey sofa, a metal side table and a full glass wall onto a field of city lights
-
-audio: language=Chinese (Mandarin); ambience=distant traffic far below, lamp current, a soft electrical hum from the standby terminal; no music; sfx=a soft dissolve hiss at 00:02.6
-
-subjects:
- - <subject 1> | a young woman standing at the glass wall with her back to the room :: gender=female; age=late twenties; ethnicity=East Asian; face=long black hair loose to the waist, a calm profile; clothing=a white silk slip dress with a thin strap and a plain hem, barefoot; detail=a fine silver collarbone chain
- - <subject 2> | a small brown-and-white dog lying at her feet :: gender=male; age=young adult; face=round black nose, half-lidded round eyes, soft floppy ears; clothing=a red collar with a small brass bell; detail=brown and white short coat, tail curled against his flank
- - <subject 3> | a still portrait of an older man shown flat inside the glowing panel :: gender=male; age=fifties; ethnicity=East Asian; face=silver swept-back hair, a broad calm brow, a strong jaw; clothing=a dark high-collared jacket drawn in flat blue-white pixels; detail=a flat two-dimensional picture inside the glowing rectangle, hard bright pixel edges along the collar, contained in the.
-
-objects:
- - <object 1> | a slim projector terminal with a floating invitation panel above it :: shape=a matte graphite puck with an ice-blue light seam and a panel of blue-white light hovering above; texture=frosted metal base and a panel of fine parallel scan lines; size=the base spans a hand, the panel two hands
- - <object 2> | a slim metal side table :: shape=brushed steel frame with a thin dark stone top; texture=cool brushed metal with a honed stone surface; size=knee height, one arm-span across
-
-timeline:
-
-00:00.0-00:02.0
-Inside the panel the portrait switches to a second still frame and holds, its lips moving once while the summons plays out through the terminal speaker; <subject 2> pops his head around the table and barks three times; <subject 1> presses his crown with one hand while her pupils tighten and her fingertips hover at the panel edge. Background: the grid on the wall slides slowly with the panel's turn.
-
-00:02.0-00:05.0
-<subject 1> sweeps her hand across the panel and its light breaks into settling specks; she turns and walks toward the hall with her hem swinging, <subject 2> trotting at her ankle. Background: the wall grid fades out and the city lights return to full presence.
-
-00:05.0-00:10.0
-the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
-
-continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace; the older man appears only as a flat lit picture printed inside the bright rectangle of the panel, hard clean edges, as flat as a lit poster, and that rectangle stands completely separate from the woman
+>>>REFINE
+a young woman seated on the sofa with a book, a small brown-and-white dog. Handheld at eye level: the woman bends, takes the last half biscuit from his teeth, eats it and lifts one brow; the dog flips upright. A high-rise living room with pale grey oak floorboards, a low glass coffee table. Warm 3000K floor lamp at camera left plus cool blue night. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. domestic comedy played warm and light.
 
 ### ST04_A
 context: A single continuous take inside a walk-in wardrobe late at night, as a woman changes and a small dog refuses to let her out of his sight.
@@ -251,6 +269,9 @@ Framed on the mirror from the shoulders down, <object 1> slides off and pools at
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a young woman walking barefoot into the wardrobe, a small brown-and-white dog glued to her ankle. The beat settles at the mirror; the woman stops at the mirror, turns, plants both hands on her hips and speaks one line down at the dog; he tilts his head; framed on the mirror from the shoulders down. A walk-in wardrobe with pale brown oak flooring, matte dark cabinetry on both sides. Three warm 3000K downlights in the ceiling plus a cold. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. intimate late-night comedy, fond and a little chaotic.
+
 ### ST04_B
 context: A single continuous take inside a walk-in wardrobe late at night, as a woman changes and a small dog refuses to let her out of his sight.
 
@@ -285,6 +306,9 @@ timeline:
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman walking barefoot into the wardrobe, a small brown-and-white dog glued to her ankle. Handheld at dog height: the dog charges back, takes the black satin in his teeth and drags it toward the door with all four paws digging; the woman sets him down. A walk-in wardrobe with pale brown oak flooring, matte dark cabinetry on both sides. Three warm 3000K downlights in the ceiling plus a cold. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. intimate late-night comedy, fond and a little chaotic.
 
 ### ST05_A
 context: A single continuous take at the apartment door in the grey light of early morning, as a woman tries to leave and a small dog refuses to be left.
@@ -323,6 +347,9 @@ she takes two steps, stops, looks back at her own door, shakes her head once and
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a young woman dressed to leave, standing at the door, a small brown-and-white dog sitting on the door mat. Cold dawn sits on the tile, warm light spills from the door; over-the-shoulder and close: the dog takes her trouser cuff in his teeth and hauls backward with all four paws braced, whining. An apartment corridor with pale grey stone tile, matte walls. Cold blue dawn through the corridor window. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet early-morning standoff, tender and stubborn.
+
 ### ST05_B
 context: A single continuous take at the apartment door in the grey light of early morning, as a woman tries to leave and a small dog refuses to be left.
 
@@ -356,6 +383,9 @@ she takes two steps, stops, looks back at her own door, shakes her head once and
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman dressed to leave, standing at the door, a small brown-and-white dog sitting on the door mat. She takes two steps, stops, looks back at her own door, shakes her head once and presses the lift call; the brushed steel slides open and the woman steps in and turns. An apartment corridor with pale grey stone tile, matte walls. Cold blue dawn through the corridor window. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. quiet early-morning standoff, tender and stubborn.
 
 ### ST06_A
 context: A single continuous take inside the apartment just after the front door closes, as a small dog tries to get onto the balcony.
@@ -394,6 +424,9 @@ it pops open half an inch and snaps back. He flicks again and again, then grips 
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a small brown-and-white dog. The dog listens, paws the door once, then turns and sprints across the room toward the floor-to-ceiling sliding; canted close on the glass: the dog presses his forehead to the pane. A high-rise living room at dawn with pale grey oak floorboards. Cold blue dawn flooding in through the glass plus a warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. small-scale determination played with comic precision.
+
 ### ST06_B
 context: A single continuous take inside the apartment just after the front door closes, as a small dog tries to get onto the balcony.
 
@@ -427,6 +460,9 @@ Both paws clamp the lever and his whole body drops; <object 2> gives with a loud
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog. Handheld close: the dog sits in front of the brass-toned latch, tilts his head, then reaches up and flicks the lever; both paws clamp the lever and his whole body drops. A high-rise living room at dawn with pale grey oak floorboards. Cold blue dawn flooding in through the glass plus a warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. small-scale determination played with comic precision.
 
 ### ST07_A
 context: A single continuous take that begins inside the apartment and moves out onto the balcony, as a small dog squeezes through a half-open glass panel.
@@ -465,6 +501,9 @@ he snaps the paw back at once, tail clamped, looks over his shoulder at the empt
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a small brown-and-white dog caught in the window gap. Canted close at the gap: the dog shoves his head and shoulders through, but his round belly jams against the frame and he is squeezed flat; handheld follows him as he sucks in his gut. A high-rise balcony with grey tile, a steel railing. Flat overcast dawn sky as the dominant source plus warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. comic vertigo, courage built one rung at a time.
+
 ### ST07_B
 context: A single continuous take that begins inside the apartment and moves out onto the balcony, as a small dog squeezes through a half-open glass panel.
 
@@ -498,6 +537,9 @@ he snaps the paw back at once, tail clamped, looks over his shoulder at the empt
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog caught in the window gap. Handheld close: the dog finds the steel fire-escape at the balcony corner, reaches one front paw onto the first rung and the steel creaks; the dog plants both front paws on a rung. A high-rise balcony with grey tile, a steel railing. Flat overcast dawn sky as the dominant source plus warm. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. comic vertigo, courage built one rung at a time.
 
 ### ST08_A
 context: A single continuous take on the steel fire escape of a high-rise at dawn, as a small dog works his way down.
@@ -535,6 +577,9 @@ A measured orbit around him: <subject 1> backs down faster now, then a dawn gust
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a small brown-and-white dog on the ladder. Canted medium on the ladder: the dog has both front paws hooked on one rung while his rear paws hunt below for the next, meet open air and paddle. The outer wall of a high-rise with a steel fire escape. Flat overcast dawn sky as the only broad source. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. vertigo held in check by stubbornness.
+
 ### ST08_B
 context: A single continuous take on the steel fire escape of a high-rise at dawn, as a small dog works his way down.
 
@@ -567,6 +612,9 @@ glances down, sees the ground close now, and his tail snaps up; he speeds up, ta
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog on the ladder. A measured orbit around him: the dog backs down faster now, then a dawn gust hits and his round body sways wide off the wall; he speeds up, taking the last rungs almost in a tumble. The outer wall of a high-rise with a steel fire escape. Flat overcast dawn sky as the only broad source. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. vertigo held in check by stubbornness.
 
 ### ST09_A
 context: A single continuous take at the bottom of a steel fire escape in a service alley at dawn, as a small dog lands and starts to stalk.
@@ -604,6 +652,9 @@ Canted medium out past the corner: <subject 1> holds half his head into the ligh
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a small brown-and-white dog falling from the ladder. Canted medium at the ladder foot: the dog misplaces a paw on the last two rungs, slips and rolls down the stringer; handheld close: the dog rolls up, shakes himself out, tests each paw in turn. A narrow service alley with wet concrete, a dripping downpipe. Cold open sky light falling into the alley plus warm early. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. sneaky, tender, quietly determined.
+
 ### ST09_B
 context: A single continuous take at the bottom of a steel fire escape in a service alley at dawn, as a small dog lands and starts to stalk.
 
@@ -636,6 +687,9 @@ Canted medium out past the corner: <subject 1> holds half his head into the ligh
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a small brown-and-white dog falling from the ladder. Canted medium out past the corner: the dog holds half his head into the light and sees her, ponytail swinging, jacket hem lifting; the dog lifts one paw and presses it over the bell on his collar to silence it. A narrow service alley with wet concrete, a dripping downpipe. Cold open sky light falling into the alley plus warm early. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. sneaky, tender, quietly determined.
 
 ### ST10_A
 context: A single continuous take along a city pavement in early morning, as a small dog tails a woman who already knows he is there.
@@ -674,6 +728,9 @@ he trots two steps ahead and looks back at her, plainly asking her to follow. Th
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
 
+>>>REFINE
+a young woman walking away down the pavement, a small brown-and-white dog peering from a street corner. He checks the street, slips out, shakes once and sets off after; canted medium behind the dog: he tucks in behind the pair of, then dashes to the lamp and presses himself flat against it. A city pavement with pale paving slabs, an arcade of shopfronts. Low warm morning sun raking along the street plus cool. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. light-hearted pursuit played completely straight.
+
 ### ST10_B
 context: A single continuous take along a city pavement in early morning, as a small dog tails a woman who already knows he is there.
 
@@ -707,3 +764,6 @@ he trots two steps ahead and looks back at her, plainly asking her to follow. Ba
 the motion simply continues along the same trajectory at the same pace; the same subject, the same room and the same light stay in the frame to the last moment.
 
 continuity: every person in the room is solid and fully opaque — the white silk dress reads as solid white fabric with a soft matte sheen, her arms, legs, hair and face each keep one continuous crisp outline, and her body casts one soft shadow on the floor; the same face, the same hairstyle and the same clothing carry from the first frame to the last; the room, the furniture and the light keep their exact positions; the take runs straight through in real time at a natural pace
+
+>>>REFINE
+a young woman walking away down the pavement, a small brown-and-white dog peering from a street corner. Handheld at dog height: the dog gives up, bursts out from behind the post, circles her ankles twice and rubs his nose against her white stocking. A city pavement with pale paving slabs, an arcade of shopfronts. Low warm morning sun raking along the street plus cool. One steady camera, one framing for the whole take, natural real-time motion. natural cinematic photograph. light-hearted pursuit played completely straight.

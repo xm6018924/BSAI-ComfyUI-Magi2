@@ -168,6 +168,25 @@ def _clean(segs, strip_at_refs):
     return out
 
 
+_REFINE_MARK = re.compile(r"(?m)^[ \t]*(?:>>>|>>)[ \t]*REFINE[ \t]*$")
+
+
+def split_refine(prompt: str):
+    """把一段拆成 (preview 提示词, refiner 提示词)。
+
+    refiner 是 5 步低噪精修, 只认短的自然语言整段描述。把 preview 那种带时间码、
+    分段动作、计数句的长稿喂给它, 它的注意力会在互相冲突的时序描述之间来回, 同一具
+    身体被画到几个稍有偏差的位置上 —— 这就是叠影/重影的实际来源(2026-12-05 实测:
+    同一 preview、同参数, 长稿叠影, 短稿干净)。
+
+    段内用独占一行的 '>>>REFINE' 分隔: 上面给 preview, 下面给 refiner。
+    """
+    m = _REFINE_MARK.search(prompt or "")
+    if not m:
+        return prompt, ""
+    return prompt[:m.start()].rstrip(), prompt[m.end():].strip()
+
+
 def detect_seconds(prompt: str):
     """从 '0-3秒' '3-6秒' 这类时间码推断这段脚本自身写到了第几秒。"""
     ends = [float(m.group(2)) for m in _TIME_RANGE.finditer(prompt or "")]
@@ -274,6 +293,16 @@ class Magi2Batch:
         segs = parse_script(script, strip_at_refs=strip_at_refs)
         if not segs:
             raise RuntimeError("没解析到任何段落, 检查 script 是否为空")
+
+        # preview 吃长稿, refiner 只吃段内的短稿(见 split_refine 注释)
+        refine_map = {}
+        fixed = []
+        for n, p in segs:
+            prev_p, ref_p = split_refine(p)
+            fixed.append((n, prev_p))
+            if ref_p:
+                refine_map[n] = ref_p
+        segs = fixed
 
         if len(segs) == 1 and not allow_single_segment and raw_len > 600:
             msg = (
@@ -427,7 +456,8 @@ class Magi2Batch:
         def _refine_and_save(name, prompt):
             """preview 一出来就精修落盘: 每块约 55 分钟就有成品, 中途崩了不丢前面的块。"""
             cfg = build_refiner_config(
-                preview_video=str(previews[name]), prompt=prompt, steps=refiner_steps,
+                preview_video=str(previews[name]), prompt=refine_map.get(name) or prompt,
+                steps=refiner_steps,
                 seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
             ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
                                   interrupt_cb=lambda: mm.processing_interrupted())
@@ -524,7 +554,7 @@ class Magi2Batch:
         ref_work = [(i, n, p) for (i, n, p) in work if n in previews and n not in saved]
         if ref_work:
             cfgs_r = [build_refiner_config(
-                preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
+                preview_video=str(previews[n]), prompt=refine_map.get(n) or p, steps=refiner_steps,
                 seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
                 for (i, n, p) in ref_work]
             lines.append(f"\n合并提交: {len(ref_work)} 段 refiner 打包成一次任务队列")
@@ -544,7 +574,8 @@ class Magi2Batch:
                     if mm.processing_interrupted():
                         break
                     cfg = build_refiner_config(
-                        preview_video=str(previews[n]), prompt=p, steps=refiner_steps,
+                        preview_video=str(previews[n]), prompt=refine_map.get(n) or p,
+                        steps=refiner_steps,
                         seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
                     ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
                                           interrupt_cb=lambda: mm.processing_interrupted())

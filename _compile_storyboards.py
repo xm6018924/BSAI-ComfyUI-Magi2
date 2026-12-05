@@ -17,11 +17,17 @@
 """
 
 import json
+import os
 import re
 from pathlib import Path
 
 SRC = Path(r"C:\Users\admin\OneDrive\2025AI-完美工作流\Comfyui-BSAI\BSAI电影工厂专用skill\Magi-2专用SKILL\百声芯\Magi2提示词")
 OUT_SCRIPT = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2\_prompts_storyboard10.txt")
+# 调试用: MAGI2_NO_OVERRIDE=1 关掉分镜03 的投影体降级(保留全息老者为实体人形);
+# MAGI2_OUT_SUFFIX=_holo 把结果写到另一个文件, 不动正式稿
+NO_OVERRIDE = os.environ.get("MAGI2_NO_OVERRIDE") == "1"
+if os.environ.get("MAGI2_OUT_SUFFIX"):
+    OUT_SCRIPT = OUT_SCRIPT.with_name(OUT_SCRIPT.stem + os.environ["MAGI2_OUT_SUFFIX"] + ".txt")
 
 BLOCK = 10.0          # 每块 10 秒（模型硬限制）
 PREVIEW_FRAMES = 125
@@ -77,33 +83,34 @@ def purify(text):
     return text
 
 
-# 一块 10 秒只许出现一个真人: 投影人(全息老者)降级为"面板里的平面肖像",
-# 否则第二具人形会以半透明重边/倒影的形式渗到真人身上(实测 ST03_A 就是这样翻车的)
+# 投影老者(全息老板)保留成"实心发光的半身人形", 不降级成平面海报 ——
+# 2026-12-05 实测: 叠影的真正来源是精修阶段吃了长结构化稿, 改成精修短稿后用实体投影也干净,
+# 所以这里只锁"实心/单个人形/边缘干净", 不靠减少人形来规避。
 SUBJECT_OVERRIDE = {
     ("分镜03", "<subject 3>"): dict(
-        description="a still portrait of an older man shown flat inside the glowing panel",
-        appearance_details=("a flat two-dimensional picture inside the glowing rectangle, hard "
-                            "bright pixel edges along the collar, contained in the frame"),
-        clothing="a dark high-collared jacket drawn in flat blue-white pixels",
+        description="a projected bust of an older man standing inside the tall blue-white panel",
+        appearance_details=("drawn in solid sharp blue-white light with clean crisp edges: one head, "
+                            "one chest, two arms and two open hands, all of them staying inside the "
+                            "bright rectangle of the panel"),
+        clothing="a dark high-collared jacket drawn in crisp blue-white light",
     ),
 }
 
 TIMELINE_OVERRIDE = {
     ("分镜03", 6.0): (
-        "The panel fills out into a tall rectangle of blue-white light and a still portrait of an "
-        "older man settles inside it, flat and sharp-edged; <subject 2> lunges at the bright panel, "
-        "passes through the open light beside it, clips <object 2> with his head and yelps; "
+        "The panel fills out into a tall rectangle of blue-white light and a solid projected bust of "
+        "an older man settles inside it, crisp-edged and fully lit; <subject 2> lunges at the bright "
+        "panel, passes through the open light beside it, clips <object 2> with his head and yelps; "
         "<subject 1> turns toward the panel and speaks first."),
     ("分镜03", 9.0): (
-        "Inside the panel the portrait switches to a second still frame and holds, its lips moving "
-        "once while the summons plays out through the terminal speaker; <subject 2> pops his head "
-        "around the table and barks three times; <subject 1> presses his crown with one hand while "
-        "her pupils tighten and her fingertips hover at the panel edge."),
+        "Inside the panel the projected man turns his head and raises one open hand while the summons "
+        "plays out through the terminal speaker; <subject 2> pops his head around the table and barks "
+        "three times; <subject 1> presses his crown with one hand while her pupils tighten and her "
+        "fingertips hover at the panel edge."),
     ("分镜03", 12.0): (
         "<subject 1> sweeps her hand across the panel and its light breaks into settling specks; she "
         "turns and walks toward the hall with her hem swinging, <subject 2> trotting at her ankle."),
 }
-
 DESC_OVERRIDE = {
     "分镜03": [
         (r"projects a (?:translucent|holographic|light-formed)?\s*bust[^.;]*?invitation",
@@ -114,6 +121,8 @@ DESC_OVERRIDE = {
 
 
 def _ov(table, src_key, key):
+    if NO_OVERRIDE:
+        return None
     for (sk, k2), v in table.items():
         if src_key.startswith(sk) and k2 == key:
             return v
@@ -348,37 +357,176 @@ def compile_caption(data, block_idx, n_blocks, block_start, block_end, used_end=
     return purify("\n".join(lines).strip())
 
 
+def _first_clause(text, limit=140):
+    """取一句里的前 1-2 个小句, 给短稿用。"""
+    parts = [c.strip(" ,;") for c in re.split(r"(?<=[;,])\s+", text or "") if c.strip()]
+    out = ""
+    for c in parts:
+        if out and len(out) + len(c) > limit:
+            break
+        out = f"{out} {c}".strip() if out else c
+    out = out.rstrip(";, ")
+    return out if out.endswith(".") else out + "."
+
+
+_TAG = re.compile(r"<\s*(?:subject|object)\s*\d+\s*>|\[\s*(?:subject|object)\s*\d+\s*\]", re.I)
+_DANGLE = {"a", "an", "the", "with", "and", "of", "in", "at", "to", "on", "for", "from",
+           "by", "as", "than", "into", "over", "under", "his", "her", "their", "its",
+           "camera", "right", "left", "one"}
+
+
+def _clip(text, limit):
+    """干净的短句: 去标签、优先按句/分号边界截断、去掉悬空虚词, 以句号收尾。"""
+    t = _TAG.sub(" ", str(text or ""))
+    t = re.sub(r"[\r\n]+", " ", t)
+    t = re.sub(r"\s{2,}", " ", t).strip(" ,;.-")
+    # 标签被剥掉后留下的 " the terminal on , 唤醒" 这类悬空介词
+    t = re.sub(r"\b(?:on|in|at|to|with|by|from|of|and)\s+([,.;])", r"\1", t)
+    if len(t) > limit:
+        head = t[:limit]
+        cut = max(head.rfind(". "), head.rfind("; "), head.rfind(", "))
+        t = head[:cut + 1] if cut > limit * 0.45 else head.rsplit(" ", 1)[0]
+    words = t.split()
+    while words and words[-1].lower().strip(",;.") in _DANGLE:
+        words.pop()
+    t = " ".join(words).strip(" ,;.-")
+    if not t:
+        return ""
+    return t[0].upper() + t[1:] + "."
+
+
+def _short_name(desc, fallback="the figure"):
+    """给 <subject N> / <object N> 找一个能直接读的短名字, 免得剥标签后句子缺主语。"""
+    d = str(desc or "").lower()
+    for key, name in (("woman", "the woman"), ("girl", "the girl"), ("man", "the man"),
+                      ("dog", "the dog"), ("cat", "the cat"), ("child", "the child"),
+                      ("boy", "the boy"), ("terminal", "the terminal"),
+                      ("panel", "the panel"), ("table", "the side table"),
+                      ("lamp", "the lamp"), ("sofa", "the sofa"), ("door", "the door"),
+                      ("phone", "the phone"), ("cup", "the cup"), ("box", "the box")):
+        if key in d:
+            return name
+    words = [w for w in _TAG.sub(" ", str(desc or "")).split()
+             if w.lower() not in ("a", "an", "the", "slim", "small", "large", "thin")]
+    return "the " + " ".join(words[:2]).strip(" ,.") if words else fallback
+
+
+def build_refine_caption(data, block_idx, block_start, block_end, src_key=""):
+    """refiner 专用短稿: 一段自然语言, 无时间码、无计数句、无 <subject N> 标签。
+
+    2026-12-05 实测: 同一个 preview, 喂长结构化稿精修会出"半透明第二层手臂",
+    换这段几十词的整段描述就完全干净 —— 精修只该拿到"这一块整体长什么样、
+    在做什么", 不该拿到逐拍互相冲突的时序指令。
+    """
+    g = data["global_layer"]
+    segs = data["dynamic_layer"]["timeline_segments"]
+
+    names = {}
+    subs = []
+    for s in g.get("alive_subjects_static", []):
+        so = _ov(SUBJECT_OVERRIDE, src_key, s.get("subject_id"))
+        desc = so.get("description") if so else s.get("description")
+        sid = s.get("subject_id") or ""
+        names[sid] = _short_name(desc)
+        d = _clip(desc, 70).rstrip(".")
+        if d:
+            subs.append(d[0].lower() + d[1:])
+    for o in g.get("objects_static", []):
+        names[o.get("object_id") or ""] = _short_name(o.get("description"), "the prop")
+    subj_txt = ", ".join(subs)
+
+    def detag(text):
+        def rep(m):
+            return names.get(m.group(0), names.get(m.group(0).strip("<>[] "), _short_name(m.group(0))))
+        return _TAG.sub(rep, str(text or ""))
+
+    beats = []
+    for s in segs:
+        b = s.get("segment_basic_info", {})
+        s0, s1 = parse_range(b.get("timestamp_range"))
+        if s1 <= block_start or s0 >= block_end:
+            continue
+        ov = _ov(TIMELINE_OVERRIDE, src_key, round(s0, 1))
+        t = ov if ov else str(b.get("segment_description") or "")
+        t = re.sub(r"(?i)\bthe camera[^.;]*[.;]?", " ", detag(t))
+        t = _clip(t, 150).rstrip(".")
+        if t:
+            beats.append(t[0].lower() + t[1:])
+    action = _clip("; ".join(beats[:3]), 210)
+
+    setting = _clip(g.get("environment_baseline", {}).get("background_setting"), 90).rstrip(".")
+    light = _clip(g.get("lighting_baseline", {}).get("conditions"), 60).rstrip(".")
+    a = g.get("aesthetics", {})
+    style = str(a.get("style") or "").strip().rstrip(".")
+    mood = str(a.get("mood_atmosphere") or "").strip().rstrip(".")
+
+    bits = []
+    if subj_txt:
+        bits.append(f"{subj_txt}.")
+    if action:
+        bits.append(action)
+    if setting:
+        bits.append(f"{setting}.")
+    if light:
+        bits.append(f"{light}.")
+    bits.append("One steady camera, one framing for the whole take, natural real-time motion.")
+    look = ". ".join(x for x in (style, mood) if x)
+    if look:
+        bits.append(f"{look}.")
+    return purify(" ".join(x for x in bits if x).strip())
+
+
 def main():
     files = sorted(SRC.glob("分镜*.json"))
     if not files:
         raise SystemExit(f"没找到分镜 JSON: {SRC}")
+    # 先把最难的一块(3 个主体 + 投影面板)排到最前面渲, 好尽早看到它到底干不干净
+    if os.environ.get("MAGI2_FIRST"):
+        first = os.environ["MAGI2_FIRST"]
+        files = ([f for f in files if first in f.name] +
+                 [f for f in files if first not in f.name])
 
     blocks_out = []
     for i, f in enumerate(files, 1):
         data = json.load(open(f, encoding="utf-8"))
         dur = float(data["global_layer"]["video_metadata"]["duration"])
-        key = f"ST{i:02d}"
+        num = int((re.search(r"分镜(\d+)", f.name) or re.search(r"(\d+)", f.name)).group(1))
+        key = f"ST{num:02d}"
         name_a = f"{key}_A"
         name_b = f"{key}_B"
 
-        blocks_out.append((name_a, compile_caption(data, 1, 2, 0.0, min(BLOCK, dur), None, f.name)))
+        cap_a = compile_caption(data, 1, 2, 0.0, min(BLOCK, dur), None, f.name)
+        ref_a = build_refine_caption(data, 1, 0.0, min(BLOCK, dur), f.name)
+        blocks_out.append((name_a, cap_a, ref_a))
         if dur > BLOCK:
-            blocks_out.append((name_b, compile_caption(data, 2, 2, BLOCK, dur, dur, f.name)))
+            cap_b = compile_caption(data, 2, 2, BLOCK, dur, dur, f.name)
+            ref_b = build_refine_caption(data, 2, BLOCK, dur, f.name)
+            blocks_out.append((name_b, cap_b, ref_b))
 
     parts = []
-    for i, (name, cap) in enumerate(blocks_out, 1):
-        parts.append(f"### {name}\n{cap}")
+    for i, (name, cap, ref) in enumerate(blocks_out, 1):
+        body = f"### {name}\n{cap}"
+        if ref:
+            body += f"\n\n>>>REFINE\n{ref}"
+        parts.append(body)
     text = "\n\n".join(parts) + "\n"
     OUT_SCRIPT.write_text(text, encoding="utf-8")
 
     print(f"分镜文件: {len(files)}  输出块: {len(blocks_out)}")
     print(f"总字符: {len(text)}  写到: {OUT_SCRIPT}")
-    for name, cap in blocks_out:
-        print(f"  {name:28s} {len(cap):5d} 字符")
+    for name, cap, ref in blocks_out:
+        print(f"  {name:28s} 长稿 {len(cap):5d} 字符 | 短稿 {len(ref):4d} 字符")
 
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+
+
 
 
 
