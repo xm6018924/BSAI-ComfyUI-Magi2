@@ -39,7 +39,10 @@ def probe_dur(p):
 
 
 def segment(nn, part, keep=None):
-    src = sorted(OUT.glob(f"batch_{nn}_{part}_*.mp4"))
+    # 优先用去叠影版(batch_STxx_X_*__dg.mp4); 没有才回退到原始精修片
+    src = sorted(OUT.glob(f"batch_{nn}_{part}_*__dg.mp4"))
+    if not src:
+        src = [p for p in sorted(OUT.glob(f"batch_{nn}_{part}_*.mp4")) if "__dg" not in p.name]
     if not src:
         print(f"[MISS] {nn}_{part}")
         return None

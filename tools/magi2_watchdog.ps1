@@ -1,4 +1,4 @@
-# Magi-2 分镜渲染守护
+﻿# Magi-2 分镜渲染守护
 # ================
 #
 # 开机/登录后自动跑, 每 3 分钟看一次现场, 负责四件事:
@@ -20,6 +20,7 @@ $WanOut    = Join-Path $Root "WanGP\outputs"
 $QueuePy   = Join-Path $Plugin "_queue_remaining.py"
 $AssemblePy= Join-Path $Plugin "_assemble_storyboards.py"
 $CompassPy = Join-Path $Plugin "tools\_compass.py"
+$DeghostPy = "C:\BSAI\_upgrade_tmp\deghost.py"
 $LogFile   = "C:\BSAI\_upgrade_tmp\magi2_watchdog.log"
 $Base      = "http://127.0.0.1:8181"
 $FinalMp4  = Join-Path $OutDir "storyboard10_full_150s.mp4"
@@ -62,7 +63,23 @@ function StopWgp {
 
 function FinalsCount {
     if (-not (Test-Path $OutDir)) { return 0 }
-    return @(Get-ChildItem $OutDir -Filter "batch_ST*.mp4" -ErrorAction SilentlyContinue).Count
+    return @(Get-ChildItem $OutDir -Filter "batch_ST*.mp4" -ErrorAction SilentlyContinue |
+             Where-Object { $_.Name -notlike "*__dg.mp4" }).Count
+}
+
+function DeghostReady {
+    # 每块精修片先过一遍"去叠影"后处理(deghost.py), 产出 *__dg.mp4;
+    # 拼片只用 __dg 版, 保证 15 秒片段/150 秒总片里没有半透明重边。
+    if (-not (Test-Path $DeghostPy)) { return }
+    $raw = @(Get-ChildItem $OutDir -Filter "batch_ST*.mp4" -ErrorAction SilentlyContinue |
+             Where-Object { $_.Name -notlike "*__dg.mp4" -and ((Get-Date) - $_.LastWriteTime).TotalSeconds -gt 90 })
+    if ($raw.Count -eq 0) { return }
+    foreach ($f in $raw) {
+        $dg = Join-Path $OutDir ($f.BaseName + "__dg.mp4")
+        if (Test-Path $dg) { continue }
+        Log ("去叠影 " + $f.Name)
+        & $Py $DeghostPy $f.FullName *>> $LogFile
+    }
 }
 
 function NewestWanLogAge {
@@ -94,11 +111,13 @@ function AssembleReady {
     }
 }
 
-# ---- 单实例 ----
-$me = $MyInvocation.MyCommand.Path
-$others = Get-CimInstance Win32_Process -Filter "Name='pwsh.exe' OR Name='powershell.exe'" |
-          Where-Object { $_.CommandLine -match [regex]::Escape($me) -and $_.ProcessId -ne $PID }
-if ($others) { Log "已有守护在跑, 退出"; exit }
+# ---- 单实例(文件独占锁, 比扫命令行可靠) ----
+try {
+    $script:LockFs = [System.IO.File]::Open("C:\BSAI\_upgrade_tmp\magi2_watchdog.lock", 'OpenOrCreate', 'ReadWrite', 'None')
+} catch {
+    Log "已有守护在跑, 退出"
+    exit
+}
 
 Log "守护启动 pid=$PID"
 
@@ -108,6 +127,7 @@ $BootWaitLoop = 0
 while ($true) {
     try {
         $finals = FinalsCount
+        DeghostReady    # 新落盘的块先去掉叠影帧, 再拼
         AssembleReady   # 先把已经齐的拼掉
 
         if ($finals -ge 20) {
