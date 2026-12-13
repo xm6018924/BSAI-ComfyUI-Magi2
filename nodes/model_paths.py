@@ -67,6 +67,7 @@ def candidate_ckpt_dirs(wangp):
     for part in env.split(os.pathsep):
         if part.strip():
             add(part.strip())
+    add("D:/models/magi2/ckpts")
     add("C:/models/magi2/ckpts")
     cm = comfy_models_dir()
     if cm:

@@ -1,0 +1,211 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 2,
+      "type": "BSAI_Magi2_RefVideo",
+      "pos": [
+        -520,
+        80
+      ],
+      "size": [
+        440,
+        620
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "frame_path",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "note",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_RefVideo"
+      },
+      "widgets_values": [
+        "",
+        0.0,
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": 1,
+      "type": "BSAI_Magi2_Batch",
+      "pos": [
+        80,
+        80
+      ],
+      "size": [
+        600,
+        900
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ref_video",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "ref_video"
+          }
+        },
+        {
+          "name": "script_in",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "script_in"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_paths",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_Batch"
+      },
+      "widgets_values": [
+        "",
+        10.0,
+        100,
+        42,
+        "fixed",
+        "",
+        true,
+        "896x512",
+        5.0,
+        7.0,
+        7.0,
+        5,
+        2.0,
+        5.0,
+        "",
+        4,
+        true,
+        "",
+        false,
+        true,
+        false,
+        false,
+        "",
+        true
+      ]
+    },
+    {
+      "id": 3,
+      "type": "Note",
+      "pos": [
+        -520,
+        360
+      ],
+      "size": [
+        420,
+        330
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "text": ""
+      },
+      "widgets_values": [
+        "【JSON 直连模式】\n1. 左侧 JsonToScript 节点：粘贴官方 T2V JSON，或在 json_path 填 JSON 文件路径；name_prefix 为块名前缀(ST01/ST02…)。\n2. 节点 script 输出已接到 Batch 的 script_in；Batch 手填 script 仅作回落，连线后以节点编译稿为准。\n3. 一份 JSON 对应一个分镜；超过 10 秒自动拆 A/B 两块。多镜头写在同一份 JSON 的 timeline_segments 里。\n4. 先勾 Batch 的 dry_run 检查分段，确认无误再正式渲染。\n5. RefVideo 节点只负责抽首帧参考图，与脚本编译无关；不用可 Ctrl+B 旁路。"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 4,
+      "type": "BSAI_Magi2_JsonToScript",
+      "pos": [
+        -1100,
+        80
+      ],
+      "size": [
+        460,
+        430
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "script",
+          "type": "STRING",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_JsonToScript"
+      },
+      "widgets_values": [
+        "",
+        "C:\\Users\\admin\\OneDrive\\2025AI-完美工作流\\Comfyui-BSAI\\BSAI电影工厂专用skill\\Magi-2专用SKILL\\百声芯\\Magi2提示词\\分镜01-晨间捣蛋-上.json",
+        "ST01"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      1,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      4,
+      0,
+      1,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

@@ -35,12 +35,15 @@ from .bridge import (
 PREVIEW_RES = ["896x512", "1280x720"]
 
 TIP_SCRIPT = (
-    "多段提示词。用一行 '### 段名' 开头分隔, 例如:\n"
-    "### A1_race_00_10\n"
-    "0-10s: ...\n\n"
-    "### A2_race_10_20\n"
-    "10-20s: ...\n"
-    "(也可以用单独一行 --- 分隔, 会自动命名 SEG01/SEG02)"
+    "分镜脚本。分几个镜头就写几段, 块数自动等于分镜数, 逐块续接渲染。\n"
+    "支持的段头写法(任选一种, 全文统一):\n"
+    "  ### 分镜01            <- 井号\n"
+    "  [分镜1]：标题          <- 方括号\n"
+    "  分镜1：标题            <- 中文前缀+冒号\n"
+    "  1. 标题 / 1、标题       <- 纯编号(序号要从 1 开始递增)\n"
+    "  ---                   <- 单独一行分隔线, 自动命名 SEG01/SEG02\n"
+    "每段里写 '0-20秒' 这类时间码就按它定时长(上限 19.9s), 没写就用 segment_seconds。\n"
+    "某段写到超过 19.9s 会自动拆成 _A/_B 两块续接。"
 )
 
 
@@ -73,7 +76,21 @@ def _last_frame(video, dst, wangp=None):
         dur = float((r.stdout or "").strip() or dur)
     except Exception:
         pass
-    return grab_frame(video, dst, time_sec=max(0.0, dur - 0.08), wangp=wangp)
+    # ffmpeg 偶尔写出的 PNG 还没落稳就被 WanGP 读 -> "broken data stream"。
+    # 抽完先自检能不能完整解码, 不行就重抽(最多 3 次), 仍不行则抛异常由调用方退回纯文本。
+    import time as _time
+    last_err = None
+    for attempt in range(3):
+        try:
+            p = grab_frame(video, dst, time_sec=max(0.0, dur - 0.08 - 0.04 * attempt), wangp=wangp)
+            from PIL import Image
+            with Image.open(p) as im:
+                im.load()
+            return p
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            _time.sleep(0.5)
+    raise RuntimeError(f"末帧 PNG 自检失败: {last_err}")
 
 
 
@@ -97,6 +114,10 @@ _PAT_CN = re.compile(
     r"(?m)^[ \t]*(?P<id>(?:分镜|镜头|段落?)[ \t]*\d{1,3})[ \t]*[：:][ \t]*(?P<title>[^\n]*)$"
 )
 _PAT_RULE = re.compile(r"(?m)^[ \t]*(?:-{3,}|={3,}|\*{3,}|_{3,})[ \t]*$")
+# '1. xxx' / '2、xxx' / '01）xxx' 这种纯编号分镜(至少两段且序号递增才认, 免得把正文里的
+# 小数/序号当段头, 例如 '3.5秒后' 不能被切开)
+_PAT_NUM = re.compile(
+    r"(?m)^[ \t]*(?:第[ \t]*)?(?P<id>\d{1,2})[ \t]*[.、)）](?!\d)[ \t]*(?P<title>[^\n]*)$")
 _AT_REF = re.compile(r"@图[ \t]*\d+")
 _TIME_RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*[-~—]\s*(\d+(?:\.\d+)?)\s*秒")
 
@@ -148,6 +169,17 @@ def parse_script(script: str, strip_at_refs: bool = True):
         if len(parts) > 1:
             segs = [(f"SEG{i:02d}", p) for i, p in enumerate(parts, 1)]
             return _clean(segs, strip_at_refs)
+
+    nums = list(_PAT_NUM.finditer(text))
+    if len(nums) >= 2:
+        try:
+            seq = [int(m.group("id")) for m in nums]
+        except Exception:
+            seq = []
+        if len(seq) >= 2 and seq[0] in (0, 1) and all(b > a for a, b in zip(seq, seq[1:])):
+            segs = _slice(text, nums, True)
+            if len(segs) >= 2:
+                return _clean(segs, strip_at_refs)
 
     return _clean([("SEG01", text.strip())], strip_at_refs)
 
@@ -226,13 +258,45 @@ def parse_only(only: str, total: int):
     return picked
 
 
+# 分镜写超长(> 模型单块上限 19.9s)时, 自动切成 _A/_B/... 多块续接
+_PART_LETTERS = "ABCDEFGHIJKLMNOP"
+CONT_SUFFIX = ("\n\nThis block continues the exact same take: it starts on the final frame of "
+               "the previous block and carries the same action forward, same framing, same "
+               "camera height, same lens, same light, same wardrobe and the same subject, "
+               "already in mid-motion on the very first frame.")
+
+
+def autoblock(segs, seg_seconds: float, auto: bool, limit: float = MAX_SECONDS):
+    """按脚本自动定块数: 一个分镜 = 一块; 分镜写到超过单块上限才拆成 _A/_B/...。
+
+    返回 (新 segs, 每秒数覆盖表 {块名: 秒})。
+    """
+    out, sec_of = [], {}
+    for i, (name, body) in enumerate(segs, 1):
+        d = detect_seconds(body)
+        target = d if (auto and d > 0) else float(seg_seconds)
+        target = min(target, limit * 8)  # 防手抖写出 999 秒
+        already = bool(re.search(r"[_\-.][A-Z]$", name))
+        if target <= limit + 1e-6 or already:
+            out.append((name, body))
+            sec_of[name] = target
+            continue
+        k = int(-(-target // limit))  # ceil
+        part = target / k
+        for j in range(k):
+            suffix = "_" + (_PART_LETTERS[j] if j < len(_PART_LETTERS) else str(j + 1))
+            out.append((name + suffix, body if j == 0 else (body + CONT_SUFFIX)))
+            sec_of[name + suffix] = part
+    return out, sec_of
+
+
 class Magi2Batch:
     @classmethod
     def INPUT_TYPES(cls):
         return {
             "required": {
                 "script": ("STRING", {"multiline": True, "default": TIP_SCRIPT,
-                                      "tooltip": "多段提示词, 用 '### 段名' 或 '---' 分隔"}),
+                                      "tooltip": "分镜脚本: 几个分镜就是几块, 块数自动等于分镜数, 默认逐块续接"}),
                 "segment_seconds": ("FLOAT", {"default": 10.0, "min": 2.0, "max": 20.0,
                                               "step": 0.5, "tooltip": "每段时长(秒), 10s=125 帧"}),
                 "steps": ("INT", {"default": 100, "min": 1, "max": 200, "step": 1,
@@ -268,7 +332,9 @@ class Magi2Batch:
                 "ref_video": ("STRING", {"default": "",
                                          "tooltip": "参考视频(原片)路径或已抽好的图片; 只作用于第一段的起始图, 留空=不用"}),
                 "chain_segments": ("BOOLEAN", {"default": True,
-                                               "tooltip": "自动续接: 同一分镜的 _B 段用 _A 段最后一帧当起始图, 串成一条长镜头"}),
+                                               "tooltip": "自动续接(默认开): 每一块都用前一块的末帧当起始图, 整片串成一条连续镜头; 分镜本来就是硬切时可关掉"}),
+                "script_in": ("STRING", {"forceInput": True,
+                                         "tooltip": "由 JsonToScript 节点编译好的脚本；连线后覆盖手填的 script"}),
             },
         }
 
@@ -287,8 +353,10 @@ class Magi2Batch:
             refiner_steps=5, refiner_guidance=2.0, refiner_flow_shift=5.0,
             output_dir="", profile=4, skip_existing=True, only_segments="", dry_run=False,
             strip_at_refs=True, allow_single_segment=False, auto_segment_seconds=True,
-            ref_video="", chain_segments=True):
+            ref_video="", chain_segments=True, script_in=""):
 
+        # 连线编译稿优先, 其次控件手填文本
+        script = (script_in or script or "")
         raw_len = len((script or "").strip())
         segs = parse_script(script, strip_at_refs=strip_at_refs)
         if not segs:
@@ -304,7 +372,12 @@ class Magi2Batch:
                 refine_map[n] = ref_p
         segs = fixed
 
-        if len(segs) == 1 and not allow_single_segment and raw_len > 600:
+        # 命中显式段头(### / [分镜1] / 分镜1： / --- / 编号)时, 单段是刻意的一块;
+        # 只有长稿且完全没命中段头模式, 才按"段头没识别出来"拦下来。
+        has_header = any(p.search(script or "") for p in
+                          (_PAT_HASH, _PAT_BRACKET, _PAT_CN, _PAT_RULE, _PAT_NUM))
+
+        if len(segs) == 1 and not allow_single_segment and raw_len > 600 and not has_header:
             msg = (
                 f"只解析出 1 段(脚本 {raw_len} 字符)。如果脚本本来就只有一段, "
                 f"请勾上 allow_single_segment; 否则是段头没被识别。\n"
@@ -322,10 +395,15 @@ class Magi2Batch:
 
         auto = bool(auto_segment_seconds)
 
-        def seg_span(prompt):
+        # 自动分块: 脚本里几个分镜就是几块; 单个分镜写到超过单块上限才自动拆 _A/_B
+        segs, sec_of = autoblock(segs, segment_seconds, auto)
+
+        def seg_span(prompt, name=None):
             """这一段该渲几秒 / 几帧。auto 时以段内 '0-3秒 3-6秒' 的最大时间码为准。"""
             sec = float(segment_seconds)
-            if auto:
+            if name in sec_of:
+                sec = sec_of[name]
+            elif auto:
                 d = detect_seconds(prompt)
                 if d > 0:
                     sec = min(d, MAX_SECONDS)
@@ -374,7 +452,7 @@ class Magi2Batch:
         # 每段的实际时长/帧数; 非 125 帧的单独提示(模型是在 125 帧上训的)
         spans = {}
         for _, n, p in todo:
-            sec, fr = seg_span(p)
+            sec, fr = seg_span(p, n)
             spans[n] = (sec, fr)
             if auto and detect_seconds(p) <= 0:
                 lines.append(f"提示: {n} 没找到 '0-3秒' 这类时间码, 回落 {segment_seconds:g}s")
@@ -421,13 +499,41 @@ class Magi2Batch:
         # 参考帧只喂给排在最前面的那一段(通常是 01 段), 后面各段靠自己的前后关系
         ref_target = work[0][1] if (work and ref_img) else None
 
+        # [BSAI patch] 跳过已存在块会让 chain 失效(只剩 B 段时 use_chain=False, B 变成全新镜头)。
+        # 这里补一条"磁盘续接": 优先用脚本里排在前面那一块的成片末帧, 没有就退回同组 _A 段的。
+        pre_start = {}
+        if chain_segments:
+            order = [n for n, _ in segs]   # 用整份脚本的顺序, 不受 only_segments 影响
+            pos = {n: k for k, n in enumerate(order)}
+            for i, name, prompt in work:
+                prev_n = None
+                k = pos[name]
+                if k > 0:
+                    prev_n = order[k - 1]          # 脚本顺序里的前一块(哪怕这次不渲)
+                else:
+                    same = [(j, n) for j, n, _ in todo
+                            if _group_key(n) == _group_key(name) and j < i]
+                    if same:
+                        prev_n = same[-1][1]       # 只单独渲 _B 时, 退回同组 _A
+                if not prev_n or prev_n in [n for _, n, _ in work]:
+                    continue                       # 本次会先渲它, 交给队列内续接, 不必从磁盘取
+                cand = sorted(out_root.glob(f"batch_{prev_n}_*.mp4"))
+                if not cand:
+                    continue
+                try:
+                    pre_start[name] = str(_last_frame(
+                        cand[0], out_root / f"_chain_{_safe_name(name, 0)}.png", wangp))
+                    lines.append(f"续接(磁盘): {name} 起始图 <- {prev_n} 成片末帧")
+                except Exception as e:
+                    lines.append(f"续接(磁盘)抽帧失败 {name}: {e}")
+
         def _one_preview(i, name, prompt):
             seg_sec, seg_frames = spans[name]
             cfg = build_preview_config(
                 prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
                 video_length=seg_frames, guidance=guidance,
                 audio_guidance=audio_guidance, flow_shift=flow_shift,
-                image_start=(ref_img if name == ref_target else None))
+                image_start=(ref_img if name == ref_target else pre_start.get(name)))
             ok, prev, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
                                    interrupt_cb=lambda: mm.processing_interrupted())
             if ok:
@@ -475,28 +581,32 @@ class Magi2Batch:
             print(f"[Batch] {name} 完成 -> {dst}")
             return dst
 
-        # 续接判定: 同一个分镜的 _A/_B 归一组, 只有组内第二段起才需要上一段的末帧
-        use_chain = False
-        if chain_segments and len(work) > 1:
-            keys = [_group_key(n) for _, n, _ in work]
-            use_chain = any(keys[i] == keys[i - 1] for i in range(1, len(keys)))
+        # 续接判定: 只要一次渲多块就整片顺序续接(上一块末帧 -> 下一块起始图)。
+        # 早期只在同组 _A/_B 之间续, 跨分镜的接缝(SB02/SB03/SB08...)因此各渲各的,
+        # 出来就是每 10 秒换一个镜头。整片是一条连续镜头时, 必须连跨分镜也接上。
+        use_chain = bool(chain_segments and len(work) > 1)
 
         if work and use_chain:
             lines.append("\n自动续接: 逐段顺序渲, 上一段末帧喂下一段当起始图, 每块渲完立刻精修落盘")
             print("[Batch] 自动续接模式: 逐段顺序渲染 + 逐块落盘")
-            prev_name, prev_prev = None, None
+            order = [n for n, _ in segs]   # 用整份脚本的顺序, 不受 only_segments 影响
+            pos = {n: k for k, n in enumerate(order)}
             for i, name, prompt in work:
                 if mm.processing_interrupted():
                     break
                 seg_sec, seg_frames = spans[name]
-                start_img = ref_img if name == ref_target else None
-                if prev_prev is not None and _group_key(name) == _group_key(prev_name):
+                start_img = ref_img if name == ref_target else pre_start.get(name)
+                # 脚本顺序里的前一块; 只有它本次也渲了(在同一队列里), 才用它的末帧
+                k = pos[name]
+                prev_name = order[k - 1] if k > 0 else None
+                prev_out = (finals.get(prev_name) or previews.get(prev_name)) if prev_name else None
+                if prev_out is not None:
                     try:
                         start_img = str(_last_frame(
-                            prev_prev, out_root / f"_chain_{_safe_name(name, 0)}.png", wangp))
+                            prev_out, out_root / f"_chain_{_safe_name(name, 0)}.png", wangp))
                         lines.append(f"    {name} 起始图 <- {prev_name} 末帧 {Path(start_img).name}")
                     except Exception as e:
-                        lines.append(f"    {name} 续接抽帧失败(退回纯文本): {e}")
+                        lines.append(f"    {name} 续接抽帧失败(退回上一次的图/纯文本): {e}")
                 cfg = build_preview_config(
                     prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
                     video_length=seg_frames, guidance=guidance,
@@ -504,7 +614,6 @@ class Magi2Batch:
                     image_start=start_img)
                 ok, prev, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
                                        interrupt_cb=lambda: mm.processing_interrupted())
-                prev_name, prev_prev = name, None
                 if ok:
                     previews[name] = Path(prev)
                     lines.append(f"    {name} preview 完成: {Path(prev).name}")
@@ -517,7 +626,6 @@ class Magi2Batch:
                     continue
                 # 立刻精修 + 落盘, 成品就是下一块续接的起点
                 fin = _refine_and_save(name, prompt)
-                prev_prev = fin or previews.get(name)
                 if pbar:
                     pbar.update(1)
 
@@ -529,7 +637,7 @@ class Magi2Batch:
                     prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
                     video_length=seg_frames, guidance=guidance,
                     audio_guidance=audio_guidance, flow_shift=flow_shift,
-                    image_start=(ref_img if name == ref_target else None)))
+                    image_start=(ref_img if name == ref_target else pre_start.get(name))))
             lines.append(f"\n合并提交: {len(work)} 段 preview 打包成一次任务队列(模型只装载一次)")
             print(f"[Batch] 合并提交 {len(work)} 段 preview")
             ok1, prevs, log1 = run_queue(wangp, cfgs_p, tmp_out, profile=profile,

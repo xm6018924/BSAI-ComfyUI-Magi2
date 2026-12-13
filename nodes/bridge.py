@@ -21,6 +21,20 @@ from pathlib import Path
 
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 
+
+def _apply_weight_override(cfg, weight):
+    """把节点上选的精修权重档位写成本次任务的局部 overrides, 不动全局 wgp_config。
+
+    weight: ``auto`` 跟随全局配置; ``bf16`` 16-bit 精修(细节最佳); ``int8`` 量化精修(省内存)。
+    仅 transformer 权重档位被覆盖, 文本编码器仍走全局设置。
+    """
+    if not weight or weight == "auto":
+        return
+    if weight not in ("bf16", "int8"):
+        print(f"[Magi2] 忽略未知权重档位 {weight!r}, 跟随全局配置")
+        return
+    cfg["overrides"] = f"transformer_quantization='{weight}'"
+
 # WanGP 常见的几个安装位置, 找不到再让用户手填
 _CANDIDATES = (
     r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\WanGP",
@@ -89,7 +103,8 @@ def _newest_new_mp4(folder: Path, before: set):
 
 def build_preview_config(prompt, resolution="896x512", steps=100, seed=42,
                          video_length=125, guidance=5.0, audio_guidance=7.0,
-                         flow_shift=7.0, video_decoder="wan", image_start=None):
+                         flow_shift=7.0, video_decoder="wan", image_start=None,
+                         weight="auto"):
     cfg = {
         "model_type": "magi2",
         "prompt": prompt,
@@ -115,12 +130,13 @@ def build_preview_config(prompt, resolution="896x512", steps=100, seed=42,
         if p.is_file():
             cfg["image_start"] = str(p.resolve())
             cfg["image_prompt_type"] = "S"
+    _apply_weight_override(cfg, weight)
     return cfg
 
 
 def build_refiner_config(preview_video: str, prompt, resolution="1920x1088",
                          steps=5, seed=42, guidance=2.0, flow_shift=5.0,
-                         video_decoder="wan"):
+                         video_decoder="wan", weight="auto"):
     cfg = {
         "model_type": "magi2_refiner",
         "prompt": prompt,
@@ -138,6 +154,7 @@ def build_refiner_config(preview_video: str, prompt, resolution="1920x1088",
     }
     if str(video_decoder).lower() == "turbo":
         cfg["video_decoder"] = "turbo"
+    _apply_weight_override(cfg, weight)
     return cfg
 
 
@@ -152,6 +169,10 @@ def run_job(wangp: Path, config: dict, output_dir: Path = None,
     wangp = Path(wangp)
     py = wangp_python(wangp)
     outdir = Path(output_dir) if output_dir else default_output_dir(wangp)
+    if not outdir.is_absolute():
+        # wgp.py 会把相对 output-dir 解析到 WanGP 根下, 落点偏出 outputs;
+        # 统一按 WanGP\outputs 拼, 出片检测才找得到
+        outdir = default_output_dir(wangp) / outdir
     outdir.mkdir(parents=True, exist_ok=True)
 
     cfg_path = wangp / "comfy_magi2_generated.json"
@@ -268,6 +289,10 @@ def run_queue(wangp: Path, configs: list, output_dir: Path = None,
     wangp = Path(wangp)
     py = wangp_python(wangp)
     outdir = Path(output_dir) if output_dir else default_output_dir(wangp)
+    if not outdir.is_absolute():
+        # wgp.py 会把相对 output-dir 解析到 WanGP 根下, 落点偏出 outputs;
+        # 统一按 WanGP\outputs 拼, 出片检测才找得到
+        outdir = default_output_dir(wangp) / outdir
     outdir.mkdir(parents=True, exist_ok=True)
 
     cfg_path = wangp / "comfy_magi2_queue.json"

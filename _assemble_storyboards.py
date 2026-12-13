@@ -39,10 +39,11 @@ def probe_dur(p):
 
 
 def segment(nn, part, keep=None):
-    # 优先用去叠影版(batch_STxx_X_*__dg.mp4); 没有才回退到原始精修片
-    src = sorted(OUT.glob(f"batch_{nn}_{part}_*__dg.mp4"))
+    # 直接用精修原片(低起始噪声版), 不再走 __dg 后处理:
+    # __dg 的 minterpolate(mci) 会把细长结构(白丝袜腿)插成 3-4 重残影, 已是叠影主要来源。
+    src = [p for p in sorted(OUT.glob(f"batch_{nn}_{part}_*.mp4")) if "__dg" not in p.name]
     if not src:
-        src = [p for p in sorted(OUT.glob(f"batch_{nn}_{part}_*.mp4")) if "__dg" not in p.name]
+        src = sorted(OUT.glob(f"batch_{nn}_{part}_*__dg.mp4"))
     if not src:
         print(f"[MISS] {nn}_{part}")
         return None

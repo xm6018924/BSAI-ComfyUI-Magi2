@@ -29,9 +29,11 @@ def deghost(src: Path) -> Path:
     run([FF, "-y", "-v", "error", "-i", str(src),
          "-vf", r"select='eq(mod(floor(n/4)\,2)\,0)',setpts=N/12.5/TB",
          "-r", "12.5", "-an", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", str(tmp)])
-    # 2) 高分辨率运动补偿插帧回 25fps
+    # 2) 高分辨率运动补偿插帧回 25fps (minterpolate 会少出 2 帧, 用 tpad 补满 249 帧/9.96s)
     run([FF, "-y", "-v", "error", "-i", str(tmp),
-         "-vf", "minterpolate=fps=25:mi_mode=mci:mc_mode=obmc:me_mode=bilat:vsbmc=0",
+         "-vf", "minterpolate=fps=25:mi_mode=mci:mc_mode=obmc:me_mode=bilat:vsbmc=0,"
+                "tpad=stop_mode=clone:stop_duration=0.2",
+         "-frames:v", "249",
          "-an", "-c:v", "libx264", "-crf", "14", "-preset", "medium", "-pix_fmt", "yuv420p", str(out)])
     tmp.unlink(missing_ok=True)
     return out

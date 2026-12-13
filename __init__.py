@@ -11,9 +11,16 @@ BSAI ComfyUI Magi2
 
 from .nodes.nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 
+# 目录浏览接口：给「选择文件夹」按钮用（只读列目录 + 打开资源管理器）
+try:
+    from .nodes.fs_routes import register_fs_routes
+    register_fs_routes()
+except Exception as _e:
+    print(f"[BSAI-Magi2] 目录浏览接口加载失败: {_e}")
+
 # 前端扩展：给 RefVideo 节点加「加载图片 / 加载视频」两个上传按钮
 WEB_DIRECTORY = "./web"
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
 
-print("[BSAI-Magi2] 节点已加载: Preview / Refiner / Check / Batch / RefVideo")
+print("[BSAI-Magi2] 节点已加载: Preview / Refiner / Check / Batch / JsonToScript / BatchFolder / RefVideo")
