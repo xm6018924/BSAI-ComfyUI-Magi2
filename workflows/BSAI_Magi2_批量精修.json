@@ -1,0 +1,409 @@
+{
+  "last_node_id": 2,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "BSAI_Magi2_Batch",
+      "pos": [
+        60,
+        80
+      ],
+      "size": [
+        560,
+        600
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "script",
+          "localized_name": "script",
+          "name": "script",
+          "type": "STRING",
+          "widget": {
+            "name": "script"
+          },
+          "link": null
+        },
+        {
+          "label": "segment_seconds",
+          "localized_name": "segment_seconds",
+          "name": "segment_seconds",
+          "type": "FLOAT",
+          "widget": {
+            "name": "segment_seconds"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "steps",
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "seed",
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "control_after_generate",
+          "localized_name": "control_after_generate",
+          "name": "control_after_generate",
+          "type": "COMBO",
+          "widget": {
+            "name": "control_after_generate"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "wanGP_dir",
+          "localized_name": "wanGP_dir",
+          "name": "wanGP_dir",
+          "type": "STRING",
+          "widget": {
+            "name": "wanGP_dir"
+          },
+          "link": null
+        },
+        {
+          "label": "free_vram_first",
+          "localized_name": "free_vram_first",
+          "name": "free_vram_first",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "free_vram_first"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "preview_resolution",
+          "localized_name": "preview_resolution",
+          "name": "preview_resolution",
+          "type": "COMBO",
+          "widget": {
+            "name": "preview_resolution"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "guidance",
+          "localized_name": "guidance",
+          "name": "guidance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "guidance"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "audio_guidance",
+          "localized_name": "audio_guidance",
+          "name": "audio_guidance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "audio_guidance"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "flow_shift",
+          "localized_name": "flow_shift",
+          "name": "flow_shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "flow_shift"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "refiner_steps",
+          "localized_name": "refiner_steps",
+          "name": "refiner_steps",
+          "type": "INT",
+          "widget": {
+            "name": "refiner_steps"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "refiner_guidance",
+          "localized_name": "refiner_guidance",
+          "name": "refiner_guidance",
+          "type": "FLOAT",
+          "widget": {
+            "name": "refiner_guidance"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "refiner_flow_shift",
+          "localized_name": "refiner_flow_shift",
+          "name": "refiner_flow_shift",
+          "type": "FLOAT",
+          "widget": {
+            "name": "refiner_flow_shift"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "output_dir",
+          "localized_name": "output_dir",
+          "name": "output_dir",
+          "type": "STRING",
+          "widget": {
+            "name": "output_dir"
+          },
+          "link": null
+        },
+        {
+          "label": "profile",
+          "localized_name": "profile",
+          "name": "profile",
+          "type": "INT",
+          "widget": {
+            "name": "profile"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "skip_existing",
+          "localized_name": "skip_existing",
+          "name": "skip_existing",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "skip_existing"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "only_segments",
+          "localized_name": "only_segments",
+          "name": "only_segments",
+          "type": "STRING",
+          "widget": {
+            "name": "only_segments"
+          },
+          "link": null
+        },
+        {
+          "label": "dry_run",
+          "localized_name": "dry_run",
+          "name": "dry_run",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "dry_run"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "strip_at_refs",
+          "localized_name": "strip_at_refs",
+          "name": "strip_at_refs",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "strip_at_refs"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "allow_single_segment",
+          "localized_name": "allow_single_segment",
+          "name": "allow_single_segment",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "allow_single_segment"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "auto_segment_seconds",
+          "localized_name": "auto_segment_seconds",
+          "name": "auto_segment_seconds",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "auto_segment_seconds"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "ref_video",
+          "localized_name": "ref_video",
+          "name": "ref_video",
+          "type": "STRING",
+          "widget": {
+            "name": "ref_video"
+          },
+          "link": null
+        },
+        {
+          "label": "chain_segments",
+          "localized_name": "chain_segments",
+          "name": "chain_segments",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "chain_segments"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "phase",
+          "localized_name": "phase",
+          "name": "phase",
+          "type": "COMBO",
+          "widget": {
+            "name": "phase"
+          },
+          "link": null,
+          "shape": 7
+        },
+        {
+          "label": "source_dir",
+          "localized_name": "source_dir",
+          "name": "source_dir",
+          "type": "STRING",
+          "widget": {
+            "name": "source_dir"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "video_paths",
+          "localized_name": "video_paths",
+          "name": "video_paths",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": null
+        },
+        {
+          "label": "report",
+          "localized_name": "report",
+          "name": "report",
+          "type": "STRING",
+          "slot_index": 1,
+          "links": null
+        }
+      ],
+      "title": "② 批量精修（Refiner-only）",
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_Batch"
+      },
+      "widgets_values": [
+        "### ST01_Hall-Chorus-Close\nPhotorealistic festive hall, warm-gold chandelier light, red and gold stage, one performer centered in mid-chorus, camera slowly pushes in, soft volumetric haze, warm reflections on polished floor. 0-5s camera drifts forward, 5-10s locks off on the face. AUDIO: festive chorus BGM, crowd cheer, warm crowd murmur.\n>>>REFINE\nCinematic realistic chorus close-up, warm-gold festive hall lighting, sharp facial and fabric detail, natural shallow depth of field, stable framing, no duplicated limbs, no ghosting.\n\n### ST02_Platform-Moon-Bridge\nPhotorealistic moonlit waterfront platform, cool-blue night, one performer on the bridge rail, soft mist, silver water reflections, gentle camera dolly along the bridge. 0-6s lateral dolly, 6-10s holds the wide shot. AUDIO: soft night breeze, distant city hum, mellow vocal line.\n>>>REFINE\nCinematic realistic moonlit waterfront wide shot, cool-blue night lighting, clean metallic and water detail, stable framing, natural depth of field, no duplicated limbs, no ghosting.\n",
+        10.0,
+        100,
+        42,
+        "fixed",
+        "",
+        true,
+        "896x512",
+        5.0,
+        7.0,
+        7.0,
+        5,
+        2.0,
+        5.0,
+        "",
+        5,
+        true,
+        "",
+        false,
+        true,
+        false,
+        true,
+        "",
+        false,
+        "",
+        "refiner_only",
+        ""
+      ],
+      "widgets_values_named": {
+        "script": "### ST01_Hall-Chorus-Close\nPhotorealistic festive hall, warm-gold chandelier light, red and gold stage, one performer centered in mid-chorus, camera slowly pushes in, soft volumetric haze, warm reflections on polished floor. 0-5s camera drifts forward, 5-10s locks off on the face. AUDIO: festive chorus BGM, crowd cheer, warm crowd murmur.\n>>>REFINE\nCinematic realistic chorus close-up, warm-gold festive hall lighting, sharp facial and fabric detail, natural shallow depth of field, stable framing, no duplicated limbs, no ghosting.\n\n### ST02_Platform-Moon-Bridge\nPhotorealistic moonlit waterfront platform, cool-blue night, one performer on the bridge rail, soft mist, silver water reflections, gentle camera dolly along the bridge. 0-6s lateral dolly, 6-10s holds the wide shot. AUDIO: soft night breeze, distant city hum, mellow vocal line.\n>>>REFINE\nCinematic realistic moonlit waterfront wide shot, cool-blue night lighting, clean metallic and water detail, stable framing, natural depth of field, no duplicated limbs, no ghosting.\n",
+        "segment_seconds": 10.0,
+        "steps": 100,
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "wanGP_dir": "",
+        "free_vram_first": true,
+        "preview_resolution": "896x512",
+        "guidance": 5.0,
+        "audio_guidance": 7.0,
+        "flow_shift": 7.0,
+        "refiner_steps": 5,
+        "refiner_guidance": 2.0,
+        "refiner_flow_shift": 5.0,
+        "output_dir": "",
+        "profile": 5,
+        "skip_existing": true,
+        "only_segments": "",
+        "dry_run": false,
+        "strip_at_refs": true,
+        "allow_single_segment": false,
+        "auto_segment_seconds": true,
+        "ref_video": "",
+        "chain_segments": false,
+        "script_in": "",
+        "phase": "refiner_only",
+        "source_dir": ""
+      }
+    },
+    {
+      "id": 2,
+      "type": "Note",
+      "pos": [
+        60,
+        720
+      ],
+      "size": [
+        920,
+        300
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "【批量精修 · 示例工作流】\n\n定位：不跑 Preview，只对已有预览批量走第二段 Refiner（bf16 / 5 步 / guidance2.0 / flow_shift5.0 / unipc / 249 帧 / 1920×1088），一次装载模型批量精修放大。\n\n【怎么跑】\n1) phase 固定为 refiner_only；source_dir 留空 = WanGP\\outputs，或填预览所在目录的绝对路径。\n2) 脚本里 `>>>REFINE` 下面的短稿按段名匹配文件名（段名字段出现在 mp4 文件名里才会命中）；匹配不上的片子用通用干净短稿兜底。想按镜给不同短稿，可参照配套 prompts_refine.example.txt 的 `### 文件名片段` 写法。\n3) 先勾 dry_run 核对，再关掉开跑；成品落到输出目录，文件名 `batch_<段名>_00001_.mp4`。\n\n【口径】\n- Refiner 5 步 / guidance2.0 / flow_shift5.0 / unipc / 249 帧 / bf16；原生 1904×1088 末步 lanczos 补缩到字面 1920×1088，音频直通不重编码。\n- 短稿只写整段自然语言，不要带时间码/分段动作/计数句，长稿会引发叠影。\n- 兜底脚本：整批上游成片也可走配套 tools/refine_existing_batch.py（扫描目录 mp4，断点续跑，已存在成品自动跳过）。"
+      ]
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

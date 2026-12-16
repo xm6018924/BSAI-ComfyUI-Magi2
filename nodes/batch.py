@@ -31,6 +31,7 @@ from .bridge import (
     run_job,
     run_queue,
 )
+from .nodes import _scale_video
 
 PREVIEW_RES = ["896x512", "1280x720"]
 
@@ -335,6 +336,12 @@ class Magi2Batch:
                                                "tooltip": "自动续接(默认开): 每一块都用前一块的末帧当起始图, 整片串成一条连续镜头; 分镜本来就是硬切时可关掉"}),
                 "script_in": ("STRING", {"forceInput": True,
                                          "tooltip": "由 JsonToScript 节点编译好的脚本；连线后覆盖手填的 script"}),
+                "phase": (["both", "preview_only", "refiner_only"],
+                          {"default": "both",
+                           "tooltip": "both=Preview→Refiner 两段式全流程；preview_only=只批量出预览，不精修；"
+                                      "refiner_only=不跑 Preview，只对 source_dir 里已有的预览批量精修"}),
+                "source_dir": ("STRING", {"default": "",
+                                          "tooltip": "仅精修模式：待精修预览所在目录，留空=WanGP\\outputs"}),
             },
         }
 
@@ -353,7 +360,8 @@ class Magi2Batch:
             refiner_steps=5, refiner_guidance=2.0, refiner_flow_shift=5.0,
             output_dir="", profile=4, skip_existing=True, only_segments="", dry_run=False,
             strip_at_refs=True, allow_single_segment=False, auto_segment_seconds=True,
-            ref_video="", chain_segments=True, script_in=""):
+            ref_video="", chain_segments=True, script_in="",
+            phase="both", source_dir=""):
 
         # 连线编译稿优先, 其次控件手填文本
         script = (script_in or script or "")
@@ -549,6 +557,8 @@ class Magi2Batch:
         saved = {}
 
         def _move_out(name, fin):
+            # 与独立 Refiner 节点对齐: 原生 1904x1088 出片后 lanczos 补缩到 1920x1088
+            fin = Path(_scale_video(str(fin), 1920, 1088, wangp=wangp, suffix="1920x1088"))
             dst = out_root / f"batch_{name}_00001_.mp4"
             try:
                 if dst.exists():
@@ -564,7 +574,8 @@ class Magi2Batch:
             cfg = build_refiner_config(
                 preview_video=str(previews[name]), prompt=refine_map.get(name) or prompt,
                 steps=refiner_steps,
-                seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+                seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift,
+                weight="bf16")
             ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
                                   interrupt_cb=lambda: mm.processing_interrupted())
             if not ok:
@@ -580,6 +591,106 @@ class Magi2Batch:
             lines.append(f"    {name} 完成 -> {dst.name} ({size_mb:.1f} MB)")
             print(f"[Batch] {name} 完成 -> {dst}")
             return dst
+
+        # ------------------------------------------------------------------
+        # 仅预览 / 仅精修 两条独立分支: 命中即提前返回, 默认 both 走下面的两段式流程
+        # ------------------------------------------------------------------
+        if phase == "preview_only":
+            cfgs_p = []
+            for i, name, prompt in work:
+                seg_sec, seg_frames = spans[name]
+                cfgs_p.append(build_preview_config(
+                    prompt=prompt, resolution=preview_resolution, steps=steps, seed=seed,
+                    video_length=seg_frames, guidance=guidance,
+                    audio_guidance=audio_guidance, flow_shift=flow_shift,
+                    image_start=(ref_img if name == ref_target else pre_start.get(name))))
+            lines.append(f"\n[仅预览] 合并提交 {len(work)} 段 preview 打包成一次任务队列(模型只装载一次), 跑完不精修")
+            print(f"[Batch:仅预览] 合并提交 {len(work)} 段 preview")
+            ok1, prevs, log1 = run_queue(wangp, cfgs_p, tmp_out, profile=profile,
+                                         log_cb=_emit,
+                                         interrupt_cb=lambda: mm.processing_interrupted())
+            if ok1 and len(prevs) == len(work):
+                for (i, name, prompt), pv in zip(work, prevs):
+                    previews[name] = Path(pv)
+                    dst = out_root / f"preview_{name}_00001_.mp4"
+                    shutil.copy2(str(pv), str(dst))
+                    paths.append(str(dst))
+                    lines.append(f"    {name} 预览 -> {dst.name}")
+                    if pbar:
+                        pbar.update(1)
+                lines.append(f"    仅预览完成: {len(prevs)} 段")
+            else:
+                lines.append(f"    仅预览只成功 {len(prevs)}/{len(work)}")
+                for (i, name, prompt), pv in zip(work, prevs):
+                    previews[name] = Path(pv)
+                    if pbar:
+                        pbar.update(1)
+            lines.append("\n==== 汇总 ====")
+            lines.append(f"仅预览 {len(previews)}: " + (", ".join(previews.keys()) or "-"))
+            report = "\n".join(lines)
+            print(report)
+            return ("\n".join(paths), report)
+
+        if phase == "refiner_only":
+            src_dir = Path(source_dir.strip()) if source_dir.strip() else Path(tmp_out)
+            if not src_dir.is_dir():
+                raise RuntimeError(f"仅精修: 源目录不存在: {src_dir}")
+            exclude = ("_refined", "_1920x1088", "_dg", "_chain", "_ref_", "_scale")
+            cands = sorted(p for p in src_dir.glob("*.mp4")
+                           if not p.name.startswith("_")
+                           and not any(m in p.name.lower() for m in exclude))
+            generic = ("Cinematic realistic final shot, cool-blue lighting with festive warm accents, "
+                       "sharp facial and fabric detail, clean metallic surfaces, natural shallow "
+                       "depth of field, stable framing, no duplicated limbs, no ghosting.")
+
+            def _refine_cap(stem: str) -> str:
+                for n, cap in refine_map.items():
+                    if n in stem:
+                        return cap
+                return generic
+
+            ref_work = []
+            for p in cands:
+                stem = re.sub(r"^preview_", "", p.stem)
+                stem = re.sub(r"_00001_$", "", stem)
+                ref_work.append((p, stem, _refine_cap(p.stem)))
+            if not ref_work:
+                raise RuntimeError(f"仅精修: 源目录没有待精修 mp4: {src_dir}")
+
+            lines.append(f"\n[仅精修] 源目录: {src_dir}  待精修 {len(ref_work)} 段")
+            cfgs_r = [build_refiner_config(
+                preview_video=str(p), prompt=cap, steps=refiner_steps, seed=seed,
+                guidance=refiner_guidance, flow_shift=refiner_flow_shift, weight="bf16")
+                for p, _, cap in ref_work]
+            print(f"[Batch:仅精修] 合并提交 {len(ref_work)} 段 refiner")
+            ok2, fins, log2 = run_queue(wangp, cfgs_r, tmp_out, profile=profile,
+                                        log_cb=_emit,
+                                        interrupt_cb=lambda: mm.processing_interrupted())
+            for (p, stem, cap), fin in zip(ref_work, fins):
+                fin = Path(fin)
+                if not fin.exists():
+                    failed.append(stem)
+                    lines.append(f"    {stem} refiner 失败")
+                    continue
+                name = _safe_name(stem, 0)
+                dst = _move_out(name, fin)
+                finals[name] = dst
+                saved[name] = dst
+                done.append(name)
+                paths.append(str(dst))
+                size_mb = dst.stat().st_size / 2**20 if dst.exists() else 0
+                lines.append(f"    {name} 精修完成 -> {dst.name} ({size_mb:.1f} MB)")
+                print(f"[Batch] {name} 精修完成 -> {dst}")
+                if pbar:
+                    pbar.update(1)
+
+            lines.append("\n==== 汇总 ====")
+            lines.append(f"仅精修完成 {len(done)}: " + (", ".join(done) or "-"))
+            if failed:
+                lines.append(f"失败 {len(failed)}: " + ("; ".join(failed) or "-"))
+            report = "\n".join(lines)
+            print(report)
+            return ("\n".join(paths), report)
 
         # 续接判定: 只要一次渲多块就整片顺序续接(上一块末帧 -> 下一块起始图)。
         # 早期只在同组 _A/_B 之间续, 跨分镜的接缝(SB02/SB03/SB08...)因此各渲各的,
@@ -663,7 +774,8 @@ class Magi2Batch:
         if ref_work:
             cfgs_r = [build_refiner_config(
                 preview_video=str(previews[n]), prompt=refine_map.get(n) or p, steps=refiner_steps,
-                seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+                seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift,
+                weight="bf16")
                 for (i, n, p) in ref_work]
             lines.append(f"\n合并提交: {len(ref_work)} 段 refiner 打包成一次任务队列")
             print(f"[Batch] 合并提交 {len(ref_work)} 段 refiner")
@@ -684,7 +796,8 @@ class Magi2Batch:
                     cfg = build_refiner_config(
                         preview_video=str(previews[n]), prompt=refine_map.get(n) or p,
                         steps=refiner_steps,
-                        seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift)
+                        seed=seed, guidance=refiner_guidance, flow_shift=refiner_flow_shift,
+                        weight="bf16")
                     ok, fin, lg = run_job(wangp, cfg, tmp_out, profile=profile, log_cb=_emit,
                                           interrupt_cb=lambda: mm.processing_interrupted())
                     if ok:
@@ -704,14 +817,7 @@ class Magi2Batch:
                     if name not in failed:
                         failed.append(name)
                     continue
-                dst = out_root / f"batch_{name}_00001_.mp4"
-                try:
-                    if dst.exists():
-                        dst.unlink()
-                    shutil.move(str(fin), str(dst))
-                except Exception as e:
-                    lines.append(f"    移动文件失败({e}), 保留在 {fin}")
-                    dst = Path(fin)
+                dst = _move_out(name, fin)
                 try:
                     if name in previews and previews[name].exists():
                         previews[name].unlink()

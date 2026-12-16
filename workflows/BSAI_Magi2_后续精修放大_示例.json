@@ -1,0 +1,140 @@
+{
+  "last_node_id": 4,
+  "last_link_id": 1,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "BSAI_Magi2_Check",
+      "pos": [60, 80],
+      "size": [420, 200],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "① 环境自检（先跑这个）",
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_Check"
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 2,
+      "type": "BSAI_Magi2_Refiner",
+      "pos": [60, 320],
+      "size": [440, 460],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "preview_video_in",
+          "type": "STRING",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "video_path",
+          "type": "STRING",
+          "links": null
+        },
+        {
+          "name": "log",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "title": "② 后续精修 / 放大（不跑 Preview，直接吃上游成片）",
+      "properties": {
+        "Node name for S&R": "BSAI_Magi2_Refiner"
+      },
+      "widgets_values": [
+        "",
+        "Cinematic realistic final shot, cool-blue industrial lighting with festive warm accents, sharp facial and fabric detail, clean metallic surfaces, natural shallow depth of field, stable framing, no duplicated limbs, no ghosting.",
+        "",
+        true,
+        5,
+        42,
+        "fixed",
+        "1920x1088",
+        2.0,
+        5.0,
+        "",
+        4,
+        "bf16"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SaveVideo",
+      "pos": [580, 320],
+      "size": [400, 300],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 1
+        }
+      ],
+      "outputs": [],
+      "title": "③ 保存精修放大成片",
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "magi2/refined",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Note",
+      "pos": [60, 820],
+      "size": [920, 260],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "使用说明",
+      "properties": {},
+      "widgets_values": [
+        "【定位】本工作流是上游主线（H3 Ref2VA 等）出片之后的 Magi2 后续精修 / 放大补充档：不再跑 100 步 Preview，直接把已有成片喂给 Refiner 做 bf16 精修，再 lanczos 强制缩放到 1920×1088。\n\n【单条用法】\n1) 先跑①自检，确认 WanGP 路径与精修权重就位。\n2) 在② Refiner 的第一个手填框（preview_video）粘贴上游成片的绝对路径；或把上游成片的 video_path 连到 preview_video_in。\n3) 中间 prompt 写该镜的短精修稿（整段自然语言，不要带时间码/分段动作/计数句，长稿会引发叠影）。\n4) 权重档位 weight_choice 默认 bf16（细节最佳）；省内存可换 int8；auto 跟随全局。\n5) 出片由③保存到 magi2/refined 子目录。\n\n【批量用法】\n单条节点一次只处理一段；整批上游成片请用配套驱动脚本 tools/refine_existing_batch.py：扫描上游目录 mp4，一次装载模型批量精修放大，已存在的成品自动跳过（断点续跑）。\n\n【口径】Refiner 5 步 / guidance 2.0 / flow_shift 5.0 / 1920×1088；模型原生 1904×1088，force_1920x1088 开着时末步补 lanczos 到字面 1920×1088，音频直通不重编码。"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

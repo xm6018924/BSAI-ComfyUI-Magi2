@@ -1,0 +1,16 @@
+# Refiner 短精修稿映射样例（可选）
+# 用法: ### 后面写文件名片段(包含匹配), 下面整段是该镜的短精修稿。
+# 规则: 整段自然语言描述, 不带时间码/分段动作/计数句; 长稿会引发叠影重影。
+# 没匹配到的文件用脚本内通用短稿 DEFAULT_CAPTION。
+
+### ST01
+Cinematic realistic assembly hall, cool-white work lights through dust and mist, wet reflective metal floor, the female android standing centered, sharp faceplate and alloy panel detail, stable framing, shallow depth of field.
+
+### ST02
+Close two-shot of the two female leads beside the assembly table, cool key light cutting white wardrobe, soft skin and fabric detail, hair strands steady, clean metallic reflections, no duplicated limbs.
+
+### ST03
+Shoulder-height tracking shot down the corridor, alternating blue and magenta light strips on the reflective floor, mature female lead walking forward, clear shoulder-line silhouette, natural motion, stable lens, crisp fabric texture.
+
+### ST04
+Symmetric two-shot in the corridor, both leads facing each other, light strips sweeping across their faces, synchronized subtle body movement, holographic blueprint floating between them, clean reflections on the floor.
