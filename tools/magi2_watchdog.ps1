@@ -7,25 +7,33 @@
 # 3. 有任务在跑但 WanGP 日志 30 分钟没动 -> 判定卡死, 杀掉 wgp 让当前块失败, 下一轮重排
 # 4. 某分镜 A/B 两块都在 -> 自动拼 15 秒; 20 块全齐 -> 自动拼 150 秒成片
 #
-# 日志: C:\BSAI\_upgrade_tmp\magi2_watchdog.log
+# 日志: ComfyUI\user\magi2_watchdog.log
 
 $ErrorActionPreference = "Continue"
 
-$Root      = "C:\BSAI\ComfyUI-BSAI_pro_v36_lig"
+# 相对定位：本脚本位于 <Root>\ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2\tools
+$Tools  = $PSScriptRoot
+$Plugin = Split-Path $Tools -Parent
+$Comfy  = Split-Path $Plugin -Parent
+$Root   = Split-Path $Comfy -Parent
+
 $Bat       = Join-Path $Root "BSAI-Python3.13.12+pytorch2.11+Cu130-8181.bat"
 $Py        = Join-Path $Root "python\python.exe"
-$Plugin    = Join-Path $Root "ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2"
-$OutDir    = Join-Path $Root "ComfyUI\output\magi2"
+$OutDir    = Join-Path $Comfy "output\magi2"
 $WanOut    = Join-Path $Root "WanGP\outputs"
 $QueuePy   = Join-Path $Plugin "_queue_remaining.py"
 $AssemblePy= Join-Path $Plugin "_assemble_storyboards.py"
 $CompassPy = Join-Path $Plugin "tools\_compass.py"
-$DeghostPy = "C:\BSAI\_upgrade_tmp\deghost.py"
-$LogFile   = "C:\BSAI\_upgrade_tmp\magi2_watchdog.log"
+$DeghostPy = Join-Path $Plugin "tools\deghost.py"
+$UserDir   = Join-Path $Comfy "user"
+if (-not (Test-Path $UserDir)) { New-Item -ItemType Directory -Force -Path $UserDir | Out-Null }
+$LogFile   = Join-Path $UserDir "magi2_watchdog.log"
+$ArmFile   = Join-Path $UserDir "shutdown_armed.txt"
+$NoShutFlag= Join-Path $UserDir "no_auto_shutdown.flag"
+$PauseFlag = Join-Path $UserDir "magi2_pause_queue.flag"
+$LockFile  = Join-Path $UserDir "magi2_watchdog.lock"
 $Base      = "http://127.0.0.1:8181"
 $FinalMp4  = Join-Path $OutDir "storyboard10_full_150s.mp4"
-$ArmFile   = "C:\BSAI\_upgrade_tmp\shutdown_armed.txt"
-$NoShutFlag= "C:\BSAI\_upgrade_tmp\no_auto_shutdown.flag"
 $ShutdownDelaySec = 1200   # 全部渲染+拼片完成后 20 分钟关机(要求: 半小时内)
 
 function Log($msg) {
@@ -113,7 +121,7 @@ function AssembleReady {
 
 # ---- 单实例(文件独占锁, 比扫命令行可靠) ----
 try {
-    $script:LockFs = [System.IO.File]::Open("C:\BSAI\_upgrade_tmp\magi2_watchdog.lock", 'OpenOrCreate', 'ReadWrite', 'None')
+    $script:LockFs = [System.IO.File]::Open($LockFile, 'OpenOrCreate', 'ReadWrite', 'None')
 } catch {
     Log "已有守护在跑, 退出"
     exit
@@ -177,7 +185,7 @@ while ($true) {
         if ($qc -lt 0) {
             Log "队列读取失败, 下一轮再试"
         } elseif ($qc -eq 0) {
-            if (Test-Path "C:\BSAI\_upgrade_tmp\magi2_pause_queue.flag") {
+            if (Test-Path $PauseFlag) {
                 # 人工暂停(改稿/验证渲染期间不自动排队)
             } else {
                 Log "队列空, 重新排队 (成品 $finals/20)"

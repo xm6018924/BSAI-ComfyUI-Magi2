@@ -35,12 +35,14 @@ def _apply_weight_override(cfg, weight):
         return
     cfg["overrides"] = f"transformer_quantization='{weight}'"
 
-# WanGP 常见的几个安装位置, 找不到再让用户手填
-_CANDIDATES = (
-    r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\WanGP",
-    r"C:\BSAI\WanGP",
-    r"D:\WanGP",
-)
+# WanGP 安装位置候选：显式参数 / 环境变量 WANGP_HOME / 相对插件根的整合包内 WanGP。
+# 不内置任何本机盘符；找不到时由节点手填或设置 WANGP_HOME。
+def _relative_wangp_candidates() -> list[str]:
+    here = Path(__file__).resolve()
+    plugin = here.parent.parent          # custom_nodes/<插件>/
+    comfy = plugin.parent.parent         # ComfyUI/
+    integra = comfy.parent               # 整合包根
+    return [str(integra / "WanGP"), str(comfy / "WanGP")]
 
 
 def find_wangp(explicit: str = "") -> Path:
@@ -57,7 +59,7 @@ def find_wangp(explicit: str = "") -> Path:
     # 本插件若被放在 WanGP\plugins 下, 往上找
     for up in (here.parent, here.parent.parent, here.parent.parent.parent):
         candidates.append(str(up / "WanGP"))
-    candidates.extend(_CANDIDATES)
+    candidates.extend(_relative_wangp_candidates())
 
     for c in candidates:
         if not c:

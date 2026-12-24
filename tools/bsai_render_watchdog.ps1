@@ -11,11 +11,16 @@
 
 $ErrorActionPreference = "Continue"
 
-$Root       = "C:\BSAI\ComfyUI-BSAI_pro_v36_lig"
+$Tools  = $PSScriptRoot
+$Plugin = Split-Path $Tools -Parent
+$Comfy  = Split-Path $Plugin -Parent
+$Root   = Split-Path $Comfy -Parent
 $Relaunch   = Join-Path $Root "BSAI-8181-relaunch.cmd"
 $WanOut     = Join-Path $Root "WanGP\outputs"
-$LogFile    = Join-Path $Root "ComfyUI\user\bsai_render_watchdog.log"
-$LockFile   = Join-Path $Root "ComfyUI\user\bsai_render_watchdog.lock"
+$UserDir    = Join-Path $Comfy "user"
+if (-not (Test-Path $UserDir)) { New-Item -ItemType Directory -Force -Path $UserDir | Out-Null }
+$LogFile    = Join-Path $UserDir "bsai_render_watchdog.log"
+$LockFile   = Join-Path $UserDir "bsai_render_watchdog.lock"
 $Base       = "http://127.0.0.1:8181"
 
 $PollSeconds    = 120    # 每轮间隔

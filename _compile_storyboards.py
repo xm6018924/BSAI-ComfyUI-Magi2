@@ -21,8 +21,9 @@ import os
 import re
 from pathlib import Path
 
-SRC = Path(r"C:\Users\admin\OneDrive\2025AI-完美工作流\Comfyui-BSAI\BSAI电影工厂专用skill\Magi-2专用SKILL\百声芯\Magi2提示词")
-OUT_SCRIPT = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2\_prompts_storyboard10.txt")
+_PLUGIN = Path(__file__).resolve().parent
+SRC = Path(os.environ.get("MAGI2_SRC_DIR") or str(_PLUGIN / "storyboard_json"))
+OUT_SCRIPT = _PLUGIN / "_prompts_storyboard10.txt"
 # 调试用: MAGI2_NO_OVERRIDE=1 关掉分镜03 的投影体降级(保留全息老者为实体人形);
 # MAGI2_OUT_SUFFIX=_holo 把结果写到另一个文件, 不动正式稿
 NO_OVERRIDE = os.environ.get("MAGI2_NO_OVERRIDE") == "1"

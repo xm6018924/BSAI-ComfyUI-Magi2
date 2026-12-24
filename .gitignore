@@ -18,3 +18,26 @@ desktop.ini
 # 编辑器
 .vscode/
 .idea/
+
+# 一次性开发 / 探针 / 批处理脚本（本地保留，不入库；运行时与看门狗链除外）
+_probe*.py
+_refine_*.py
+_verify_batch.py
+_verify.py
+_submit_batch.py
+_submit.py
+_watch*.py
+_make_*.py
+_test_batch_*.py
+_test_batch_loop.py
+_quicktest.py
+_autorun.py
+_fix_wf.py
+_timeline_run.py
+_render_missing_b.py
+_resume_batch.py
+_assemble_sb11_19.py
+_push_retry.ps1
+_batch_status.txt
+tools/_fetch_nvfp4_te.ps1
+tools/_resume_after_refine.ps1

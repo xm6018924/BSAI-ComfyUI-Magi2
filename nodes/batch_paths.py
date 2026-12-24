@@ -19,11 +19,21 @@ import re
 import time
 from pathlib import Path
 
-# 整盘模式之外的可信根（可在环境变量里追加，分号分隔）
-DEFAULT_ROOTS = [
-    r"C:\Users\admin\OneDrive\2025AI-完美工作流\Comfyui-BSAI\BSAI-系列节目工作流",
-    r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\Magi2-T2V-标准脚本",
-]
+# 剧本目录可信根：环境变量 BSAI_MAGI2_SCAN_ROOTS（分号分隔）+ 同级兄弟目录优先；
+# 不内置本机 OneDrive / 版本目录等机器绑定路径。
+DEFAULT_ROOTS: list[str] = []
+
+
+def _present_drive_roots() -> list[str]:
+    """返回当前机器上真实存在的盘符根（不写死 C: / D:）。"""
+    try:
+        import string
+        return [f"{d}:\\" for d in string.ascii_uppercase if os.path.exists(f"{d}:\\")]
+    except OSError:
+        return []
+
+
+DEEP_ROOTS = _present_drive_roots()
 
 # 扫描时跳过的重量级目录，避免把模型/输出目录当剧本目录翻
 SKIP_DIRS = {
@@ -34,7 +44,6 @@ SKIP_DIRS = {
 
 MAX_DEPTH_DEFAULT = 6
 MAX_DIRS_DEFAULT = 3000
-DEEP_ROOTS = ["C:\\", "D:\\"]
 
 
 def norm_path(raw) -> Path:

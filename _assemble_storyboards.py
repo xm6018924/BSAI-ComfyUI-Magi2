@@ -8,12 +8,17 @@
 所以 B 块渲出来的后 5 秒是"多出来的", 必须丢掉。
 """
 
+import os
 import subprocess
 import sys
 from pathlib import Path
 
-OUT = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\ComfyUI\output\magi2")
-FF_DIR = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\WanGP\ffmpeg_bins")
+_PLUGIN = Path(__file__).resolve().parent
+_COMFY = _PLUGIN.parent.parent
+_ROOT = _COMFY.parent
+OUT = _COMFY / "output" / "magi2"
+_wangp = os.environ.get("WANGP_HOME") or str(_ROOT / "WanGP")
+FF_DIR = Path(_wangp) / "ffmpeg_bins"
 FF = str(FF_DIR / "ffmpeg.exe")
 
 ENC = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",

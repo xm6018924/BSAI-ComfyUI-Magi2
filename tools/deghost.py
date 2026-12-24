@@ -9,11 +9,17 @@
       2) 在高分辨率(1904x1088)上做运动补偿插帧回到 25fps/249 帧。
 输出 <原名>__dg.mp4, 不动原文件。
 """
+import os
 import subprocess
 import sys
 from pathlib import Path
 
-FF = r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\WanGP\ffmpeg_bins\ffmpeg.exe"
+# 相对定位：本文件位于 <Root>\ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2\tools
+_PLUGIN = Path(__file__).resolve().parent.parent
+_COMFY = _PLUGIN.parent.parent
+_ROOT = _COMFY.parent
+_wangp = os.environ.get("WANGP_HOME") or str(_ROOT / "WanGP")
+FF = os.environ.get("BSAI_FFMPEG") or str(Path(_wangp) / "ffmpeg_bins" / "ffmpeg.exe")
 
 
 def run(args):

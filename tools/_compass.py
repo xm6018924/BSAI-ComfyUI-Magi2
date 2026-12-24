@@ -18,10 +18,13 @@ import urllib.request
 from datetime import datetime, date
 from pathlib import Path
 
-ROOT = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig")
+_PLUGIN = Path(__file__).resolve().parent.parent
+_COMFY = _PLUGIN.parent.parent
+ROOT = _COMFY.parent
 OUT_DIR = ROOT / "ComfyUI" / "output" / "magi2"
 WAN_OUT = ROOT / "WanGP" / "outputs"
-WATCH_LOG = Path(r"C:\BSAI\_upgrade_tmp\magi2_watchdog.log")
+_USER_DIR = ROOT / "ComfyUI" / "user"
+WATCH_LOG = _USER_DIR / "magi2_watchdog.log"
 HTML_OUT = OUT_DIR / "_出片罗盘.html"
 QUEUE_URL = "http://127.0.0.1:8181/queue"
 
@@ -154,7 +157,7 @@ def main():
     idx = max(0, min(idx, 19))
 
     # 补精修阶段(后台 _refine_backlog.py 在跑): 进度看它自己的日志, 当前 = 第一个没落盘的块
-    rlog = Path(r"C:\BSAI\_upgrade_tmp\refine_backlog.log")
+    rlog = _USER_DIR / "refine_backlog.log"
     refining = False
     if rlog.exists():
         rt = rlog.read_text(encoding="utf-8", errors="ignore")

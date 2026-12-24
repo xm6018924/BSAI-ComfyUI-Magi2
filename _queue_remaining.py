@@ -8,7 +8,8 @@ import urllib.request
 from pathlib import Path
 
 BASE = "http://127.0.0.1:8181"
-SCRIPT = Path(r"C:\BSAI\ComfyUI-BSAI_pro_v36_lig\ComfyUI\custom_nodes\BSAI-ComfyUI-Magi2\_prompts_storyboard10.txt")
+_PLUGIN = Path(__file__).resolve().parent
+SCRIPT = _PLUGIN / "_prompts_storyboard10.txt"
 
 
 def ready(timeout=600):
